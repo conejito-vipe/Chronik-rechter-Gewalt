@@ -1,0 +1,1699 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Chronik rechter Gewalt: Karte und Statistik nach Gemeinden</title>
+<meta name="description" content="Interaktive Karte und Statistik zu rechter Gewalt in Deutschland nach Gemeinden, Städten und Bundesländern: Chroniken der Beratungsstellen in elf Ländern bis 2026, bundesweit 2014 bis Juni 2017.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Chronik rechter Gewalt">
+<meta name="keywords" content="rechte Gewalt, Chronik, Brandenburg, Gemeinden, Karte, Statistik, Angriffe auf Geflüchtete, Bundestagswahl, Todesopfer">
+<meta name="theme-color" content="#f6f4f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1917" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Chronik rechter Gewalt: Karte und Statistik nach Gemeinden">
+<meta property="og:description" content="Karte und Statistik zu rechter Gewalt in Deutschland nach Gemeinden, Städten und Bundesländern, mit Vergleichsdaten der Statistischen Ämter und Bundestagswahlen 1949 bis 2025.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chronik rechter Gewalt: Karte und Statistik nach Gemeinden">
+<meta name="twitter:description" content="Karte und Statistik zu rechter Gewalt in Deutschland nach Gemeinden, Städten und Bundesländern.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Chronik rechter Gewalt: Karte und Statistik nach Gemeinden","description":"Interaktive Karte und Statistik zu rechter Gewalt in Deutschland nach Gemeinden, Städten und Bundesländern: Chroniken der Beratungsstellen in elf Ländern bis 2026, bundesweit 2014 bis Juni 2017.","inLanguage":["de","en"],"about":{"@type":"Thing","name":"Rechte Gewalt in Deutschland"},"dateModified":"2026-11-27"}</script>
+<style>
+/*LEAFLET_CSS*/
+:root {
+  color-scheme: light;
+  --bg: #f6f4f0;
+  --panel: #ffffff;
+  --fg: #1d1b19;
+  --muted: #6b655e;
+  --line: #ddd8d0;
+  --accent: #8a1c1c;
+  --accent-soft: #f3e3df;
+  --warn-bg: #fbf1d9;
+  --warn-fg: #5b4300;
+  --chip: #ece7de;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #171614; --panel: #221f1c; --fg: #ece8e1; --muted: #a39b91; --line: #3a3530;
+    --accent: #e0867a; --accent-soft: #3a2420; --warn-bg: #3a3118; --warn-fg: #f1dc9c; --chip: #2e2a26;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171614; --panel: #221f1c; --fg: #ece8e1; --muted: #a39b91; --line: #3a3530;
+  --accent: #e0867a; --accent-soft: #3a2420; --warn-bg: #3a3118; --warn-fg: #f1dc9c; --chip: #2e2a26;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: 16px; padding-bottom: 32px;
+}
+h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; color: var(--accent); }
+h2 { font-size: 15px; margin: 0 0 8px; color: var(--accent); }
+p { margin: 0 0 8px; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.notice { background: var(--warn-bg); color: var(--warn-fg); border-radius: 6px; padding: 10px 12px; margin: 12px 0; font-size: 13px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 12px 0 6px; }
+.kat-wrap { width: 100%; display: flex; flex-direction: column; gap: 4px; }
+.kat-label { font-size: 12px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--muted); background: transparent; color: inherit; cursor: pointer; }
+.chip.on { background: var(--accent, #1f4e79); color: #fff; border-color: transparent; }
+.chip:focus-visible { outline: 2px solid var(--accent, #1f4e79); outline-offset: 2px; }
+.filters label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 3px; min-width: 0; }
+select, input[type="search"], button {
+  font: inherit; color: var(--fg); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-height: 36px;
+}
+input[type="search"] { min-width: 216px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; min-height: 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--chip); border-radius: 999px; padding: 3px 4px 3px 10px; font-size: 13px; }
+.chip button { min-height: 24px; padding: 0 8px; border-radius: 999px; font-size: 13px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 12px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 12px; }
+@media (max-width: 760px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+#map { height: 580px; min-width: 0; width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+@media (max-width: 760px) { #map { height: 440px; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; max-height: 580px; overflow: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; font-size: 12px; align-items: center; }
+.legend button { min-height: 30px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 14px; height: 12px; border-radius: 2px; }
+.case { border-top: 1px solid var(--line); padding: 8px 0; min-width: 0; overflow-wrap: anywhere; }
+.case .meta { font-size: 12px; color: var(--muted); }
+section { margin-top: 20px; }
+.tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+/* Seitliches Scrollen sichtbar machen: Schatten am Rand, solange rechts/links noch Spalten liegen */
+.tablewrap { background:
+  linear-gradient(to right, var(--panel) 30%, transparent) left / 40px 100% no-repeat local,
+  linear-gradient(to left, var(--panel) 30%, transparent) right / 40px 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.28), transparent) left / 16px 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.28), transparent) right / 16px 100% no-repeat scroll;
+  background-color: var(--panel); scrollbar-width: auto; scrollbar-color: var(--accent) var(--chip); }
+.tablewrap::-webkit-scrollbar { height: 12px; }
+.tablewrap::-webkit-scrollbar-track { background: var(--chip); border-radius: 0 0 8px 8px; }
+.tablewrap::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 6px; border: 3px solid var(--chip); }
+.scroll-hint { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--accent); font-weight: 600; margin: 6px 0; }
+.scroll-hint[hidden] { display: none; }
+.scroll-hint > span:last-child { display: flex; gap: 6px; flex: 0 0 auto; }
+.scroll-hint button { min-height: 32px; padding: 2px 12px; font-weight: 600; color: var(--accent); border-color: var(--accent); }
+.scroll-hint button:disabled { opacity: .35; cursor: default; }
+#stat-table th:first-child, #stat-table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); box-shadow: 1px 0 0 var(--line); }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 13px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--panel); }
+td.num, th.num { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+td .sub { display: block; font-size: 12px; color: var(--muted); }
+.statbox { border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 8px 0; background: var(--bg); min-width: 0; }
+.statbox dl { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; margin: 0; font-size: 13px; }
+.statbox dt { min-width: 0; overflow-wrap: anywhere; }
+.statbox dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.footer { margin-top: 20px; font-size: 12px; color: var(--muted); }
+.leaflet-container { font: inherit; }
+.lbl { white-space: nowrap; transform: translate(-50%, -50%); color: var(--fg); text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 2px var(--bg); font-weight: 600; cursor: pointer; }
+.lbl-land { font-size: 11px; font-weight: 400; letter-spacing: 0.03em; width: 120px; text-align: center; white-space: normal; line-height: 1.25; opacity: 0.9; cursor: pointer; }
+.lbl-stadt { font-size: 12px; font-weight: 500; }
+.lbl:focus-visible { outline: 2px solid var(--accent); }
+
+.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin: 12px 0 14px; }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 14px; font: inherit; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+.view[hidden], #f-land-wrap[hidden] { display: none !important; }
+.view-tabs { border-bottom: 0; gap: 10px; margin: 14px 0 16px; }
+.view-tabs button { font-size: 16px; font-weight: 600; padding: 10px 22px; border: 2px solid var(--accent); border-radius: 10px; background: var(--panel); color: var(--accent); border-bottom-width: 2px; }
+.view-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; border-bottom-color: var(--accent); }
+.topbar { position: sticky; top: 0; z-index: 1100; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.topbar .brand { min-width: 0; flex: 1 1 auto; }
+.topbar .brand h1 { font-size: 18px; margin: 0; line-height: 1.25; }
+.topbar .brand .sub { font-size: 12px; margin: 2px 0 0; line-height: 1.35; }
+.topbar .tools { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.lang { display: inline-flex; }
+.lang button { font: inherit; font-size: 13px; font-weight: 600; min-width: 44px; padding: 6px 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+.lang button:first-child { border-radius: 999px 0 0 999px; }
+.lang button:last-child { border-radius: 0 999px 999px 0; border-left: 0; }
+.lang button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: transparent; }
+.icon-btn { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; padding: 0; }
+.icon-btn svg { display: block; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 10px 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kpi b { display: block; font-size: 22px; color: var(--accent); }
+.kpi span, .note { color: var(--muted); font-size: 13px; }
+.view ul { padding-left: 18px; margin: 6px 0; }
+.view li { margin: 4px 0; }
+.view canvas { max-height: 360px; }
+.view h3 { font-size: 16px; margin: 18px 0 6px; color: var(--accent); }
+h3 { color: var(--accent); }
+.view td.num.strong { font-weight: 700; }
+
+html[lang="de"] .src-en{display:none}
+html[lang="en"] .src-de{display:none}
+/* Mobil: kleine Bildschirme */
+select, input, textarea { font-size: 16px; }
+@media (max-width: 560px) {
+  body { font-size: 15px; }
+  h1 { font-size: 19px; line-height: 1.25; }
+  h2 { font-size: 16px; }
+  .topbar { padding: 6px 16px; align-items: flex-start; }
+  .topbar .brand h1 { font-size: 14px; line-height: 1.2; }
+  .topbar .tools { gap: 6px; }
+  .topbar .lang button { min-width: 36px; padding: 5px 7px; }
+  .topbar .icon-btn { width: 32px; height: 32px; }
+  .topbar .brand .sub { font-size: 11px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .filters { gap: 10px; }
+  .filters > label, .filters > div { flex: 1 1 100%; }
+  .filters label { width: 100%; }
+  input[type="search"] { min-width: 0; width: 100%; }
+  select, input[type="search"], button { min-height: 44px; }
+  .chip { padding: 6px 6px 6px 12px; }
+  .chip button { min-height: 32px; }
+  .chips button, .legend button { min-height: 40px; }
+  .view-tabs button { padding: 10px 14px; font-size: 15px; flex: 1 1 0; }
+  .tabs button { padding: 10px 10px; }
+  .tabs { overflow-x: auto; flex-wrap: nowrap; }
+  .stats { gap: 8px; }
+  .stat { flex: 1 1 calc(50% - 8px); }
+  .stat b { font-size: 18px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpi b { font-size: 19px; }
+  .card { padding: 12px; }
+  .panel { max-height: none; }
+  #map { height: 380px; }
+  .legend { font-size: 12px; }
+  table { min-width: 560px; font-size: 12px; }
+  th, td { padding: 6px 8px; }
+  .lbl-land { width: 90px; font-size: 10px; }
+  .footer { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .kpis { grid-template-columns: 1fr; }
+  .stat { flex: 1 1 100%; }
+  .lang button { min-width: 40px; padding: 6px 8px; }
+}
+</style>
+</head>
+<body>
+<noscript>
+  <main style="max-width:760px;margin:24px auto;padding:0 16px;font:16px/1.5 system-ui,sans-serif">
+    <h1>Chronik rechter Gewalt: Karte und Statistik nach Gemeinden</h1>
+    <p>Diese Seite zeigt rechte Gewalt in Deutschland nach Gemeinden, Städten und Bundesländern. Bundesweit liegen die erfassten Fälle von 2014 bis Juni 2017 vor, aus den Chroniken der Beratungsstellen in elf Ländern bis 2026. Die interaktive Karte, die Auswertung und die Filter benötigen JavaScript. Die Methodik und die Quellen stehen weiter unten auf der Seite.</p>
+  </main>
+</noscript>
+<div class="topbar">
+  <div class="brand">
+    <h1>Chronik rechter Gewalt: Karte und Statistik nach Gemeinden</h1>
+  <p class="muted sub">Rechte Gewalt in Deutschland: Chroniken der Beratungsstellen in elf Ländern bis 2026, bundesweit zusätzlich 2014 bis Juni 2017 (ARVIG). Datenstand 27.11.2026.</p>
+  </div>
+  <div class="tools">
+  <div class="lang" role="group" aria-label="Sprache">
+    <button type="button" id="lang-de" aria-pressed="true">DE</button>
+    <button type="button" id="lang-en" aria-pressed="false">EN</button>
+  </div>
+  <button type="button" id="btn-theme" class="icon-btn" aria-pressed="false" title="Darkmodus"></button>
+  </div>
+</div>
+<main>
+  <nav class="tabs view-tabs" role="tablist" aria-label="Ansicht">
+    <button type="button" role="tab" id="tab-karte" data-view="karte" aria-controls="view-karte" aria-selected="true">Karte</button>
+    <button type="button" role="tab" id="tab-auswertung" data-view="auswertung" aria-controls="view-auswertung" aria-selected="false">Auswertung</button>
+  </nav>
+  <div class="view" id="view-karte" role="tabpanel" aria-labelledby="tab-karte">
+
+
+  <form class="filters" id="filters" onsubmit="return false" aria-label="Filter">
+    <label>Suche
+      <input type="search" id="f-q" placeholder="z. B. Brandanschlag, Ort, Stichwort" autocomplete="off">
+    </label>
+    <label>Jahr
+      <select id="f-jahr"><option value="">Alle</option></select>
+    </label>
+    <div>
+      <span class="muted" style="font-size:12px;display:block;margin-bottom:3px">Gebiet</span>
+      <button type="button" id="m-scope-de" aria-pressed="true">Gesamtdeutschland</button>
+      <button type="button" id="m-scope-land" aria-pressed="false">Bundesland</button>
+    </div>
+    <label id="f-land-wrap" hidden>Bundesland
+      <select id="f-land"><option value="">Alle</option></select>
+    </label>
+    <div>
+      <span class="muted" style="font-size:12px;display:block;margin-bottom:3px">Einfärbung</span>
+      <button type="button" id="m-abs" aria-pressed="true">Fälle</button>
+      <button type="button" id="m-rate" aria-pressed="false">pro 100.000 EW</button>
+    </div>
+    <div>
+      <span class="muted" style="font-size:12px;display:block;margin-bottom:3px">Bundestagswahl je Land</span>
+      <select id="m-wahl-jahr" aria-label="Wahljahr"><option value="">Aus</option></select>
+      <select id="m-wahl-partei" aria-label="Partei" hidden></select>
+    </div>
+    <div class="kat-wrap">
+      <span class="kat-label">Straftat</span>
+      <div class="chips" id="kat-chips" role="group" aria-label="Straftat"></div>
+      <select id="f-kat" hidden aria-hidden="true"><option value="">Alle</option></select>
+      <p class="note" style="margin:6px 0 0">Tipp: Mit gedrückter Strg-Taste (Mac: ⌘) lassen sich mehrere Straftaten zugleich wählen.</p>
+    </div>
+  </form>
+  <div class="chips" id="chips" aria-live="polite"></div>
+
+  <div class="stats">
+    <div class="stat"><span class="muted">Fälle (Auswahl)</span><b id="s-faelle">–</b></div>
+    <div class="stat"><span class="muted">Gemeinden betroffen</span><b id="s-gem">–</b></div>
+    <div class="stat"><span class="muted">Meiste Fälle in einer Gemeinde</span><b id="s-max">–</b></div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div id="map" role="region" aria-label="Karte: Gemeinden, Bundesländer und Städte"></div>
+      <div class="legend" id="legend" aria-label="Einfärbung. Klick filtert."></div>
+      <p class="note" id="m-wahl-legend" hidden></p>
+      <p class="muted" style="font-size:12px">Klick auf eine Gemeinde, eine Stadt, eine Einfärbung oder eine Landesgrenze filtert die Ansicht. Erneuter Klick hebt den Filter auf.</p>
+      <div class="notice" role="note">
+        <strong>Zum Schutz der Unterkünfte:</strong> Die Karte zeigt nur die Gemeinde, nicht den genauen Ort des Vorfalls. Straßennamen sind aus den Beschreibungen entfernt.
+      </div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite">
+      <h2>Gemeinde auswählen</h2>
+      <p class="muted">Klicke auf eine Gemeinde, um Fälle und Statistik zu sehen.</p>
+    </aside>
+  </div>
+
+  <section aria-labelledby="h-stat">
+    <h2 id="h-stat">Gemeinden und Städte im Vergleich</h2>
+    <p class="muted" id="stat-note" style="font-size:10.5px;line-height:1.5"></p>
+    <div class="scroll-hint" id="stat-hint" hidden><span>→ Weitere Spalten rechts: Tabelle seitlich scrollen</span><span><button type="button" id="stat-left" aria-label="Nach links scrollen">←</button> <button type="button" id="stat-right" aria-label="Nach rechts scrollen">→</button></span></div>
+    <div class="tablewrap" id="stat-wrap">
+      <table id="stat-table">
+        <thead><tr>
+          <th>Gemeinde</th><th>Land</th>
+          <th class="num">Einwohner</th>
+          <th class="num">Fälle</th>
+          <th class="num">Fälle pro 100.000 EW</th>
+          <th class="num">Erwerbslose<sup>1</sup></th>
+          <th class="num">Männer / Frauen (%)</th>
+          <th class="num">Straftaten im Kreis 2025 (Abs. / je 100.000)<sup>4</sup></th>
+          <th class="num">Entwicklung seit 2014 (Kreis)<sup>4</sup></th>
+          <th class="num">Deutsche<sup>2</sup></th>
+          <th class="num">Ausländer<sup>2</sup></th>
+          <th class="num">Ohne Berufsabschluss<sup>3</sup></th>
+        </tr></thead>
+        <tbody id="stat-body"></tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:12px">Alle Zahlenspalten: absolut / Anteil in %. Einwohner, Männer/Frauen: Destatis Gemeindeverzeichnis, 31.12.2025.<br>
+      <sup>1</sup> Zensus 2022, Tab. 2000S-1001; Anteil an den Erwerbspersonen; Erwerbslose nach ILO-Definition, nicht die bei der Arbeitsagentur gemeldeten Arbeitslosen.<br>
+      <sup>2</sup> Zensus 2022, Tab. 1000A-1019; Ausländer einschließlich Sonstige.<br>
+      <sup>3</sup> Zensus 2022, Tab. 2000S-1003; Personen ab 15 Jahren, nur Gemeinden, die der Zensus ausweist, gerundet.<br>
+      <sup>4</sup> Polizeiliche Kriminalstatistik (BKA), Straftaten insgesamt, Wert des Kreises bzw. der kreisfreien Stadt, in der die Gemeinde liegt: 2025 (Tabelle 01) und 2014 (Grundtabelle Kreise). Die PKS veröffentlicht keine Gemeindewerte.</p>
+  </section>
+
+  <section aria-labelledby="h-cases">
+    <h2 id="h-cases">Einzelfälle</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Datum</th><th>Gemeinde</th><th>Kategorie</th><th>Beschreibung</th><th>Quelle</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="more-wrap" style="margin-top:8px"></p>
+  </section>
+
+  <section aria-labelledby="h-to">
+    <h2 id="h-to">Todesopfer rechter Gewalt</h2>
+    <p class="muted" style="font-size:13px">Verzeichnis der Amadeu Antonio Stiftung, Liste „Todesopfer rechter Gewalt“ (nur Faktenangaben: Datum, Ort, Name, Alter, Status, Link zur Einzelseite). Die Angaben zum Status folgen der Stiftung („staatlich anerkannt“: von der Bundesregierung anerkannt; „Verdachtsfall“, „außerhalb der Zählung“: Einordnung der Stiftung). Jede Zeile verlinkt auf die Einzelseite der Stiftung mit Quellen. Die Liste ist unabhängig von den Fällen der Karte und deckt 1990 bis 2026 ab. Die Erfassung kann Lücken enthalten, maßgeblich ist die Stiftung.</p>
+    <div class="filters" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0">
+      <label>Bundesland <select id="to-land"><option value="">Alle</option></select></label>
+      <label>Status <select id="to-status"><option value="">Alle</option><option>staatlich anerkannt</option><option>Verdachtsfall</option><option>außerhalb der Zählung</option></select></label>
+      <label>Suche <input id="to-q" type="search" placeholder="Name oder Ort"></label>
+    </div>
+    <p class="muted" id="to-count"></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Datum</th><th>Ort</th><th>Bundesland</th><th>Name</th><th class="num">Alter</th><th>Status</th><th>Quelle</th></tr></thead>
+        <tbody id="to-body"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="to-more" style="margin-top:8px"></p>
+  </section>
+
+  </div>
+
+  <div class="view" id="view-auswertung" role="tabpanel" aria-labelledby="tab-auswertung" hidden>
+    <div class="card">
+      <div class="filters">
+        <label>Suche
+          <input type="search" id="aw-q" placeholder="z. B. Brandanschlag, Ort, Stichwort" autocomplete="off">
+        </label>
+        <label>Jahr
+          <select id="aw-jahr"><option value="">Alle</option></select>
+        </label>
+        <label>Gebiet
+          <select id="aw-land"><option value="">Gesamtdeutschland</option></select>
+        </label>
+        <div>
+          <span class="muted" style="font-size:12px;display:block;margin-bottom:3px">Filter der Auswertung</span>
+          <button type="button" id="aw-sync">Filter von Karte übernehmen</button>
+          <button type="button" id="aw-reset">Zurücksetzen</button>
+        </div>
+      </div>
+      <div class="kat-wrap">
+        <span class="kat-label">Straftat</span>
+        <div class="chips" id="aw-kat-chips" role="group" aria-label="Straftat"></div>
+      </div>
+      <p class="note"><b>Tipp:</b> Mit gedrückter Strg-Taste (Mac: ⌘) lassen sich mehrere Straftaten zugleich wählen.</p>
+      <p class="note" id="aw-status">Die Auswertung hat eigene Filter. Mit „Filter von Karte übernehmen“ werden die Einstellungen der Karte kopiert.</p>
+    </div>
+
+    <div class="card kpis">
+      <div class="kpi"><b id="aw-k-faelle">–</b><span>Fälle (Auswahl)</span></div>
+      <div class="kpi"><b id="aw-k-todes">–</b><span>Todesopfer-Fälle</span></div>
+      <div class="kpi"><b id="aw-k-gem">–</b><span>Gemeinden betroffen</span></div>
+      <div class="kpi"><b id="aw-k-rate">–</b><span>Fälle je 100.000 EW (Gebiet)</span></div>
+    </div>
+
+    <h2>Zeitliche Entwicklung</h2>
+    <div class="card">
+      <nav class="tabs" role="tablist" aria-label="Darstellung des Zeitverlaufs" style="margin-top:0">
+        <button type="button" role="tab" data-mode="stack" aria-selected="true">Gestapelt</button>
+        <button type="button" role="tab" data-mode="lines" aria-selected="false">Linien je Straftat</button>
+        <button type="button" role="tab" data-mode="total" aria-selected="false">Gesamt</button>
+      </nav>
+      <div class="filters" style="margin-bottom:8px">
+        <label>Von Jahr <select id="aw-von"></select></label>
+        <label>Bis Jahr <select id="aw-bis"></select></label>
+        <label>Straftat <select id="aw-chart-kat"></select></label>
+      </div>
+      <canvas id="aw-chart"></canvas>
+      <div class="chips" id="aw-legend" role="group" aria-label="Straftat auswählen" style="margin-top:10px"></div>
+      <p class="note" id="aw-legend-hint"><b>Tipp:</b> Klicke unter dem Diagramm auf eine Straftat, um nur diese anzuzeigen. Ein erneuter Klick auf dieselbe Straftat oder „Alle“ zeigt wieder alle Straftaten.</p>
+      <p class="note" id="aw-chart-note">Gestapelt nach Straftat, für das gewählte Gebiet.</p></div>
+
+    <h2>Gewichtung pro Gemeinde</h2>
+    <div class="card">
+      <p class="note">Fälle je 100.000 Einwohner (Einwohnerzahl aus den Gemeindedaten). Rangliste nur für Gemeinden mit mindestens 3 Fällen im gewählten Gebiet. Todesopfer sind in den Fallzahlen enthalten.</p>
+    </div>
+    <h3 id="aw-rank-h">Rangliste nach Rate (mind. 3 Fälle)</h3>
+    <div class="card tablewrap"><table><thead><tr><th>#</th><th>Gemeinde</th><th>Land</th><th class="num">Einwohner</th><th class="num">Fälle</th><th class="num">Todesopfer</th><th class="num">Fälle je 100.000 EW</th></tr></thead><tbody id="aw-nat-body"></tbody></table></div>
+    <p class="note" id="aw-nat-note"></p>
+    <h3>Meiste Fälle absolut (Top 15)</h3>
+    <div class="card tablewrap"><table><thead><tr><th>#</th><th>Gemeinde</th><th>Land</th><th class="num">Einwohner</th><th class="num">Fälle</th><th class="num">Todesopfer</th><th class="num">Fälle je 100.000 EW</th></tr></thead><tbody id="aw-abs-body"></tbody></table></div>
+
+    <h2>Wahlergebnisse</h2>
+    <div class="card" style="margin-bottom:28px">
+      <nav class="tabs" role="tablist" aria-label="Darstellung der Wahlergebnisse" style="margin-top:0">
+        <button type="button" role="tab" data-wmode="bar" aria-selected="true">Ergebnis</button>
+        <button type="button" role="tab" data-wmode="zeit" aria-selected="false">Zeitverlauf</button>
+      </nav>
+      <div class="filters" style="margin-bottom:8px">
+        <label id="aw-wahl-jahr-wrap">Wahljahr <select id="aw-wahl-jahr"><option value="2025">2025</option></select></label>
+      </div>
+      <p class="note" id="aw-wahl-note">Bundestagswahl 2025, Zweitstimmen. Gemeinden gelten für ihren Wahlkreis. Für das Gebiet: Mittel der Wahlkreise, gewichtet nach Wählerinnen und Wählern.</p>
+      <div id="aw-wahl-wrap" style="position:relative;height:420px"><canvas id="aw-wahl-chart" style="max-height:none"></canvas></div>
+      <div class="chips" id="aw-wahl-legend" role="group" aria-label="Partei auswählen" style="margin-top:10px" hidden></div>
+      <p class="note" id="aw-wahl-legend-hint" hidden><b>Tipp:</b> Klicke unter dem Diagramm auf eine Partei, um nur diese anzuzeigen. Mit Strg (Mac: ⌘) lassen sich mehrere Parteien wählen. „Alle“ zeigt wieder alle Parteien.</p>
+      <p class="note" style="margin-top:10px"><b>Was man sieht:</b> Jeder Balken ist der Stimmenanteil einer Partei im gewählten Gebiet und Wahljahr. Die stärkste Partei steht oben. Rot markiert sind die rechten Parteien: AfD, NPD (Die Heimat), REP, DVU, DRP, DIE RECHTE, Der III. Weg, BÜNDNIS DEUTSCHLAND und WerteUnion. Im Zeitverlauf zeigt jede Linie den Anteil einer Partei über alle Wahljahre; ein Klick auf eine Partei unter dem Diagramm zeigt nur diese Partei oder blendet sie wieder ein. <b>Wozu es dient:</b> Es zeigt das politische Umfeld des Gebiets, damit die Fallzahlen in Relation zu den Wahlergebnissen gelesen werden können. Ein Zusammenhang sagt nichts über Ursachen aus.</p>
+      <details><summary class="note">Zahlen als Tabelle</summary>
+        <div class="tablewrap"><table><thead><tr><th>Partei</th><th class="num">Anteil im Gebiet</th><th class="num">Stimmen</th></tr></thead><tbody id="aw-wahl-body"></tbody></table></div>
+      </details>
+    </div>
+
+    <h2>Zusammenhänge mit Wahlergebnissen</h2>
+    <div class="card">
+      <p class="note">Rangkorrelation (Spearman ρ) zwischen Fallrate je 100.000 EW und Stimmenanteil je Partei, auf Gemeindeebene, nur Gemeinden mit mindestens 3 Fällen im Gebiet. Parteien nur ab 100 Gemeinden mit Ergebnis. Stärke: ab 0,5 stark, ab 0,3 mittel, sonst schwach.</p>
+      <div class="tablewrap"><table><thead><tr><th>Partei</th><th class="num">ρ</th><th>Stärke</th><th class="num">Gemeinden</th></tr></thead><tbody id="aw-zus-body"></tbody></table></div>
+      <canvas id="aw-scatter"></canvas>
+      <p class="note">Jeder Punkt ist ein Wahlkreis: AfD-Anteil gegen Fallrate des Wahlkreises (Fälle je 100.000 Einwohner). Zusammenhang ist keine Ursache.</p>
+    </div>
+
+    <h2>Zusammenhänge</h2>
+    <div class="card"><ul id="aw-corr"></ul>
+      <p class="note">Rangkorrelation nach Spearman (ρ) über Gemeinden mit mindestens 3 Fällen. Zusammenhänge sind keine Ursachen. Die AfD-Quote gilt für den Wahlkreis (Bundestagswahl 2025, Näherung).</p>
+    </div>
+    <details class="card"><summary>Befunde zur Gesamtauswertung (ungefiltert, Stand 27.11.2026)</summary>
+      <ul>
+        <li><b>2015 und 2016</b> sind die Ausreißer: 2.394 und 4.820 Fälle gegenüber rund 580 pro Jahr im Mittel 2003–2014 und rund 1.700 pro Jahr 2018–2025. Das liegt auch an der Datenlage: Für 2014–2017 gibt es zusätzlich eine bundesweite Chronik (Mut gegen rechte Gewalt, ARVIG).</li>
+        <li><b>Angriffe auf Unterkünfte</b> und <b>Angriffe auf Geflüchtete</b> verlaufen stark parallel (r = 0,80).</li>
+        <li><b>Körperverletzung</b> und <b>Tätlicher Übergriff</b> korrelieren stark (r = 0,90).</li>
+        <li><b>Länder:</b> Sachsen hat rund 31 % aller Fälle, Berlin 15 %, Brandenburg 12 %. Die Anteile spiegeln vor allem, wie dicht die Chroniken der Länder sind: Für Niedersachsen, Schleswig-Holstein, Hamburg und das Saarland gibt es keine eigene Chronik in den Daten.</li>
+        <li><b>Zeitraum:</b> Die Chroniken reichen bis 2026; für Baden-Württemberg und Rheinland-Pfalz gibt es ab Mai 2021 keine öffentliche Chronik, für Bayern nur München.</li>
+      </ul>
+    </details>
+
+    <h2>Methodik und Erläuterungen</h2>
+    <div class="card">
+      <ul>
+        <li><b>Rangkorrelation nach Spearman (ρ):</b> misst, wie gleichläufig zwei Größen sind, ohne dass die Form der Beziehung festgelegt ist. <a class="src-de" href="https://de.wikipedia.org/wiki/Spearmans_Rangkorrelationskoeffizient" target="_blank" rel="noopener noreferrer">Wikipedia (DE)</a><a class="src-en" href="https://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient" target="_blank" rel="noopener noreferrer">Wikipedia (EN)</a></li>
+        <li><b>Standardabweichung:</b> Streuung um den Mittelwert. Sie dient hier zur Einordnung der Ausreißer in den Jahren. <a class="src-de" href="https://de.wikipedia.org/wiki/Standardabweichung" target="_blank" rel="noopener noreferrer">Wikipedia (DE)</a><a class="src-en" href="https://en.wikipedia.org/wiki/Standard_deviation" target="_blank" rel="noopener noreferrer">Wikipedia (EN)</a></li>
+        <li><b>Fälle je 100.000 Einwohner:</b> Fallzahl geteilt durch Einwohnerzahl mal 100.000. So werden Gemeinden unterschiedlicher Größe vergleichbar. <a class="src-de" href="https://de.wikipedia.org/wiki/Inzidenz" target="_blank" rel="noopener noreferrer">Wikipedia (DE)</a><a class="src-en" href="https://en.wikipedia.org/wiki/Incidence_(epidemiology)" target="_blank" rel="noopener noreferrer">Wikipedia (EN)</a></li>
+        <li><b>Wahlkreis-Zuordnung:</b> Gemeinden gelten für den ganzen Wahlkreis. Wahlergebnisse auf Gemeindeebene sind deshalb eine Näherung. <a class="src-de" href="https://de.wikipedia.org/wiki/Bundestagswahlkreis" target="_blank" rel="noopener noreferrer">Wikipedia (DE)</a><a class="src-en" href="https://en.wikipedia.org/wiki/Electoral_district" target="_blank" rel="noopener noreferrer">Wikipedia (EN)</a></li>
+        <li><b>Bundestagswahl 2025:</b> Ergebnisse und Zweitstimme. <a class="src-de" href="https://de.wikipedia.org/wiki/Bundestagswahl_2025" target="_blank" rel="noopener noreferrer">Wikipedia (DE)</a><a class="src-en" href="https://en.wikipedia.org/wiki/2025_German_federal_election" target="_blank" rel="noopener noreferrer">Wikipedia (EN)</a></li>
+      </ul>
+      <p class="note">Die Links führen zu frei zugänglichen Erklärungen auf Wikipedia.</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p><strong>Quellen</strong></p>
+    <ul>
+      <li><a href="https://gdz.bkg.bund.de/index.php/default/digitale-geodaten/verwaltungsgebiete.html" target="_blank" rel="noopener noreferrer">Gemeindegrenzen und Einwohnerzahlen, BKG VG250-EW (dl-de/by-2-0)</a></li>
+      <li><a href="https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GVAuszugJ/31122025_Auszug_GV.html" target="_blank" rel="noopener noreferrer">Destatis, Gemeindeverzeichnis 31.12.2025 (Einwohner, Männer, Frauen)</a></li>
+      <li><a href="https://bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin, Bundestagswahl 2025 (Wahlkreise, Zuordnung der Gemeinden)</a></li>
+      <li><a href="https://ergebnisse.zensus2022.de/datenbank/online/" target="_blank" rel="noopener noreferrer">Zensus 2022, Tabellen 1000A-1019 (Staatsangehörigkeit), 2000S-1003 (Beruflicher Abschluss) und 2000S-1001 (Erwerbsstatus), Stand 15.05.2022, Datenlizenz Deutschland, Namensnennung 2.0</a></li>
+      <li><a href="https://www.amadeu-antonio-stiftung.de/todesopfer-rechter-gewalt/" target="_blank" rel="noopener noreferrer">Amadeu Antonio Stiftung, Todesopfer rechter Gewalt (Liste, Faktenangaben; Rechte an Texten bei der Stiftung)</a></li>
+      <li><a href="https://www.bka.de/DE/AktuelleInformationen/StatistikenLagebilder/PolizeilicheKriminalstatistik/PKS2025/pks2025_node.html" target="_blank" rel="noopener noreferrer">Polizeiliche Kriminalstatistik (BKA), Kreise: Straftaten insgesamt 2025 (Tabelle 01) und 2014 (Grundtabelle Kreise), Datenlizenz Deutschland – Namensnennung 2.0</a></li>
+      <li><a href="https://www-genesis.destatis.de/" target="_blank" rel="noopener noreferrer">Destatis, GENESIS-Online (Bevölkerung, Straftaten, Arbeitslosigkeit)</a></li>
+      <li><a href="https://www.regionalstatistik.de/" target="_blank" rel="noopener noreferrer">Statistische Ämter des Bundes und der Länder, Regionalstatistik</a></li>
+      <li><a href="https://www.bundeswahlleiterin.de/" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin, Wahlergebnisse</a></li>
+      <li><a href="https://dserver.bundestag.de/" target="_blank" rel="noopener noreferrer">Bundestagsdrucksachen (Chronik-Quellen)</a></li>
+      <li><a href="https://github.com/davben/arvig" target="_blank" rel="noopener noreferrer">ARVIG – Anti-Refugee Violence in Germany (Benček/Strasheim), Daten der Chronik von Mut gegen rechte Gewalt, CC0, 2014 bis 2017</a></li>
+      <li><a href="https://github.com/steffen-stell/btw_data" target="_blank" rel="noopener noreferrer">Bundestagswahlen 1953–2017 nach Wahlkreisen</a> und <a href="https://github.com/max-alletsee/tidy_bundestag" target="_blank" rel="noopener noreferrer">1949</a>, Daten der Bundeswahlleiterin (aufbereitet)</li>
+      <li>Bundestagswahl 2021: Die Bundeswahlleiterin, Ergebnisse nach Wahlkreisen, Stand 23.02.2024, <a href="https://bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Open-Data-Angebot</a>, Datenlizenz Deutschland – Namensnennung 2.0</li>
+      <li><a href="https://www.opferperspektive.de/category/chronologie-rechter-angriffe" target="_blank" rel="noopener noreferrer">Opferperspektive e.V. – Chronologie rechter Angriffe (Brandenburg), Abruf 27.11.2026, 2000 bis 2026</a>: jeder Fall verlinkt auf die Einzelseite; Rechte an den Texten bei der Opferperspektive.</li>
+      <li>Chroniken der Beratungsstellen ab Mai 2021, Abruf der Websites am 27.11.2026: <a href="https://www.raa-sachsen.de/support/chronik" target="_blank" rel="noopener noreferrer">RAA Sachsen</a>, <a href="https://www.reachoutberlin.de/de/Unsere%20Arbeit/Angriffe%20in%20Berlin/" target="_blank" rel="noopener noreferrer">ReachOut (Berlin)</a>, <a href="https://lobbi-mv.de/chronologie/" target="_blank" rel="noopener noreferrer">LOBBI (Mecklenburg-Vorpommern)</a>, <a href="https://ezra.de/chronik/" target="_blank" rel="noopener noreferrer">ezra (Thüringen)</a>, <a href="https://www.mobile-opferberatung.de/monitoring/chronik-2025/" target="_blank" rel="noopener noreferrer">Mobile Opferberatung (Sachsen-Anhalt)</a>, <a href="https://muenchen-chronik.de/chronik/" target="_blank" rel="noopener noreferrer">München-Chronik</a>, <a href="https://keine-randnotiz.de/" target="_blank" rel="noopener noreferrer">Keine Randnotiz (Bremen)</a>, <a href="https://hessenschauthin.de/chronik/" target="_blank" rel="noopener noreferrer">Hessenschauthin (Hessen)</a>, <a href="https://www.opferberatung-rheinland.de/unsere-arbeit/chronik-rechter-gewalt/" target="_blank" rel="noopener noreferrer">Opferberatung Rheinland (Nordrhein-Westfalen)</a>. Rechte an den Texten bei den Beratungsstellen.</li>
+      <li><a href="https://tatortrechts.de/" target="_blank" rel="noopener noreferrer">Tatort Rechts – Chroniken der Beratungsstellen, Abruf 27.11.2026 (Fälle 2001 bis April 2021)</a>: LEUCHTLINIE (Baden-Württemberg), München-Chronik, ReachOut (Berlin), Keine Randnotiz (Bremen), response. (Hessen), LOBBI (Mecklenburg-Vorpommern), Opferberatung Rheinland (Nordrhein-Westfalen), m*power (Rheinland-Pfalz), RAA Sachsen, Mobile Opferberatung (Sachsen-Anhalt), ezra (Thüringen). Rechte an den Texten bei den Beratungsstellen; jeder Fall verlinkt auf die Chronik.</li>
+      <li>GERDA – German Election Database (Gemeindedaten Bundestagswahlen 1949–1969, 1980–1987 und 1990–2025, Zweitstimmen): Heddesheimer, Hilbig, Sichart &amp; Wiedemann, <a href="https://doaj.org/article/955b0d200b2a4d4f94bf2ebb54920dcf" target="_blank" rel="noopener noreferrer">Scientific Data (2025)</a>, Lizenz CC BY 4.0. Die Gemeindewerte für 1980–2025 sind aus den Gemeinde-Dateien von GERDA abgeleitet (1980–1987 nur Westdeutschland); die Werte wurden gegen die Bundesergebnisse geprüft.</li>
+    </ul>
+    <p>Die Chronik-Daten stammen aus Bundestagsdrucksachen, Antworten der Bundesregierung und Landesministerien, Polizeiangaben und Beratungsregistern. Die Gemeindegrenzen dürfen frei genutzt, aber nicht verkauft werden.</p>
+    <p>Fälle aus Tatort Rechts: Die Kategorie stammt aus der Tatangabe der Chronik oder wurde nach Stichworten in der Beschreibung zugeordnet. Straßennamen sind entfernt. Fälle am selben Tag in derselben Gemeinde wie ein vorhandener Fall (in Großstädten zusätzlich gleiche Kategorie) gelten als Dublette und sind ausgelassen. Die Chroniken von Opferperspektive und der Amadeu Antonio Stiftung stammen aus den eigenen Quellen.</p>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>/*LEAFLET_JS*/</script>
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Hilfsfunktionen ----------
+  function el(tag, props, children) {
+    var n = document.createElement(tag);
+    if (props) for (var k in props) {
+      if (k === "text") n.textContent = props[k];
+      else if (k === "class") n.className = props[k];
+      else n.setAttribute(k, props[k]);
+    }
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function loc() { return typeof LANG !== "undefined" && LANG === "en" ? "en-US" : "de-DE"; }
+  function fmt(n) { return (n == null || isNaN(n)) ? "–" : Number(n).toLocaleString(loc()); }
+  function pct(n, d) { return (n == null || !d) ? "–" : (n / d * 100).toLocaleString(loc(), { maximumFractionDigits: 1 }) + " %"; }
+  function fmtPct(v) { return v == null || isNaN(v) ? "–" : Number(v).toLocaleString(loc(), { maximumFractionDigits: 1 }) + " %"; }
+  function deDate(iso) { var p = (iso || "").split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : (iso || ""); }
+  function urlsOf(s) {
+    if (!s) return [];
+    return s.split(/\s*[;|]\s*|\s+(?=https?:\/\/)/).filter(function (u) { return /^https?:\/\//.test(u); });
+  }
+  // Quellenname ist der Link (erste URL); weitere URLs als "Quelle 2", "Quelle 3"
+  function sourceNodes(c) {
+    var us = urlsOf(c.urls).slice(0, 3);
+    if (!us.length) return [document.createTextNode(c.quelle || "Quelle nicht angegeben")];
+    var out = [extLink(us[0], c.quelle || "Quelle")];
+    us.slice(1).forEach(function (u, i) { out.push(document.createTextNode(" · ")); out.push(extLink(u, "Quelle " + (i + 2))); });
+    return out;
+  }
+  function extLink(href, text) {
+    return el("a", { href: href, target: "_blank", rel: "noopener noreferrer", text: text });
+  }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
+  function katClick(obj, val, ev) {
+    var multi = !!(ev && (ev.ctrlKey || ev.metaKey));
+    if (val === "") { Object.keys(obj).forEach(function (k) { delete obj[k]; }); return; }
+    if (multi) { if (obj[val]) delete obj[val]; else obj[val] = 1; return; }
+    var alreadyOnly = hasKeys(obj) && Object.keys(obj).length === 1 && obj[val];
+    Object.keys(obj).forEach(function (k) { delete obj[k]; });
+    if (!alreadyOnly) obj[val] = 1;
+  }
+  function hasKeys(o) { for (var k in o) if (o.hasOwnProperty(k)) return true; return false; }
+
+  var PALETTE = ["#fde9dc", "#f9b98c", "#ee7a52", "#c2362f", "#6e0f1b"];
+  // Feste Klassen für Fallzahlen: 1 | 2–4 | 5–19 | 20–99 | ab 100
+  var ABS_BREAKS = [1, 4, 19, 99];
+  function nice(v) { if (!v) return v; var p = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; }
+  var NA_COL = "#b5afa5";
+  var LAND_COL = "#2f6fbf";
+  var CITY_ZOOM = 7;
+
+  // ---------- Daten ----------
+  var WH = null, WG = null, WMAP = null, awWahlMode = "bar", TO = [], TOLIM = 60, CASES = [], GEO = null, LAND = null, STAT = {}, WAHL = {};
+  var ags2name = {}, ags2land = {}, ags2ewz = {}, ags2rp = {};
+
+  Promise.all([
+    Promise.all([fetch("faelle-1.json").then(function (r) { return r.json(); }), fetch("faelle-2.json").then(function (r) { return r.json(); })]).then(function (p) { return p[0].concat(p[1]); }),
+    fetch("gemeinden.geojson").then(function (r) { return r.json(); }),
+    fetch("laender.geojson").then(function (r) { return r.json(); }),
+    fetch("statistik.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+    fetch("wahl.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  ]).then(function (res) {
+    CASES = res[0]; GEO = res[1]; LAND = res[2]; STAT = res[3] || {}; WAHL = res[4] || {};
+    fetch("todesopfer.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }).then(function (t) { TO = t; TOAGS = {}; TOCNT = {}; t.forEach(function (x) { if (x.ags) { TOAGS[x.ags] = true; TOCNT[x.ags] = (TOCNT[x.ags] || 0) + 1; } }); initTO(); renderTO(); updateTodesChip(); if (typeof update === "function" && GEO && polyLayer) update(); });
+    GEO.features.forEach(function (f) {
+      var p = f.properties;
+      ags2name[p.ags] = p.name; ags2land[p.ags] = p.land; ags2ewz[p.ags] = p.ewz; ags2rp[p.ags] = p.rp;
+    });
+    initFilters();
+    initMap();
+    update();
+    buildAwFilters();
+    renderAW();
+    fetch("wahl_hist.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) { WH = d;
+      return fetch("wahl_gem.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (g) { WG = g; initWahlHist(); applyWahlMap(); renderAW(); }); });
+  }).catch(function () {
+    document.getElementById("panel").textContent = "Die Daten konnten nicht geladen werden. Bitte die Seite neu laden.";
+  });
+
+  // ---------- Zustand ----------
+  var TO_COL = "#5b2a86", TOAGS = {}, TOCNT = {};
+  var F = { todes: false, jahr: "", kats: {}, land: "", q: "", mode: "abs", ags: {}, klassen: {}, focus: null, limit: 100 };
+  var map, polyLayer, landHit, landLayer, landLabels, cityLabels, markerLayer;
+  var counts = {}, classOfAgs = {}, breaks = [];
+
+  function initFilters() {
+    var kats = {}, lands = {};
+    CASES.forEach(function (c) { kats[c.kategorie] = 1; });
+    Object.keys(ags2land).forEach(function (a) { lands[ags2land[a]] = 1; });
+    fill("f-kat", Object.keys(kats).sort());
+    var catN = {};
+    CASES.forEach(function (c) { catN[c.kategorie] = (catN[c.kategorie] || 0) + 1; });
+    var chipBox = document.getElementById("kat-chips");
+    function addChip(val, label, n) {
+      var b = el("button", { type: "button", class: "chip", "data-kat": val, text: label + " (" + fmt(n) + ")" });
+      b.onclick = function (ev) { katClick(F.kats, val, ev); document.getElementById("f-kat").value = hasKeys(F.kats) && Object.keys(F.kats).length === 1 ? Object.keys(F.kats)[0] : ""; F.limit = 100; update(); };
+      chipBox.appendChild(b);
+    }
+    addChip("", "Alle", CASES.length);
+    Object.keys(kats).sort().forEach(function (k) { addChip(k, k, catN[k]); });
+    syncKatChips();
+    fill("f-land", Object.keys(lands).sort());
+    var yrs = {}; CASES.forEach(function (c) { yrs[c.date.slice(0, 4)] = 1; });
+    fill("f-jahr", Object.keys(yrs).sort().reverse());
+    function fill(id, values) {
+      var s = document.getElementById(id);
+      values.forEach(function (v) { s.appendChild(el("option", { value: v, text: v })); });
+    }
+    document.getElementById("f-jahr").onchange = function (e) { F.jahr = e.target.value; F.limit = 100; update(); };
+    document.getElementById("f-kat").onchange = function (e) { F.kats = {}; if (e.target.value) F.kats[e.target.value] = 1; F.limit = 100; update(); };
+    document.getElementById("f-land").onchange = function (e) { F.land = e.target.value; F.limit = 100; if (F.land) zoomToLand(F.land); update(); };
+    document.getElementById("m-scope-de").onclick = function () { setScope("de"); F.land = ""; document.getElementById("f-land").value = ""; zoomToAll(); update(); };
+    document.getElementById("m-scope-land").onclick = function () { setScope("land"); };
+    var t = null;
+    document.getElementById("f-q").oninput = function (e) {
+      clearTimeout(t);
+      t = setTimeout(function () { F.q = e.target.value.trim().toLowerCase(); F.limit = 100; update(); }, 200);
+    };
+    document.getElementById("m-abs").onclick = function () { setMode("abs"); };
+    document.getElementById("m-rate").onclick = function () { setMode("rate"); };
+  }
+  function setScope(s) {
+    document.getElementById("m-scope-de").setAttribute("aria-pressed", s === "de");
+    document.getElementById("m-scope-land").setAttribute("aria-pressed", s === "land");
+    document.getElementById("f-land-wrap").hidden = s !== "land";
+  }
+  function zoomToLand(name) {
+    if (!landLayer || !map) return;
+    landLayer.eachLayer(function (l) {
+      if (l.feature && l.feature.properties && l.feature.properties.name === name) map.fitBounds(l.getBounds(), { padding: [20, 20] });
+    });
+  }
+  function zoomToAll() {
+    if (polyLayer && map) map.fitBounds(polyLayer.getBounds(), { padding: [10, 10] });
+  }
+  function setMode(m) {
+    F.mode = m;
+    document.getElementById("m-abs").setAttribute("aria-pressed", m === "abs");
+    document.getElementById("m-rate").setAttribute("aria-pressed", m === "rate");
+    update();
+  }
+
+  // Filter in einer Reihe: Jahr, Kategorie, Land, Suche, Gemeinde-Auswahl
+  function baseOk(c) {
+    if (F.jahr && c.date.slice(0, 4) !== F.jahr) return false;
+    if (hasKeys(F.kats) && !F.kats[c.kategorie]) return false;
+    if (F.land && ags2land[c.ags] !== F.land) return false;
+    if (F.q) {
+      var hay = (c.beschreibung + " " + c.gemeinde + " " + c.ort + " " + c.kategorie + " " + c.quelle).toLowerCase();
+      if (hay.indexOf(F.q) === -1) return false;
+    }
+    if (hasKeys(F.ags) && !F.ags[c.ags]) return false;
+    if (F.todes && !TOAGS[c.ags]) return false;
+    return true;
+  }
+  function toVisible(a) {
+    return !!TOAGS[a] && (!F.land || ags2land[a] === F.land) && (!hasKeys(F.ags) || !!F.ags[a]);
+  }
+
+  // Violett nur, wenn die Straftat „Todesopfer“ gewählt ist; sonst gilt die Farbskala der Fälle
+  function toFill(a) { return toVisible(a) && !!(F.kats && F.kats["Todesopfer"]); }
+  function rateOf(ags) { var e = ags2ewz[ags]; return e ? (counts[ags] || 0) / e * 100000 : null; }
+
+  function computeClasses() {
+    var vals = [];
+    GEO.features.forEach(function (f) {
+      var a = f.properties.ags;
+      var v = F.mode === "abs" ? (counts[a] || 0) : rateOf(a);
+      if (v != null && v > 0) vals.push(v);
+    });
+    vals.sort(function (a, b) { return a - b; });
+    breaks = [];
+    if (F.mode === "abs") breaks = ABS_BREAKS.slice();
+    else if (vals.length) {
+      for (var i = 1; i < 5; i++) breaks.push(nice(vals[Math.min(vals.length - 1, Math.floor(vals.length * i / 5))]));
+      breaks = breaks.filter(function (b, i) { return i === 0 || b > breaks[i - 1]; });
+    }
+    classOfAgs = {};
+    GEO.features.forEach(function (f) {
+      var a = f.properties.ags;
+      if (F.mode === "rate" && !ags2ewz[a]) { classOfAgs[a] = "na"; return; }
+      var v = F.mode === "abs" ? (counts[a] || 0) : rateOf(a);
+      if (!v) { classOfAgs[a] = null; return; }
+      var i = 0; while (i < breaks.length && v > breaks[i]) i++;
+      classOfAgs[a] = Math.min(i, 4);
+    });
+  }
+
+  // Gleicher Hinweis mit Pfeilen für jede seitlich scrollbare Tabelle (auch mobil)
+  var SCROLL_HINT_HTML = '<span>\u2192 Weitere Spalten rechts: Tabelle seitlich scrollen</span><span><button type="button" class="sh-l" aria-label="Nach links scrollen">\u2190</button> <button type="button" class="sh-r" aria-label="Nach rechts scrollen">\u2192</button></span>';
+  function initTableScroll() {
+    document.querySelectorAll(".tablewrap").forEach(function (w) {
+      if (w.dataset.scrollInit) return;
+      w.dataset.scrollInit = "1";
+      var h = w.id === "stat-wrap" ? document.getElementById("stat-hint") : null;
+      if (!h) {
+        h = document.createElement("div");
+        h.className = "scroll-hint"; h.hidden = true; h.innerHTML = SCROLL_HINT_HTML;
+        w.parentNode.insertBefore(h, w);
+      }
+      var bl = h.querySelector("#stat-left, .sh-l"), br = h.querySelector("#stat-right, .sh-r");
+      function step(d) { w.scrollBy({ left: d * w.clientWidth * 0.7, behavior: "smooth" }); }
+      bl.onclick = function () { step(-1); };
+      br.onclick = function () { step(1); };
+      function upd() {
+        var max = w.scrollWidth - w.clientWidth, over = max > 4;
+        h.hidden = !over;
+        bl.disabled = w.scrollLeft <= 4;
+        br.disabled = w.scrollLeft >= max - 4;
+      }
+      w.addEventListener("scroll", upd, { passive: true });
+      window.addEventListener("resize", upd);
+      if (window.ResizeObserver) { var ro = new ResizeObserver(upd); ro.observe(w); if (w.firstElementChild) ro.observe(w.firstElementChild); }
+      upd(); setTimeout(upd, 300);
+    });
+  }
+  function startTableScroll() {
+    initTableScroll();
+    if (window.MutationObserver) new MutationObserver(initTableScroll).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState !== "loading") startTableScroll(); else document.addEventListener("DOMContentLoaded", startTableScroll);
+
+  // ---------- Karte ----------
+  function initMap() {
+    map = L.map("map", { zoomSnap: 0.25, minZoom: 5, maxZoom: 12, attributionControl: true });
+    map.attributionControl.setPrefix(false);
+    map.attributionControl.addAttribution("Gemeindegrenzen © BKG (VG250-EW), dl-de/by-2-0");
+
+    polyLayer = L.geoJSON(GEO, {
+      style: styleFor,
+      onEachFeature: function (f, layer) {
+        layer.on("click", function () { toggleAgs(f.properties.ags); });
+        layer.on("mouseover", function () { layer.setStyle({ weight: 1.2, color: "#000", dashArray: null }); });
+        layer.on("mouseout", function () { polyLayer.resetStyle(layer); });
+        layer.bindTooltip(function () { return tip(f.properties); }, { sticky: true });
+      }
+    }).addTo(map);
+
+    landLayer = L.geoJSON(LAND, { interactive: false, style: { color: LAND_COL, weight: 2.2, fill: false, opacity: 1 } }).addTo(map);
+    // Unsichtbare, breite Linie über den Landesgrenzen, damit sie klickbar sind
+    landHit = L.geoJSON(LAND, {
+      style: { color: "#000", weight: 12, opacity: 0, fill: false },
+      onEachFeature: function (f, layer) {
+        layer.on("click", function () { toggleLand(f.properties.name); });
+        layer.bindTooltip(function () { return escH(f.properties.name) + wahlTip(f.properties.name); }, { sticky: true });
+      }
+    }).addTo(map);
+
+    markerLayer = L.layerGroup().addTo(map);
+    landLabels = L.layerGroup();
+    cityLabels = L.layerGroup();
+    LAND.features.forEach(function (f) {
+      var c = L.latLng(f.properties.lp[1], f.properties.lp[0]);
+      var m = L.marker(c, { icon: labelIcon(f.properties.name, "land"), keyboard: true, title: f.properties.name });
+      m.on("click", function () { toggleLand(f.properties.name); });
+      landLabels.addLayer(m);
+    });
+    GEO.features.forEach(function (f) {
+      var p = f.properties;
+      if ((p.ewz || 0) < 100000) return;
+      var m = L.marker([p.rp[1], p.rp[0]], { icon: labelIcon(p.name, "stadt"), keyboard: true, title: p.name });
+      m.on("click", function () { toggleAgs(p.ags); });
+      cityLabels.addLayer(m);
+    });
+
+    map.fitBounds(polyLayer.getBounds(), { padding: [8, 8] });
+    map.on("zoomend", syncLabels);
+    syncLabels();
+  }
+
+  function labelIcon(text, kind) {
+    var html = kind === "land" ? esc(text).replace(/-/g, "-<br>") : esc(text);
+    return L.divIcon({ className: "lbl lbl-" + kind, html: html, iconSize: null });
+  }
+  function syncLabels() {
+    if (!map) return;
+    if (map.getZoom() >= CITY_ZOOM) { map.removeLayer(landLabels); map.addLayer(cityLabels); }
+    else { map.removeLayer(cityLabels); map.addLayer(landLabels); }
+  }
+
+  function tip(p) {
+    if (WMAP && WMAP.gem) { var wv = WMAP.vals[p.ags]; return p.name + " (" + p.land + ") · " + WMAP.label + " " + WMAP.y + ": " + (wv == null ? (LANG === "en" ? "no data" : "keine Daten") : pct1(wv) + " %"); }
+    var c = counts[p.ags] || 0;
+    var rate = p.ewz ? fmtPct(c / p.ewz * 100000).replace(" %", "") : "k. A.";
+    return p.name + " (" + p.land + ") · " + fmt(c) + " Fälle" + (p.ewz ? " · " + rate + " pro 100.000 EW" : "") + (TOCNT[p.ags] ? " · " + fmt(TOCNT[p.ags]) + " Todesopfer" : "");
+  }
+
+  function styleFor(f) {
+    var p = f.properties;
+    if (WMAP && WMAP.gem) {
+      var wv = WMAP.vals[p.ags];
+      return { weight: 0.35, color: "#6f6a62", dashArray: "2 2", opacity: 0.8,
+        fillColor: wv == null ? NA_COL : wahlCol(wv / WMAP.max, WMAP.rechts), fillOpacity: wv == null ? 0.35 : 0.85 };
+    }
+    var cls = classOfAgs[p.ags];
+    var col = cls === "na" ? NA_COL : (cls == null ? null : PALETTE[cls]);
+    // Klick auf eine Einfärbung in der Legende: nur Gemeinden dieser Stufe(n) einfärben
+    if (hasKeys(F.klassen) && cls != null && !F.klassen[String(cls)]) col = null;
+    var sel = F.focus === p.ags || F.ags[p.ags];
+    return {
+      weight: sel ? 1.4 : 0.35,
+      color: sel ? "#000" : "#6f6a62",
+      dashArray: sel ? null : "2 2",
+      fillColor: toFill(p.ags) ? TO_COL : (col || "transparent"),
+      fillOpacity: toFill(p.ags) ? 0.9 : (col ? 0.85 : 0),
+      opacity: 0.8
+    };
+  }
+
+  function drawMarkers(shown) {
+    markerLayer.clearLayers();
+    return; // Punkte entfallen: Die Karte zeigt nur die Einfärbung der Gemeinden.
+    if (WMAP && WMAP.gem && map.hasLayer(markerLayer)) map.removeLayer(markerLayer);
+    GEO.features.forEach(function (f) {
+      var p = f.properties;
+      if (!toVisible(p.ags)) return;
+      var m = L.circleMarker([p.rp[1], p.rp[0]], { radius: Math.min(14, 5 + 2 * Math.sqrt(TOCNT[p.ags])), color: "#ffffff", weight: 2, fillColor: TO_COL, fillOpacity: 1 });
+      m.on("click", function () { toggleAgs(p.ags); });
+      m.bindTooltip(tip(p), { direction: "top" });
+      markerLayer.addLayer(m);
+    });
+    GEO.features.forEach(function (f) {
+      var p = f.properties;
+      var c = shown[p.ags] || 0;
+      if (!c) return;
+      var r = Math.min(16, 2.5 + 1.6 * Math.log(Math.max(1, c)));
+      var m = L.circleMarker([p.rp[1], p.rp[0]], { radius: r, color: "#ffffff", weight: 1, fillColor: "#8a1c1c", fillOpacity: 0.75 });
+      m.on("click", function () { toggleAgs(p.ags); });
+      m.bindTooltip(tip(p), { direction: "top" });
+      markerLayer.addLayer(m);
+    });
+  }
+
+  // ---------- Filteraktionen ----------
+  function toggleAgs(ags) {
+    if (F.ags[ags]) delete F.ags[ags]; else F.ags[ags] = true;
+    F.focus = ags;
+    F.limit = 100;
+    update();
+  }
+  function toggleLand(name) {
+    F.land = F.land === name ? "" : name;
+    document.getElementById("f-land").value = F.land;
+    F.limit = 100;
+    update();
+  }
+  function toggleKlasse(k) {
+    var key = String(k);
+    if (F.klassen[key]) delete F.klassen[key]; else F.klassen[key] = true;
+    F.limit = 100;
+    update();
+  }
+
+  function renderChips() {
+    var box = document.getElementById("chips");
+    box.textContent = "";
+    var items = [];
+    if (F.jahr) items.push(["Jahr " + F.jahr, function () { F.jahr = ""; document.getElementById("f-jahr").value = ""; }]);
+    Object.keys(F.kats).forEach(function (k) { items.push([k, function () { delete F.kats[k]; }]); });
+    if (F.land) items.push([F.land, function () { F.land = ""; document.getElementById("f-land").value = ""; }]);
+    if (F.todes) items.push(["Gemeinden mit Todesopfern", function () { F.todes = false; }]);
+    if (F.q) items.push(["Suche: " + F.q, function () { F.q = ""; document.getElementById("f-q").value = ""; }]);
+    Object.keys(F.ags).forEach(function (a) { items.push([ags2name[a], function () { delete F.ags[a]; if (F.focus === a) F.focus = null; }]); });
+    Object.keys(F.klassen).forEach(function (k) {
+      var label = k === "na" ? "ohne Einwohnerzahl" : (classRangeLabel(Number(k)));
+      items.push(["Einfärbung: " + label, function () { delete F.klassen[k]; }]);
+    });
+    items.forEach(function (it) {
+      box.appendChild(el("span", { class: "chip" }, [
+        document.createTextNode(it[0]),
+        el("button", { type: "button", "aria-label": "Filter entfernen: " + it[0], text: "×" })
+      ]));
+      var btn = box.lastChild.lastChild;
+      btn.onclick = function () { it[1](); F.limit = 100; update(); };
+    });
+    if (items.length) {
+      var all = el("button", { type: "button", text: "Alle Filter zurücksetzen" });
+      all.onclick = resetAll;
+      box.appendChild(all);
+    }
+  }
+  function resetAll() {
+    F.todes = false; F.jahr = ""; F.kats = {}; F.land = ""; F.q = ""; F.ags = {}; F.klassen = {}; F.focus = null; F.limit = 100;
+    ["f-jahr", "f-kat", "f-land"].forEach(function (id) { document.getElementById(id).value = ""; });
+    document.getElementById("f-q").value = "";
+    update();
+  }
+
+  function classRangeLabel(i) {
+    var hi = i < breaks.length ? breaks[i] : null;
+    if (F.mode === "abs") {
+      var lo = i === 0 ? 1 : breaks[i - 1] + 1;
+      if (hi == null) return "ab " + fmt(lo);
+      return lo === hi ? fmt(lo) : fmt(lo) + " bis " + fmt(hi);
+    }
+    var l = i === 0 ? 0 : breaks[i - 1];
+    if (hi == null) return "über " + fmt(l);
+    return i === 0 ? "bis " + fmt(hi) : "über " + fmt(l) + " bis " + fmt(hi);
+  }
+
+  function drawLegend() {
+    var box = document.getElementById("legend");
+    box.textContent = "";
+    var unit = F.mode === "abs" ? "Fälle" : "pro 100.000 EW";
+    box.appendChild(el("span", { class: "muted", text: "Einfärbung (" + unit + "):" }));
+    var used = {};
+    Object.keys(classOfAgs).forEach(function (a) { if (classOfAgs[a] != null) used[classOfAgs[a]] = true; });
+    var allOn = !Object.keys(F.klassen).length;
+    var bAll = el("button", { type: "button", "aria-pressed": allOn ? "true" : "false" }, [document.createTextNode("Alle")]);
+    bAll.onclick = function () { if (allOn) return; F.klassen = {}; F.limit = 100; update(); };
+    box.appendChild(bAll);
+    [0, 1, 2, 3, 4].forEach(function (i) {
+      if (!used[i] || !breaks.length) return;
+      var on = !!F.klassen[String(i)];
+      var b = el("button", { type: "button", "aria-pressed": on ? "true" : "false" }, [
+        el("i", { style: "background:" + PALETTE[i] }),
+        document.createTextNode(classRangeLabel(i))
+      ]);
+      b.onclick = function () { toggleKlasse(i); };
+      box.appendChild(b);
+    });
+    if (used["na"] || F.mode === "rate") {
+      var hasNa = Object.keys(classOfAgs).some(function (a) { return classOfAgs[a] === "na"; });
+      if (hasNa) {
+        var on2 = !!F.klassen["na"];
+        var b2 = el("button", { type: "button", "aria-pressed": on2 ? "true" : "false" }, [
+          el("i", { style: "background:" + NA_COL }), document.createTextNode("keine Einwohnerzahl")
+        ]);
+        b2.onclick = function () { toggleKlasse("na"); };
+        box.appendChild(b2);
+      }
+    }
+  }
+
+  // ---------- Panel: Gemeinde-Detail ----------
+  function renderPanel(list) {
+    var panel = document.getElementById("panel");
+    panel.textContent = "";
+    var ags = F.focus;
+    if (!ags || !GEO) {
+      panel.appendChild(el("h2", { text: "Gemeinde auswählen" }));
+      panel.appendChild(el("p", { class: "muted", text: "Klicke auf eine Gemeinde, um Fälle und Statistik zu sehen." }));
+      return;
+    }
+    var feat = GEO.features.find(function (f) { return f.properties.ags === ags; });
+    var p = feat.properties;
+    var mine = list.filter(function (c) { return c.ags === ags; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    panel.appendChild(el("h2", { text: p.name }));
+    panel.appendChild(el("p", { class: "muted", text: p.land + " · AGS " + p.ags }));
+
+    var s = STAT[ags] || {};
+    var box = el("div", { class: "statbox" });
+    var dl = el("dl");
+    function row(label, abs, share) {
+      dl.appendChild(el("dt", { text: label }));
+      dl.appendChild(el("dd", { text: abs == null ? "–" : fmt(abs) }));
+      dl.appendChild(el("dd", { text: share == null ? "–" : fmtPct(share) }));
+    }
+    dl.appendChild(el("dt", { text: "Kennzahl", style: "font-size:14px;font-weight:700;color:var(--accent)" }));
+    dl.appendChild(el("dd", { text: "Absolut", style: "font-size:14px;font-weight:700;color:var(--accent)" }));
+    dl.appendChild(el("dd", { text: "%", style: "font-size:14px;font-weight:700;color:var(--accent)" }));
+    row("Einwohner", p.ewz || null, null);
+    row("Fälle in der Chronik", mine.length, p.ewz ? mine.length / p.ewz * 100 : null);
+    if (s.ewz_2006) row("Einwohner 2006 → Entwicklung", s.ewz_2006, p.ewz ? (p.ewz - s.ewz_2006) / s.ewz_2006 * 100 : null);
+    if (s.maenner) row("Männer", s.maenner.abs, s.maenner.pct);
+    if (s.frauen) row("Frauen", s.frauen.abs, s.frauen.pct);
+    if (s.straftaten) row("Straftaten im Kreis " + (s.straftaten.kreis || "") + " 2025 (je 100.000 EW: " + fmt(Math.round(s.straftaten.je100k)) + ")", s.straftaten.abs, null);
+    if (s.straftaten_2014) row("Straftaten im Kreis 2014 → Entwicklung", s.straftaten_2014, s.straftaten ? (s.straftaten.abs - s.straftaten_2014) / s.straftaten_2014 * 100 : null);
+    if (s.deutsche) row("Deutsche (Zensus 2022, Tab. 1000A-1019)", s.deutsche.abs, s.deutsche.pct);
+    if (s.auslaender) row("Ausländer und Sonstige (Zensus 2022, Tab. 1000A-1019)", s.auslaender.abs, s.auslaender.pct);
+    if (s.erwerb) {
+      var er = s.erwerb;
+      dl.appendChild(el("dt", { style: "grid-column:1/-1;margin-top:8px;font-size:14px;font-weight:700;color:var(--accent)" }, [
+        el("span", { text: "Erwerbsstatus (ab 15 Jahren)" }),
+        el("span", { text: "Zensus 2022, Tab. 2000S-1001, gerundet. Erwerbslose nach ILO (Befragung), nicht gemeldete Arbeitslose.", style: "display:block;font-size:10.5px;font-weight:400;line-height:1.3;color:var(--fg)" })
+      ]));
+      [["gesamt", "Personen ab 15 Jahren"], ["erwerbspersonen", "Erwerbspersonen"], ["erwerbstaetige", "· Erwerbstätige"], ["erwerbslose", "· Erwerbslose"], ["nichterwerb", "Nichterwerbspersonen"]].forEach(function (k) {
+        if (er[k[0]]) row(k[1], er[k[0]].abs, k[0] === "gesamt" ? 100 : er[k[0]].pct);
+      });
+      if (er.erwerbslosenquote != null) row("Erwerbslosenquote (Erwerbslose je Erwerbspersonen)", null, er.erwerbslosenquote);
+    }
+    if (s.bildung) {
+      var b = s.bildung;
+      dl.appendChild(el("dt", { style: "grid-column:1/-1;margin-top:8px;font-size:14px;font-weight:700;color:var(--accent)" }, [
+        el("span", { text: "Höchster beruflicher Abschluss (ab 15 Jahren)" }),
+        el("span", { text: "Zensus 2022, Tab. 2000S-1003, gerundet.", style: "display:block;font-size:10.5px;font-weight:400;line-height:1.3;color:var(--fg)" })
+      ]));
+      row("Personen ab 15 Jahren", b.gesamt, 100);
+      [["mit", "Mit Abschluss"], ["lehre", "· Lehre, duale Ausbildung"], ["fachschule", "· Fachschulabschluss"], ["hochschule", "· Bachelor, Master, Diplom, Promotion"], ["ohne", "Ohne Abschluss"]].forEach(function (k) {
+        if (b[k[0]]) row(k[1], b[k[0]].abs, b[k[0]].pct);
+      });
+    }
+    box.appendChild(dl);
+    if (!hasStats(s)) box.appendChild(el("p", { class: "muted", style: "margin:8px 0 0;font-size:12px", text: "Vergleichsdaten der Statistischen Ämter für diese Gemeinde fehlen noch." }));
+    panel.appendChild(box);
+
+    var w = WAHL["2025"];
+    if (w && w.gemeinde_wk && w.gemeinde_wk[ags] && w.wk[w.gemeinde_wk[ags]]) {
+      var wk = w.wk[w.gemeinde_wk[ags]];
+      panel.appendChild(el("h2", { text: "Bundestagswahl 2025 (Zweitstimme)" }));
+      panel.appendChild(el("p", { class: "muted", style: "font-size:12px", text: "Wahlkreis " + w.gemeinde_wk[ags] + " " + wk.name + ". " + w.hinweis }));
+      var ptab = el("table", { style: "min-width:0;font-size:12px" });
+      ptab.appendChild(el("thead", null, [el("tr", null, [el("th", { text: "Partei" }), el("th", { class: "num", text: "Absolut" }), el("th", { class: "num", text: "%" })])]));
+      var ptb = el("tbody");
+      Object.keys(wk.parteien).map(function (k) { return [k, wk.parteien[k]]; })
+        .sort(function (a, b) { return b[1].abs - a[1].abs; }).slice(0, 8).forEach(function (kv) {
+          ptb.appendChild(el("tr", null, [el("td", { text: kv[0] }), el("td", { class: "num", text: fmt(kv[1].abs) }), el("td", { class: "num", text: fmtPct(kv[1].pct) })]));
+        });
+      ptab.appendChild(ptb);
+      panel.appendChild(el("div", { class: "tablewrap", style: "margin-bottom:8px" }, [ptab]));
+    }
+
+    if (s.wahlen && s.wahlen.length) {
+      panel.appendChild(el("h2", { text: "Letzte Wahlergebnisse" }));
+      s.wahlen.slice(-5).forEach(function (w) {
+        var t = el("table", { style: "min-width:0;font-size:12px" });
+        t.appendChild(el("thead", null, [el("tr", null, [el("th", { text: "Wahl " + w.jahr }), el("th", { class: "num", text: "Absolut" }), el("th", { class: "num", text: "%" })])]));
+        var tb = el("tbody");
+        (w.ergebnisse || []).forEach(function (r) {
+          tb.appendChild(el("tr", null, [el("td", { text: r.partei }), el("td", { class: "num", text: fmt(r.abs) }), el("td", { class: "num", text: fmtPct(r.pct) })]));
+        });
+        t.appendChild(tb);
+        panel.appendChild(el("div", { class: "tablewrap", style: "margin-bottom:8px" }, [t]));
+      });
+    }
+
+    var tom = TO.filter(function (t) { return t.ags === ags; });
+    if (tom.length) {
+      panel.appendChild(el("h2", { text: "Todesopfer rechter Gewalt (" + fmt(tom.length) + ")" }));
+      tom.forEach(function (t) {
+        panel.appendChild(el("div", { class: "case" }, [
+          el("div", { class: "meta", text: deDate(t.datum) + (t.alter ? " · " + t.alter + (/^\d+$/.test(t.alter) ? " Jahre" : "") : "") + (t.status ? " · " + t.status : "") }),
+          el("div", { text: t.name }),
+          el("div", { class: "meta" }, [document.createTextNode("Quelle: "), extLink(t.url, "Amadeu Antonio Stiftung, Todesopfer rechter Gewalt")])
+        ]));
+      });
+    }
+    panel.appendChild(el("h2", { text: "Fälle (" + fmt(mine.length) + ")" }));
+    panel.appendChild(el("button", { type: "button", text: "Gemeinde abwählen" })).onclick = function () { F.focus = null; delete F.ags[ags]; update(); };
+    mine.slice(0, 50).forEach(function (c) {
+      panel.appendChild(el("div", { class: "case" }, [
+        el("div", { class: "meta", text: deDate(c.date) + " · " + c.kategorie }),
+        el("div", { text: c.beschreibung }),
+        el("div", { class: "meta" }, sourceNodes(c))
+      ]));
+    });
+    if (mine.length > 50) panel.appendChild(el("p", { class: "muted", text: "… und " + fmt(mine.length - 50) + " weitere, siehe Einzelfälle." }));
+  }
+
+  // ---------- Todesopfer ----------
+  function initTO() {
+    var sel = document.getElementById("to-land"), seen = {};
+    TO.forEach(function (t) { seen[t.land] = 1; });
+    Object.keys(seen).sort().forEach(function (l) { sel.appendChild(el("option", { text: l })); });
+    ["to-land", "to-status"].forEach(function (id) { document.getElementById(id).onchange = function () { TOLIM = 60; renderTO(); }; });
+    document.getElementById("to-q").oninput = function () { TOLIM = 60; renderTO(); };
+  }
+  function renderTO() {
+    var land = document.getElementById("to-land").value, st = document.getElementById("to-status").value,
+        q = document.getElementById("to-q").value.trim().toLowerCase();
+    var list = TO.filter(function (t) {
+      if (land && t.land !== land) return false;
+      if (st && t.status !== st) return false;
+      if (q && (t.name + " " + t.ort).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    document.getElementById("to-count").textContent = fmt(list.length) + " von " + fmt(TO.length) + " Einträgen";
+    var tb = document.getElementById("to-body");
+    tb.textContent = "";
+    list.slice(0, TOLIM).forEach(function (t) {
+      tb.appendChild(el("tr", null, [
+        el("td", { text: deDate(t.datum) }), el("td", { text: t.ort }), el("td", { text: t.land }), el("td", { text: t.name }),
+        el("td", { class: "num", text: t.alter || "–" }), el("td", { text: t.status || "–" }),
+        el("td", null, [extLink(t.url, "Amadeu Antonio Stiftung")])
+      ]));
+    });
+    var more = document.getElementById("to-more");
+    more.textContent = "";
+    if (list.length > TOLIM) {
+      var b = el("button", { type: "button", text: "Weitere anzeigen" });
+      b.onclick = function () { TOLIM += 60; renderTO(); };
+      more.appendChild(b);
+    }
+  }
+
+  function hasStats(s) { return !!(s && (s.ewz_2006 || s.maenner || s.frauen || s.straftaten || s.straftaten_2014 || s.deutsche || s.bildung || s.erwerb || s.wahlen)); }
+
+  // ---------- Vergleichstabelle ----------
+  function pairCell(obj, key, pctKey) {
+    if (!obj || !obj[key]) return "–";
+    return fmt(obj[key]) + " / " + (obj[pctKey] == null ? "–" : fmtPct(obj[pctKey]));
+  }
+  function renderStatTable(shown) {
+    var body = document.getElementById("stat-body");
+    body.textContent = "";
+    var ags = Object.keys(shown).sort(function (a, b) { return shown[b] - shown[a]; }).slice(0, 60);
+    var anyStat = Object.keys(STAT).length > 0;
+    document.getElementById("stat-note").textContent = anyStat
+      ? "Die ersten 60 Gemeinden nach Fallzahl. Quellen: Einwohner, Männer/Frauen: Destatis Gemeindeverzeichnis (31.12.2025). Deutsche/Ausländer: Zensus 2022, Tab. 1000A-1019. Erwerbslose: Zensus 2022, Tab. 2000S-1001. Berufsabschluss: Zensus 2022, Tab. 2000S-1003 (Gebietsstand 15.05.2022, nur Gemeinden, die der Zensus ausweist, gerundet). Straftaten: Polizeiliche Kriminalstatistik des BKA, Werte des Kreises 2025 und 2014. Leere Felder: keine Daten."
+      : "Die Vergleichsdaten der Statistischen Ämter (Geschlecht, Straftaten, Entwicklung seit 2006, Deutsche, Wahlen) sind noch nicht eingespielt. Die Spalten bleiben leer, bis die Daten vorliegen.";
+    ags.forEach(function (a) {
+      var s = STAT[a] || {};
+      var f = GEO.features.find(function (x) { return x.properties.ags === a; }).properties;
+      var c = shown[a];
+      var rate = f.ewz ? (c / f.ewz * 100000) : null;
+      var dev = (s.straftaten && s.straftaten_2014) ? fmtPct((s.straftaten.abs - s.straftaten_2014) / s.straftaten_2014 * 100) : "–";
+      var mw = s.maenner && s.frauen ? fmtPct(s.maenner.pct) + " / " + fmtPct(s.frauen.pct) : "–";
+      var nameCell = el("td", null, [el("button", { type: "button", style: "min-height:0;padding:2px 6px;border:none;background:none;color:var(--accent);text-decoration:underline;text-align:left;white-space:nowrap;font:inherit", text: f.name })]);
+      nameCell.firstChild.onclick = function () { F.focus = a; F.ags[a] = true; update(); };
+      body.appendChild(el("tr", null, [
+        nameCell,
+        el("td", { text: f.land }),
+        el("td", { class: "num", text: fmt(f.ewz) }),
+        el("td", { class: "num", text: fmt(c) }),
+        el("td", { class: "num", text: rate == null ? "k. A." : fmtPct(rate).replace(" %", "") }),
+        el("td", { class: "num", text: s.erwerb && s.erwerb.erwerbslose ? fmt(s.erwerb.erwerbslose.abs) + " / " + (s.erwerb.erwerbslosenquote == null ? "–" : fmtPct(s.erwerb.erwerbslosenquote)) : "–" }),
+        el("td", { class: "num", text: mw }),
+        el("td", { class: "num", text: s.straftaten ? fmt(s.straftaten.abs) + " / " + fmt(Math.round(s.straftaten.je100k)) : "–" }),
+        el("td", { class: "num", text: dev }),
+        el("td", { class: "num", text: s.deutsche ? fmt(s.deutsche.abs) + " / " + fmtPct(s.deutsche.pct) : "–" }),
+        el("td", { class: "num", text: s.auslaender ? fmt(s.auslaender.abs) + " / " + fmtPct(s.auslaender.pct) : "–" }),
+        el("td", { class: "num", text: s.bildung && s.bildung.ohne ? fmt(s.bildung.ohne.abs) + " / " + fmtPct(s.bildung.ohne.pct) : "–" })
+      ]));
+    });
+  }
+
+  // ---------- Einzelfälle ----------
+  function renderTable(list) {
+    var tb = document.getElementById("tbody");
+    tb.textContent = "";
+    list.slice(0, F.limit).forEach(function (c) {
+      tb.appendChild(el("tr", null, [
+        el("td", { class: "num", text: deDate(c.date) }),
+        el("td", { text: c.gemeinde }),
+        el("td", { text: c.kategorie }),
+        el("td", { text: c.beschreibung }),
+        el("td", null, sourceNodes(c))
+      ]));
+    });
+    var more = document.getElementById("more-wrap");
+    more.textContent = "";
+    if (list.length > F.limit) {
+      var b = el("button", { type: "button", text: "Mehr anzeigen (" + fmt(list.length - F.limit) + " weitere)" });
+      b.onclick = function () { F.limit += 100; renderTable(list); };
+      more.appendChild(b);
+    }
+  }
+
+  // ---------- Aktualisierung ----------
+  function updateTodesChip() {
+    var b = document.querySelector('#kat-chips .chip[data-kat="__todes"]');
+    if (b) b.textContent = "Todesopfer (" + fmt(TO ? TO.length : 0) + ")";
+  }
+  function syncKatChips() {
+    document.querySelectorAll("#kat-chips .chip").forEach(function (b) {
+      var dk = b.getAttribute("data-kat");
+      var on = dk === "__todes" ? !!F.todes : dk === "" ? !hasKeys(F.kats) : !!F.kats[dk];
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function update() {
+    syncKatChips();
+    var base = CASES.filter(baseOk);
+    counts = {};
+    base.forEach(function (c) { counts[c.ags] = (counts[c.ags] || 0) + 1; });
+    computeClasses();
+    var list = base.filter(function (c) {
+      if (!hasKeys(F.klassen)) return true;
+      return !!F.klassen[String(classOfAgs[c.ags])];
+    });
+    var shown = {};
+    list.forEach(function (c) { shown[c.ags] = (shown[c.ags] || 0) + 1; });
+    var gems = Object.keys(shown), max = 0, maxAgs = null;
+    gems.forEach(function (a) { if (shown[a] > max) { max = shown[a]; maxAgs = a; } });
+    document.getElementById("s-faelle").textContent = fmt(list.length);
+    document.getElementById("s-gem").textContent = fmt(gems.length);
+    document.getElementById("s-max").textContent = maxAgs ? fmt(max) + " (" + ags2name[maxAgs] + ")" : "–";
+
+    polyLayer.setStyle(styleFor);
+    drawMarkers(shown);
+    drawLegend();
+    renderChips();
+    renderTable(list);
+    renderStatTable(shown);
+    renderPanel(list);
+  }
+
+  // ---------- Ansicht: Karte / Auswertung ----------
+  // ---------- Auswertung: eigene Filter, Übernahme von der Karte ----------
+  var AF = { jahr: "", kats: {}, land: "", q: "", ags: {} };
+  var awMode = "stack", AW_CATS = [];
+  function awColor(k) { var i = AW_CATS.indexOf(k); return AW_PAL[(i < 0 ? 0 : i) % AW_PAL.length]; }
+  function updateLegend(ck) {
+    document.querySelectorAll("#aw-legend [data-leg]").forEach(function (b) {
+      var on = b.getAttribute("data-leg") === (ck || "");
+      b.setAttribute("aria-pressed", String(on));
+      b.style.background = on ? "var(--accent)" : "var(--panel)";
+      b.style.color = on ? "#fff" : "var(--fg)";
+    });
+  }
+  var AW_PAL = ["#b23a48","#e07a5f","#f2cc8f","#81b29a","#3d405b","#6d597a","#355070","#99a8b2","#ccd5ae","#8d99ae"];
+  var awBuilt = false, awTimer = null;
+  function escH(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (ch) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+  function awOk(c) {
+    if (AF.jahr && c.date.slice(0, 4) !== AF.jahr) return false;
+    if (hasKeys(AF.kats) && !AF.kats[c.kategorie]) return false;
+    if (AF.land && ags2land[c.ags] !== AF.land) return false;
+    if (AF.q) {
+      var hay = (c.beschreibung + " " + c.gemeinde + " " + c.ort + " " + c.kategorie + " " + c.quelle).toLowerCase();
+      if (hay.indexOf(AF.q) === -1) return false;
+    }
+    if (hasKeys(AF.ags) && !AF.ags[c.ags]) return false;
+    return true;
+  }
+  function awSpearman(xs, ys) {
+    function rk(v) { var o = v.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return a[0] - b[0]; }); var r = new Array(v.length); o.forEach(function (p, k) { r[p[1]] = k; }); return r; }
+    function pe(a, b) { var n = a.length, ma = 0, mb = 0, i; for (i = 0; i < n; i++) { ma += a[i]; mb += b[i]; } ma /= n; mb /= n; var nu = 0, da = 0, db = 0; for (i = 0; i < n; i++) { nu += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) * (a[i] - ma); db += (b[i] - mb) * (b[i] - mb); } return da && db ? nu / Math.sqrt(da * db) : null; }
+    return xs.length >= 10 ? pe(rk(xs), rk(ys)) : null;
+  }
+  function awRows(list) {
+    var per = {};
+    list.forEach(function (c) {
+      var p = per[c.ags] || (per[c.ags] = { n: 0, todes: 0 });
+      p.n++; if (c.kategorie === "Todesopfer") p.todes++;
+    });
+    var rows = [];
+    Object.keys(per).forEach(function (a) {
+      var e = ags2ewz[a];
+      if (!e) return;
+      rows.push({ ags: a, name: ags2name[a] || a, land: ags2land[a] || "", ewz: e, n: per[a].n, todes: per[a].todes, rate: per[a].n / e * 100000 });
+    });
+    return rows;
+  }
+  function awTable(id, rows) {
+    document.getElementById(id).innerHTML = rows.map(function (r, i) {
+      return "<tr><td>" + (i + 1) + "</td><td>" + escH(r.name) + "</td><td>" + escH(r.land) + "</td><td class=\"num\">" + fmt(r.ewz) + "</td><td class=\"num\">" + r.n + "</td><td class=\"num\">" + r.todes + "</td><td class=\"num strong\">" + Number(r.rate).toLocaleString(loc(), { maximumFractionDigits: 1 }) + "</td></tr>";
+    }).join("");
+  }
+  function renderAW() {
+    if (!CASES || !document.getElementById("aw-chart")) return;
+    var list = CASES.filter(awOk);
+    var ckEl = document.getElementById("aw-chart-kat"), ck = ckEl ? ckEl.value : "";
+    var byY = {}, byYC = {}, cats = {}, todes = 0;
+    list.forEach(function (c) {
+      var y = c.date.slice(0, 4);
+      if (!ck || c.kategorie === ck) {
+        byY[y] = (byY[y] || 0) + 1;
+        byYC[y] = byYC[y] || {}; byYC[y][c.kategorie] = (byYC[y][c.kategorie] || 0) + 1;
+        cats[c.kategorie] = 1;
+      }
+      if (c.kategorie === "Todesopfer") todes++;
+    });
+    var years = Object.keys(byY).sort().filter(function (y) {
+      var v = document.getElementById("aw-von"), b = document.getElementById("aw-bis");
+      return (!v || !v.value || y >= v.value) && (!b || !b.value || y <= b.value);
+    });
+    var gemCount = {};
+    list.forEach(function (c) { gemCount[c.ags] = 1; });
+    document.getElementById("aw-k-faelle").textContent = fmt(list.length);
+    document.getElementById("aw-k-todes").textContent = fmt(todes);
+    document.getElementById("aw-k-gem").textContent = fmt(Object.keys(gemCount).length);
+    var areaEw = 0; GEO.features.forEach(function (f) { var a = f.properties.ags; if (!AF.land || ags2land[a] === AF.land) areaEw += ags2ewz[a] || 0; });
+    document.getElementById("aw-k-rate").textContent = areaEw ? (list.length / areaEw * 100000).toLocaleString(loc(), { maximumFractionDigits: 1 }) : "–";
+    var catKeys = Object.keys(cats).sort();
+    var chartType = "bar", datasets, scalesOpt = { x: { stacked: true }, y: { stacked: true } };
+    if (awMode === "total") {
+      chartType = "line"; scalesOpt = {};
+      datasets = [{ label: "Fälle gesamt", data: years.map(function (y) { return byY[y] || 0; }), borderColor: "#b23a48", backgroundColor: "#b23a48", tension: 0.2, pointRadius: 3 }];
+    } else if (awMode === "lines") {
+      chartType = "line"; scalesOpt = {};
+      datasets = catKeys.map(function (k, i) { return { label: k, data: years.map(function (y) { return (byYC[y] && byYC[y][k]) || 0; }), borderColor: awColor(k), backgroundColor: awColor(k), tension: 0.2, pointRadius: 2, fill: false }; });
+    } else {
+      datasets = catKeys.map(function (k, i) { return { label: k, data: years.map(function (y) { return (byYC[y] && byYC[y][k]) || 0; }), backgroundColor: awColor(k) }; });
+    }
+    scalesOpt.y = Object.assign({}, scalesOpt.y, { ticks: { callback: function (v) { return Number(v).toLocaleString(loc()); } } });
+    var ttOpt = { callbacks: { label: function (ctx) { var v = ctx.parsed.y != null ? ctx.parsed.y : ctx.parsed; return ctx.dataset.label + ": " + Number(v).toLocaleString(loc()); } } };
+    if (typeof Chart !== "undefined") {
+      if (window.__awChart) window.__awChart.destroy();
+      window.__awChart = new Chart(document.getElementById("aw-chart"), { type: chartType, data: { labels: years, datasets: datasets }, options: { responsive: true, plugins: { legend: { display: false }, tooltip: ttOpt }, scales: scalesOpt } });
+      updateLegend(ck);
+    }
+    var noteEl = document.getElementById("aw-chart-note");
+    if (noteEl) noteEl.textContent = awMode === "total" ? "Summe aller Fälle je Jahr, für das gewählte Gebiet." : awMode === "lines" ? "Eine Linie je Straftat, für das gewählte Gebiet." : "Gestapelt nach Straftat, für das gewählte Gebiet.";
+    var ranked = awRows(list).filter(function (r) { return r.n >= 3; }).sort(function (a, b) { return b.rate - a.rate; });
+    awTable("aw-nat-body", ranked.slice(0, 25));
+    document.getElementById("aw-nat-note").textContent = ranked.length ? "Top 25 von " + fmt(ranked.length) + " Gemeinden im Gebiet (" + (AF.land || "Gesamtdeutschland") + ")." : "Keine Gemeinde mit mindestens 3 Fällen in der Auswahl.";
+    var absAll = awRows(list).sort(function (a, b) { return b.n - a.n; });
+    awTable("aw-abs-body", absAll.slice(0, 15));
+    var corr = [];
+    var rhoEw = awSpearman(ranked.map(function (r) { return r.rate; }), ranked.map(function (r) { return Math.log(r.ewz); }));
+    if (rhoEw !== null) corr.push("<li>Rate gegen Einwohnerzahl: ρ = " + rhoEw.toFixed(2).replace(".", LANG === "en" ? "." : ",") + ". Kleine Gemeinden haben bei wenigen Fällen hohe Raten.</li>");
+    var w = WAHL && WAHL["2025"], gwk = w && w.gemeinde_wk, wk = w && w.wk;
+    var withAfd = ranked.map(function (r) { var k = gwk && gwk[r.ags], afd = k && wk && wk[k] && wk[k].parteien && wk[k].parteien.AfD ? wk[k].parteien.AfD.pct : null; return { rate: r.rate, afd: afd }; }).filter(function (p) { return p.afd != null; });
+    var rhoAfd = awSpearman(withAfd.map(function (p) { return p.rate; }), withAfd.map(function (p) { return p.afd; }));
+    if (rhoAfd !== null) corr.push("<li>Rate gegen AfD-Zweitstimmen-Quote 2025 (Wahlkreis): ρ = " + rhoAfd.toFixed(2).replace(".", LANG === "en" ? "." : ",") + " über " + fmt(withAfd.length) + " Gemeinden.</li>");
+    document.getElementById("aw-corr").innerHTML = corr.length ? corr.join("") : "<li>Zu wenige Gemeinden in der Auswahl für Zusammenhänge.</li>";
+    renderWahl(ranked, gwk, wk, awRows(list));
+    var active = [];
+    if (AF.jahr) active.push("Jahr " + AF.jahr);
+    Object.keys(AF.kats).forEach(function (k) { active.push(k); });
+    if (AF.land) active.push(AF.land);
+    if (AF.q) active.push("Suche „" + AF.q + "“");
+    if (hasKeys(AF.ags)) active.push("Gemeinde-Auswahl");
+    document.getElementById("aw-status").textContent = active.length ? "Aktive Filter: " + active.join(", ") + "." : "Keine Filter aktiv. Mit „Filter von Karte übernehmen“ werden die Einstellungen der Karte kopiert.";
+  }
+  var RECHTE_PARTEIEN = ["AfD", "BÜNDNIS DEUTSCHLAND", "WerteUnion", "NPD", "Die Heimat", "REP", "DVU", "DRP", "DIE RECHTE", "III. Weg", "Der III. Weg"];
+  function renderWahl(ranked, gwk, wk, allRows) {
+    var tb = document.getElementById("aw-wahl-body"), zb = document.getElementById("aw-zus-body");
+    if (!tb || !zb || !gwk || !wk) return;
+    var parties = Object.keys(wk[Object.keys(wk)[0]].parteien);
+    // Gebiet: Wahlkreise der Gemeinden im Gebiet, gewichtet nach Wählern
+    var seen = {}, sumW = 0, acc = {};
+    GEO.features.forEach(function (f) {
+      var a = f.properties.ags;
+      if (AF.land && ags2land[a] !== AF.land) return;
+      var k = gwk[a];
+      if (!k || seen[k] || !wk[k]) return;
+      seen[k] = 1;
+      var wkW = wk[k].waehler || 0; sumW += wkW;
+      parties.forEach(function (p) { var pc = wk[k].parteien[p] ? wk[k].parteien[p].pct : null; if (pc != null) acc[p] = (acc[p] || 0) + pc * wkW; });
+    });
+    var absAcc = {};
+    Object.keys(seen).forEach(function (k) { parties.forEach(function (p) { var e = wk[k].parteien[p]; if (e && e.abs != null) absAcc[p] = (absAcc[p] || 0) + e.abs; }); });
+    var rows = parties.map(function (p) { return { p: p, v: sumW && acc[p] != null ? acc[p] / sumW : null, abs: absAcc[p] || 0 }; })
+      .filter(function (r) { return r.v != null; }).sort(function (a, b) { return b.v - a.v; });
+    var wj = awWahlJahr(), area = AF.land || "Deutschland", wnote = document.getElementById("aw-wahl-note");
+    if (awWahlMode !== "zeit") { var lg0 = document.getElementById("aw-wahl-legend"), h0 = document.getElementById("aw-wahl-legend-hint"); if (lg0) lg0.hidden = true; if (h0) h0.hidden = true; }
+    if (wj !== "2025" && WH) rows = whRows(wj, area);
+    if (wnote) wnote.textContent = wahlNote(wj, area, rows.length);
+    var wjw = document.getElementById("aw-wahl-jahr-wrap"); if (wjw) wjw.style.display = awWahlMode === "zeit" ? "none" : "";
+    if (awWahlMode === "zeit" && typeof Chart !== "undefined") { drawWahlZeit(area); }
+    else if (typeof Chart !== "undefined" && document.getElementById("aw-wahl-chart")) {
+      if (window.__awWahl) window.__awWahl.destroy();
+      var wrap = document.getElementById("aw-wahl-wrap");
+      if (wrap) wrap.style.height = Math.max(240, rows.length * 26 + 60) + "px";
+      var maxV = rows.reduce(function (m, r) { return Math.max(m, r.v); }, 0);
+      var labelPlugin = { id: "awWahlLabels", afterDatasetsDraw: function (c) {
+        var ctx = c.ctx; ctx.save(); ctx.font = "12px system-ui, sans-serif"; ctx.fillStyle = getComputedStyle(document.body).color; ctx.textBaseline = "middle";
+        c.getDatasetMeta(0).data.forEach(function (bar, i) {
+          var r = rows[i]; if (!r) return;
+          ctx.textAlign = "left";
+          ctx.fillText(r.v.toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %", bar.x + 6, bar.y);
+          ctx.textAlign = "right";
+          ctx.fillText(fmt(r.abs) + (LANG === "en" ? " votes" : " Stimmen"), c.chartArea.right + 110, bar.y);
+        });
+        ctx.restore();
+      } };
+      window.__awWahl = new Chart(document.getElementById("aw-wahl-chart"), { type: "bar", plugins: [labelPlugin], data: { labels: rows.map(function (r) { return r.p; }), datasets: [{ label: "Anteil im Gebiet (%)", data: rows.map(function (r) { return r.v; }), backgroundColor: rows.map(function (r) { return RECHTE_PARTEIEN.indexOf(r.p) >= 0 ? "#b23a48" : "#8d99ae"; }) }] }, options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, layout: { padding: { right: 120 } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (ctx) { return Number(ctx.parsed.x).toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %"; } } } }, scales: { y: { ticks: { autoSkip: false, font: { size: 12 }, color: isDark() ? "#f3efe8" : "#1d1b19" } }, x: { max: maxV * 1.1 + 1, title: { display: true, text: wj === "1949" ? (LANG === "en" ? "Vote share (%)" : "Stimmenanteil (%)") : (LANG === "en" ? "Share of second votes (%)" : "Anteil an den Zweitstimmen (%)") } } } } });
+    }
+    tb.innerHTML = rows.map(function (r) { return "<tr><td>" + escH(r.p) + "</td><td class=\"num\">" + r.v.toLocaleString(loc(), { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " %</td><td class=\"num\">" + fmt(r.abs) + "</td></tr>"; }).join("");
+    // Zusammenhänge: Gemeinden mit Fällen (ranked) gegen Parteianteil
+    function pp(ags, p) { var k = gwk[ags]; return k && wk[k] && wk[k].parteien[p] ? wk[k].parteien[p].pct : null; }
+    var zus = parties.map(function (p) {
+      var pts = ranked.map(function (r) { return { x: pp(r.ags, p), y: r.rate }; }).filter(function (q) { return q.x != null; });
+      var rho = awSpearman(pts.map(function (q) { return q.y; }), pts.map(function (q) { return q.x; }));
+      return { p: p, rho: rho, n: pts.length };
+    }).filter(function (z) { return z.rho !== null && z.n >= 100; }).sort(function (a, b) { return Math.abs(b.rho) - Math.abs(a.rho); });
+    zb.innerHTML = zus.map(function (z) {
+      var st = Math.abs(z.rho) >= 0.5 ? "stark" : Math.abs(z.rho) >= 0.3 ? "mittel" : "schwach";
+      return "<tr><td>" + escH(z.p) + "</td><td class=\"num strong\">" + z.rho.toFixed(2).replace(".", LANG === "en" ? "." : ",") + "</td><td>" + st + (z.rho < 0 ? " (negativ)" : " (positiv)") + "</td><td class=\"num\">" + fmt(z.n) + "</td></tr>";
+    }).join("") || "<tr><td colspan=\"4\">Zu wenige Gemeinden für Zusammenhänge.</td></tr>";
+    // Streudiagramm AfD gegen Fallrate
+    var wkN = {}, wkEW = {};
+    GEO.features.forEach(function (f) { var a = f.properties.ags; if (AF.land && ags2land[a] !== AF.land) return; var k = gwk[a]; if (!k) return; wkEW[k] = (wkEW[k] || 0) + (ags2ewz[a] || 0); });
+    (allRows || []).forEach(function (r) { var k = gwk[r.ags]; if (k && wkEW[k]) wkN[k] = (wkN[k] || 0) + r.n; });
+    var sc = Object.keys(wkEW).filter(function (k) { return wk[k] && wk[k].parteien && wk[k].parteien.AfD && wkEW[k] > 0; }).map(function (k) {
+      return { x: wk[k].parteien.AfD.pct, y: (wkN[k] || 0) / wkEW[k] * 100000, label: wk[k].name || k };
+    });
+    if (typeof Chart !== "undefined" && document.getElementById("aw-scatter")) {
+      if (window.__awScatter) window.__awScatter.destroy();
+      window.__awScatter = new Chart(document.getElementById("aw-scatter"), { type: "scatter", data: { datasets: [{ label: "Wahlkreise", data: sc, backgroundColor: "#b23a48", pointRadius: 4 }] }, options: { responsive: true, plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (ctx) { return "AfD " + Number(ctx.raw.x).toLocaleString(loc(), { maximumFractionDigits: 1 }) + " % · " + Number(ctx.raw.y).toLocaleString(loc(), { maximumFractionDigits: 1 }) + " " + (LANG === "en" ? "cases per 100,000" : "Fälle je 100.000"); } } } }, scales: { x: { title: { display: true, text: "AfD-Zweitstimmen 2025 (Wahlkreis, %)" } }, y: { title: { display: true, text: "Fälle je 100.000 EW (Wahlkreis)" } } } } });
+    }
+  }
+
+  // ---------- Bundestagswahlen 1949–2025 (Bund und Länder) ----------
+  var PARTY_COL = { "CDU": "#5c5c5c", "CSU": "#2b6cb0", "SPD": "#e3000f", "GRÜNE": "#46962b", "FDP": "#d4a800", "Die Linke": "#be3075", "BSW": "#7d2a5a", "AfD": "#b23a48", "NPD": "#7a1f2b", "REP": "#d9707b", "DVU": "#a0522d", "DRP": "#8b3a3a", "KPD": "#8b0000", "GB/BHE": "#9c8b6e", "DP": "#c4a35a", "BP": "#6fa8dc", "PIRATEN": "#ff8800", "FREIE WÄHLER": "#f28e2b", "Sonstige": "#aaaaaa" };
+  function awWahlJahr() { var e = document.getElementById("aw-wahl-jahr"); return e && e.value ? e.value : "2025"; }
+  function whArea(y, area) { return WH && WH.jahre && WH.jahre[y] ? WH.jahre[y][area] || null : null; }
+  function pct1(v) { return Number(v).toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function whRows(y, area) {
+    var a = whArea(y, area); if (!a || !a.g) return [];
+    return Object.keys(a.p).map(function (p) { return { p: p, v: a.p[p] / a.g * 100, abs: a.p[p] }; })
+      .sort(function (x, z) { return ((x.p === "Sonstige") - (z.p === "Sonstige")) || (z.v - x.v); });
+  }
+  function areaName(area) { return area === "Deutschland" ? (LANG === "en" ? "Germany" : "Deutschland") : area; }
+  function wahlNote(y, area, n) {
+    var en = LANG === "en", nm = areaName(area);
+    if (awWahlMode === "zeit") return en ? "Federal elections 1949–2025 for " + nm + ", share of second votes (1949: single vote). 2021 is included (official file, status 23.02.2024). Before 1990 West Germany only, Berlin until 1987 without direct vote." : "Bundestagswahlen 1949–2025 für " + nm + ", Anteil an den Zweitstimmen (1949: eine Stimme). 2021 aus der Bundeswahlleiterin-Datei (Stand 23.02.2024). Vor 1990 nur Westdeutschland, Berlin bis 1987 ohne Direktwahl.";
+    if (y === "2025") return en ? "Federal election 2025, second votes. Municipalities count as part of their constituency. For the area: average of the constituencies, weighted by voters." : "Bundestagswahl 2025, Zweitstimmen. Gemeinden gelten für ihren Wahlkreis. Für das Gebiet: Mittel der Wahlkreise, gewichtet nach Wählerinnen und Wählern.";
+    if (!n) return en ? "No federal election results for " + nm + " in " + y + " (before 1990 West Germany only)." : "Für " + nm + " gibt es " + y + " keine Ergebnisse der Bundestagswahl (vor 1990 nur Westdeutschland).";
+    return en ? "Federal election " + y + ", " + (y === "1949" ? "single vote" : "second votes") + ", result for " + nm + ". Parties below 0.5 % are grouped as “Sonstige”." : "Bundestagswahl " + y + ", " + (y === "1949" ? "eine Stimme" : "Zweitstimmen") + ", Ergebnis für " + nm + ". Parteien unter 0,5 % sind unter „Sonstige“ zusammengefasst.";
+  }
+  var WSEL = {};
+  function drawWahlZeit(area) {
+    if (window.__awWahl) window.__awWahl.destroy();
+    var wrap = document.getElementById("aw-wahl-wrap"); if (wrap) wrap.style.height = "440px";
+    if (!WH || !document.getElementById("aw-wahl-chart")) return;
+    var yrs = Object.keys(WH.jahre).sort(), maxP = {};
+    yrs.forEach(function (y) { var a = whArea(y, area); if (!a || !a.g) return; Object.keys(a.p).forEach(function (p) { maxP[p] = Math.max(maxP[p] || 0, a.p[p] / a.g * 100); }); });
+    var ps = Object.keys(maxP).filter(function (p) { return p !== "Sonstige" && (maxP[p] >= 3 || (RECHTE_PARTEIEN.indexOf(p) >= 0 && maxP[p] >= 0.5)); }).sort(function (a, b) { return maxP[b] - maxP[a]; });
+    var ds = ps.map(function (p, i) {
+      var r = RECHTE_PARTEIEN.indexOf(p) >= 0, c = PARTY_COL[p] || AW_PAL[i % AW_PAL.length];
+      return { label: p, borderColor: c, backgroundColor: c, borderWidth: r ? 3 : 2, borderDash: r && p !== "AfD" ? [6, 4] : [], pointRadius: 3, spanGaps: false, tension: 0,
+        data: yrs.map(function (y) { var a = whArea(y, area); return a && a.g && a.p[p] != null ? a.p[p] / a.g * 100 : null; }) };
+    });
+    var valLabels = { id: "awWahlPts", afterDatasetsDraw: function (c) {
+      var vis = c.data.datasets.map(function (d, i) { return { d: d, i: i }; }).filter(function (o) { return !o.d.hidden; });
+      if (vis.length === 0 || vis.length > 3) return;
+      var ctx = c.ctx; ctx.save(); ctx.font = "11px system-ui, sans-serif"; ctx.textBaseline = "bottom"; ctx.textAlign = "center";
+      vis.forEach(function (o) {
+        var meta = c.getDatasetMeta(o.i), prev = null;
+        o.d.data.forEach(function (v, j) {
+          if (v == null) return;
+          var pt = meta.data[j]; if (!pt) return;
+          var txt = pct1(v) + " %";
+          if (prev != null) { var dl = v - prev; txt += " (" + (dl >= 0 ? "+" : "−") + pct1(Math.abs(dl)) + ")"; }
+          ctx.fillStyle = isDark() ? "#f3efe8" : "#1d1b19";
+          ctx.textAlign = pt.x > c.chartArea.right - 90 ? "right" : (pt.x < c.chartArea.left + 90 ? "left" : "center");
+          ctx.fillText(txt, pt.x, pt.y - 6);
+          prev = v;
+        });
+      });
+      ctx.restore();
+    } };
+    window.__awWahl = new Chart(document.getElementById("aw-wahl-chart"), { type: "line", plugins: [valLabels], data: { labels: yrs, datasets: ds },
+      options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, layout: { padding: { top: 6, right: 16 } },
+        plugins: { legend: { display: false },
+          tooltip: { callbacks: { label: function (ctx) { return ctx.parsed.y == null ? null : ctx.dataset.label + ": " + pct1(ctx.parsed.y) + " %"; } } } },
+        scales: { y: { beginAtZero: true, title: { display: true, text: LANG === "en" ? "Share of second votes (%)" : "Anteil an den Zweitstimmen (%)" } }, x: { title: { display: true, text: LANG === "en" ? "Election year" : "Wahljahr" } } } } });
+    // Parteien-Auswahl unter dem Diagramm
+    Object.keys(WSEL).forEach(function (k) { if (ps.indexOf(k) < 0) delete WSEL[k]; });
+    window.__awWahl.data.datasets.forEach(function (d) { d.hidden = hasKeys(WSEL) && !WSEL[d.label]; });
+    window.__awWahl.update();
+    var lg = document.getElementById("aw-wahl-legend"), hint = document.getElementById("aw-wahl-legend-hint");
+    if (lg) {
+      lg.hidden = false; if (hint) hint.hidden = false; lg.textContent = "";
+      lg.appendChild(el("button", { type: "button", class: "chip", "data-wp": "", "aria-pressed": hasKeys(WSEL) ? "false" : "true", text: LANG === "en" ? "All" : "Alle", style: hasKeys(WSEL) ? "" : "background:var(--accent);color:#fff" }));
+      lg.lastChild.onclick = function () { katClick(WSEL, "", null); drawWahlZeit(area); };
+      ps.forEach(function (p) {
+        var on = !hasKeys(WSEL) || !!WSEL[p];
+        var b = el("button", { type: "button", class: "chip", "data-wp": p, "aria-pressed": on && hasKeys(WSEL) ? "true" : (hasKeys(WSEL) ? "false" : "true"), text: p });
+        b.insertBefore(el("i", { style: "display:inline-block;width:10px;height:10px;border-radius:50%;background:" + (PARTY_COL[p] || "#888") }), b.firstChild);
+        b.onclick = function (ev) { katClick(WSEL, p, ev); drawWahlZeit(area); };
+        lg.appendChild(b);
+      });
+    }
+  }
+  function wahlCol(t, rechts) {
+    var c1 = rechts ? [178, 58, 72] : [47, 111, 191];
+    t = Math.max(0, Math.min(1, t || 0));
+    return "rgb(" + c1.map(function (c) { return Math.round(245 + (c - 245) * t); }).join(",") + ")";
+  }
+  function wahlYears() {
+    var ys = {};
+    if (WH && WH.jahre) Object.keys(WH.jahre).forEach(function (y) { ys[y] = 1; });
+    if (WG && WG.jahre) Object.keys(WG.jahre).forEach(function (y) { ys[y] = 1; });
+    return Object.keys(ys).sort().reverse();
+  }
+  function wahlIsGem(y) { return !!(WG && WG.jahre && WG.jahre[y]); }
+  function initWahlHist() {
+    var yrs = wahlYears();
+    var mj = document.getElementById("m-wahl-jahr"), aj = document.getElementById("aw-wahl-jahr"), mp = document.getElementById("m-wahl-partei");
+    if (aj && WH && WH.jahre) { aj.innerHTML = ""; Object.keys(WH.jahre).sort().reverse().forEach(function (y) { aj.appendChild(el("option", { value: y, text: y })); }); aj.value = "2025"; aj.onchange = function () { renderAW(); }; }
+    if (mj) { mj.innerHTML = ""; mj.appendChild(el("option", { value: "", text: LANG === "en" ? "Off" : "Aus" })); yrs.forEach(function (y) { mj.appendChild(el("option", { value: y, text: y + (wahlIsGem(y) ? "" : (LANG === "en" ? " (state)" : " (Land)")) })); }); mj.onchange = function () { fillWahlParteien(); applyWahlMap(); }; }
+    if (mp) mp.onchange = applyWahlMap;
+    document.querySelectorAll("[data-wmode]").forEach(function (b) {
+      b.onclick = function () { awWahlMode = b.getAttribute("data-wmode"); document.querySelectorAll("[data-wmode]").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); }); renderAW(); };
+    });
+  }
+  function fillWahlParteien() {
+    var y = document.getElementById("m-wahl-jahr").value, mp = document.getElementById("m-wahl-partei");
+    mp.hidden = !y; if (!y) return;
+    var cur = mp.value || "afd"; mp.innerHTML = "";
+    if (wahlIsGem(y)) {
+      var codes = Object.keys(WG.jahre[y]);
+      codes.sort(function (a, b) { return (WG.rechts.indexOf(b) >= 0) - (WG.rechts.indexOf(a) >= 0) || WG.parteien[a].localeCompare(WG.parteien[b]); });
+      codes.forEach(function (c) { mp.appendChild(el("option", { value: c, text: WG.parteien[c] })); });
+      mp.value = codes.indexOf(cur) >= 0 ? cur : (codes.indexOf("afd") >= 0 ? "afd" : codes[0]);
+      return;
+    }
+    var a = whArea(y, "Deutschland"); if (!a) return;
+    var ps = Object.keys(a.p).filter(function (p) { return p !== "Sonstige"; }).sort(function (x, z) { return a.p[z] - a.p[x]; });
+    ps.forEach(function (p) { mp.appendChild(el("option", { value: p, text: p + " (" + pct1(a.p[p] / a.g * 100) + " %)" })); });
+    var rechts = ps.filter(function (p) { return RECHTE_PARTEIEN.indexOf(p) >= 0; });
+    mp.value = ps.indexOf(cur) >= 0 ? cur : (rechts[0] || ps[0]);
+  }
+  function applyWahlMap() {
+    var mj = document.getElementById("m-wahl-jahr"), mp = document.getElementById("m-wahl-partei"), lg = document.getElementById("m-wahl-legend");
+    var y = mj ? mj.value : "", p = mp ? mp.value : "", en = LANG === "en";
+    WMAP = null;
+    if (!landLayer || !polyLayer) return;
+    if (!y || !p) { landLayer.setStyle({ fill: false }); polyLayer.setStyle(styleFor); if (lg) lg.hidden = true; if (map && markerLayer && !map.hasLayer(markerLayer)) map.addLayer(markerLayer); return; }
+    if (wahlIsGem(y)) {
+      var arr = WG.jahre[y][p], vals = {}, max = 0, label = WG.parteien[p] || p;
+      if (!arr) arr = [];
+      WG.ags.forEach(function (a, i) { var v = arr[i]; if (v != null) { vals[a] = v; if (v > max) max = v; } });
+      WMAP = { gem: true, y: y, p: p, label: label, vals: vals, max: max || 1, rechts: WG.rechts.indexOf(p) >= 0 };
+      var nMiss = Math.max(0, polyLayer.getLayers().length - Object.keys(vals).length);
+      landLayer.setStyle({ fill: false });
+      polyLayer.setStyle(styleFor);
+      if (map && markerLayer && map.hasLayer(markerLayer)) map.removeLayer(markerLayer);
+      if (lg) {
+        lg.hidden = false;
+        lg.innerHTML = "<b>" + escH(label) + ", " + (en ? "second votes " : "Zweitstimmen ") + y + (en ? " by municipality" : " je Gemeinde") + "</b>: 0 % <span style=\"display:inline-block;width:120px;height:10px;vertical-align:middle;border-radius:2px;background:linear-gradient(90deg," + wahlCol(0, WMAP.rechts) + "," + wahlCol(1, WMAP.rechts) + ")\"></span> " + pct1(max) + " %. " +
+          (en ? "Grey: no data for this municipality (for " + nMiss + " municipalities without results). Case colouring is hidden while this is on; choose “Off” to show it again." : "Grau: keine Daten für diese Gemeinde (" + nMiss + " Gemeinden ohne Ergebnis). Die Einfärbung der Fälle ist dabei verdeckt; mit „Aus“ wird sie wieder sichtbar.");
+      }
+      return;
+    }
+    // Länder (vor 1990 bzw. ohne Gemeindedaten)
+    if (!WH) return;
+    var lvals = {}, lmax = 0;
+    LAND.features.forEach(function (f) { var n = f.properties.name, a = whArea(y, n); lvals[n] = a && a.g ? (a.p[p] || 0) / a.g * 100 : null; if (lvals[n] != null) lmax = Math.max(lmax, lvals[n]); });
+    WMAP = { y: y, p: p, label: p, vals: lvals, max: lmax || 1, rechts: RECHTE_PARTEIEN.indexOf(p) >= 0 };
+    polyLayer.setStyle(styleFor);
+    if (map && markerLayer && !map.hasLayer(markerLayer)) map.addLayer(markerLayer);
+    landLayer.eachLayer(function (l) { var v = lvals[l.feature.properties.name]; l.setStyle(v == null ? { fill: true, fillColor: NA_COL, fillOpacity: 0.35 } : { fill: true, fillColor: wahlCol(v / WMAP.max, WMAP.rechts), fillOpacity: 0.8 }); });
+    if (lg) {
+      lg.hidden = false;
+      lg.innerHTML = "<b>" + escH(p) + ", " + (en ? "federal election " : "Bundestagswahl ") + y + "</b> (" + (y === "1949" ? (en ? "vote share" : "Stimmenanteil") : (en ? "second votes" : "Zweitstimmen")) + (en ? " by state): " : " je Land): ") +
+        "0 % <span style=\"display:inline-block;width:120px;height:10px;vertical-align:middle;border-radius:2px;background:linear-gradient(90deg," + wahlCol(0, WMAP.rechts) + "," + wahlCol(1, WMAP.rechts) + ")\"></span> " + pct1(lmax) + " %. " +
+        (en ? "Grey: no federal election in this state for this year. Below 0.5 % counts as 0. Case colouring is hidden while this is on; choose “Off” to show it again." : "Grau: keine Bundestagswahl in diesem Land für dieses Jahr. Unter 0,5 % zählt als 0. Die Einfärbung der Fälle ist dabei verdeckt; mit „Aus“ wird sie wieder sichtbar.");
+    }
+  }
+  function wahlTip(name) {
+    if (!WMAP || WMAP.gem) return "";
+    var v = WMAP.vals[name];
+    return "<br>" + escH(WMAP.p) + " " + WMAP.y + ": " + (v == null ? (LANG === "en" ? "no election" : "keine Wahl") : pct1(v) + " %");
+  }
+  function awSyncUI() {
+    document.getElementById("aw-q").value = AF.q;
+    document.getElementById("aw-jahr").value = AF.jahr;
+    document.getElementById("aw-land").value = AF.land;
+    document.querySelectorAll("#aw-kat-chips [data-kat]").forEach(function (b) { var dk = b.getAttribute("data-kat"), on = dk === "" ? !hasKeys(AF.kats) : !!AF.kats[dk]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.style.background = on ? "var(--accent)" : "var(--panel)"; b.style.color = on ? "#fff" : "var(--fg)"; });
+  }
+  function buildAwFilters() {
+    if (awBuilt || !CASES) return;
+    awBuilt = true;
+    var kats = {}, lands = {};
+    CASES.forEach(function (c) { kats[c.kategorie] = 1; });
+    Object.keys(ags2land).forEach(function (a) { if (ags2land[a]) lands[ags2land[a]] = 1; });
+    var jahre = {}; CASES.forEach(function (c) { jahre[c.date.slice(0, 4)] = 1; });
+    var jsel = document.getElementById("aw-jahr"), lsel = document.getElementById("aw-land");
+    var csel = document.getElementById("aw-chart-kat");
+    csel.appendChild(el("option", { value: "", text: "Alle" }));
+    Object.keys(kats).sort().forEach(function (k) { csel.appendChild(el("option", { value: k, text: k })); });
+    csel.onchange = function () { renderAW(); };
+    AW_CATS = Object.keys(kats).sort();
+    var lg = document.getElementById("aw-legend");
+    function legBtn(val, label, color) {
+      var b = el("button", { type: "button", class: "chip", "data-leg": val, text: label, style: "border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;padding:5px 12px;border-radius:999px;font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px" });
+      if (color) b.insertBefore(el("span", { style: "display:inline-block;width:12px;height:12px;border-radius:3px;background:" + color }), b.firstChild);
+      b.onclick = function () { csel.value = (csel.value === val) ? "" : val; renderAW(); };
+      lg.appendChild(b);
+    }
+    legBtn("", "Alle", null);
+    AW_CATS.forEach(function (k) { legBtn(k, k, awColor(k)); });
+    Object.keys(jahre).sort().reverse().forEach(function (y) { jsel.appendChild(el("option", { value: y, text: y })); });
+    Object.keys(lands).sort().forEach(function (l) { lsel.appendChild(el("option", { value: l, text: l })); });
+    var box = document.getElementById("aw-kat-chips");
+    function chip(val, label) {
+      var b = el("button", { type: "button", class: "chip", "data-kat": val, text: label, style: "border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;padding:5px 12px;border-radius:999px;font:inherit;font-size:13px" });
+      b.onclick = function (ev) { katClick(AF.kats, val, ev); awSyncUI(); renderAW(); };
+      box.appendChild(b);
+    }
+    chip("", "Alle");
+    Object.keys(kats).sort().forEach(function (k) { chip(k, k); });
+    jsel.onchange = function (e) { AF.jahr = e.target.value; renderAW(); };
+    var vsel = document.getElementById("aw-von"), bsel = document.getElementById("aw-bis");
+    Object.keys(jahre).sort().forEach(function (y) { vsel.appendChild(el("option", { value: y, text: y })); bsel.appendChild(el("option", { value: y, text: y })); });
+    vsel.value = Object.keys(jahre).sort()[0]; bsel.value = Object.keys(jahre).sort().slice(-1)[0];
+    vsel.onchange = function () { renderAW(); };
+    document.querySelectorAll("[data-mode]").forEach(function (b) {
+      b.onclick = function () {
+        awMode = b.getAttribute("data-mode");
+        document.querySelectorAll("[data-mode]").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+        renderAW();
+      };
+    });
+    bsel.onchange = function () { renderAW(); };
+    lsel.onchange = function (e) { AF.land = e.target.value; renderAW(); };
+    document.getElementById("aw-q").oninput = function (e) {
+      clearTimeout(awTimer);
+      awTimer = setTimeout(function () { AF.q = e.target.value.trim().toLowerCase(); renderAW(); }, 200);
+    };
+    document.getElementById("aw-sync").onclick = function () {
+      AF.jahr = F.jahr; AF.kats = {}; Object.keys(F.kats).forEach(function (k) { AF.kats[k] = 1; }); AF.land = F.land; AF.q = F.q;
+      AF.ags = {}; Object.keys(F.ags || {}).forEach(function (k) { AF.ags[k] = F.ags[k]; });
+      awSyncUI(); renderAW();
+    };
+    document.getElementById("aw-reset").onclick = function () {
+      AF = { jahr: "", kats: {}, land: "", q: "", ags: {} };
+      awSyncUI(); renderAW();
+    };
+    awSyncUI();
+  }
+  function showView(name) {
+    var isAw = name === "auswertung";
+    document.getElementById("view-karte").hidden = isAw;
+    document.getElementById("view-auswertung").hidden = !isAw;
+    document.getElementById("tab-karte").setAttribute("aria-selected", String(!isAw));
+    document.getElementById("tab-auswertung").setAttribute("aria-selected", String(isAw));
+    if (isAw) { buildAwFilters(); renderAW(); }
+    else if (typeof map !== "undefined" && map) setTimeout(function () {
+      map.invalidateSize();
+      if (!F.land && !hasKeys(F.ags)) zoomToAll();
+    }, 0);
+    if (history.replaceState) history.replaceState(null, "", isAw ? "#auswertung" : "#karte");
+  }
+  document.querySelectorAll(".tabs [data-view]").forEach(function (b) {
+    b.addEventListener("click", function () { showView(b.getAttribute("data-view")); });
+  });
+  if (location.hash === "#auswertung") showView("auswertung");
+
+  // ---------- Sprache (Deutsch / English) und Darkmodus ----------
+  var EN_TEXT = {"→ Weitere Spalten rechts: Tabelle seitlich scrollen": "→ More columns to the right: scroll the table sideways", "Chroniken der Beratungsstellen ab Mai 2021, Abruf der Websites am 27.11.2026:": "Counselling-centre chronicles from May 2021, websites retrieved 27.11.2026:", ". Rechte an den Texten bei den Beratungsstellen.": ". Rights to the texts remain with the counselling centres.", "Rechte Gewalt in Deutschland: Chroniken der Beratungsstellen in elf Ländern bis 2026, bundesweit zusätzlich 2014 bis Juni 2017 (ARVIG). Datenstand 27.11.2026.": "Right-wing violence in Germany: counselling-centre chronicles in eleven states until 2026, plus nationwide 2014 to June 2017 (ARVIG). Data status 27.11.2026.", "Die Chroniken reichen bis 2026; für Baden-Württemberg und Rheinland-Pfalz gibt es ab Mai 2021 keine öffentliche Chronik, für Bayern nur München.": "The chronicles run until 2026; Baden-Württemberg and Rhineland-Palatinate have no public chronicle from May 2021, Bavaria only Munich.", "Klicke auf eine Gemeinde, um Fälle und Statistik zu sehen.": "Click a municipality to see its cases and statistics.", "Straftaten im Kreis 2025 (Abs. / je 100.000)": "Offences in the district 2025 (abs. / per 100,000)", "Entwicklung seit 2014 (Kreis)": "Change since 2014 (district)", "Polizeiliche Kriminalstatistik (BKA), Straftaten insgesamt, Wert des Kreises bzw. der kreisfreien Stadt, in der die Gemeinde liegt: 2025 (Tabelle 01) und 2014 (Grundtabelle Kreise). Die PKS veröffentlicht keine Gemeindewerte.": "Police crime statistics (BKA), all offences, value of the district or independent city in which the municipality lies: 2025 (table 01) and 2014 (basic table districts). The statistics do not publish municipal values.", "Polizeiliche Kriminalstatistik (BKA), Kreise: Straftaten insgesamt 2025 (Tabelle 01) und 2014 (Grundtabelle Kreise), Datenlizenz Deutschland – Namensnennung 2.0": "Police crime statistics (BKA), districts: all offences 2025 (table 01) and 2014 (basic table districts), licence Datenlizenz Deutschland – attribution 2.0", "Opferperspektive e.V. – Chronologie rechter Angriffe (Brandenburg), Abruf 27.11.2026, 2000 bis 2026": "Opferperspektive e.V. – chronology of right-wing attacks (Brandenburg), retrieved 27.11.2026, 2000 to 2026", ": jeder Fall verlinkt auf die Einzelseite; Rechte an den Texten bei der Opferperspektive.": ": each case links to its own page; rights to the texts remain with Opferperspektive.", "Rechte Gewalt in Deutschland: Chroniken der Beratungsstellen in elf Ländern bis 2026, bundesweit zusätzlich 2014 bis Juni 2017 (ARVIG). Datenstand 27.11.2026.": "Right-wing violence in Germany: counselling-centre chronicles in eleven states until 2026, plus nationwide 2014 to June 2017 (ARVIG). Data status 27.11.2026.", "sind die Ausreißer: 2.394 und 4.820 Fälle gegenüber rund 580 pro Jahr im Mittel 2003–2014 und rund 1.700 pro Jahr 2018–2025. Das liegt auch an der Datenlage: Für 2014–2017 gibt es zusätzlich eine bundesweite Chronik (Mut gegen rechte Gewalt, ARVIG).": "are the outliers: 2,394 and 4,820 cases, compared with about 580 per year on average in 2003–2014 and about 1,700 per year in 2018–2025. This is partly due to the data: for 2014–2017 there is also a nationwide chronicle (Mut gegen rechte Gewalt, ARVIG).", "verlaufen stark parallel (r = 0,80).": "run strongly in parallel (r = 0.80).", "korrelieren stark (r = 0,90).": "correlate strongly (r = 0.90).", "Länder:": "States:", "Sachsen hat rund 31 % aller Fälle, Berlin 15 %, Brandenburg 12 %. Die Anteile spiegeln vor allem, wie dicht die Chroniken der Länder sind: Für Niedersachsen, Schleswig-Holstein, Hamburg und das Saarland gibt es keine eigene Chronik in den Daten.": "Saxony has about 31 % of all cases, Berlin 15 %, Brandenburg 12 %. The shares mainly reflect how dense each state's chronicles are: Lower Saxony, Schleswig-Holstein, Hamburg and Saarland have no chronicle of their own in the data.", "Zeitraum:": "Period:", "Die Chroniken reichen bis 2026; für Baden-Württemberg und Rheinland-Pfalz gibt es ab Mai 2021 keine öffentliche Chronik, für Bayern nur München.": "The chronicles run until 2026; Baden-Württemberg and Rhineland-Palatinate have no public chronicle from May 2021, Bavaria only Munich.", "Propaganda": "Propaganda", "Tatort Rechts – Chroniken der Beratungsstellen, Abruf 27.11.2026 (Fälle 2001 bis April 2021)": "Tatort Rechts – chronicles of counselling centres, retrieved 27.11.2026 (cases 2001 to April 2021)", ": LEUCHTLINIE (Baden-Württemberg), München-Chronik, ReachOut (Berlin), Keine Randnotiz (Bremen), response. (Hessen), LOBBI (Mecklenburg-Vorpommern), Opferberatung Rheinland (Nordrhein-Westfalen), m*power (Rheinland-Pfalz), RAA Sachsen, Mobile Opferberatung (Sachsen-Anhalt), ezra (Thüringen). Rechte an den Texten bei den Beratungsstellen; jeder Fall verlinkt auf die Chronik.": ": LEUCHTLINIE (Baden-Württemberg), München-Chronik, ReachOut (Berlin), Keine Randnotiz (Bremen), response. (Hesse), LOBBI (Mecklenburg-Western Pomerania), Opferberatung Rheinland (North Rhine-Westphalia), m*power (Rhineland-Palatinate), RAA Sachsen, Mobile Opferberatung (Saxony-Anhalt), ezra (Thuringia). Rights to the texts remain with the counselling centres; each case links to the chronicle.", "Fälle aus Tatort Rechts: Die Kategorie stammt aus der Tatangabe der Chronik oder wurde nach Stichworten in der Beschreibung zugeordnet. Straßennamen sind entfernt. Fälle am selben Tag in derselben Gemeinde wie ein vorhandener Fall (in Großstädten zusätzlich gleiche Kategorie) gelten als Dublette und sind ausgelassen. Die Chroniken von Opferperspektive und der Amadeu Antonio Stiftung stammen aus den eigenen Quellen.": "Cases from Tatort Rechts: the category comes from the chronicle's offence field or was assigned by keywords in the description. Street names have been removed. Cases on the same day in the same municipality as an existing case (in large cities also the same category) count as duplicates and are left out. The Opferperspektive and Amadeu Antonio Foundation lists come from their own sources.", "Tipp: Klicke unter dem Diagramm auf eine Partei, um nur diese anzuzeigen. Mit Strg (Mac: ⌘) lassen sich mehrere Parteien wählen. „Alle“ zeigt wieder alle Parteien.": "Tip: click a party below the chart to show only that one. Hold Ctrl (Mac: ⌘) to select several parties. “All” shows all parties again.", "Tipp: Mit gedrückter Strg-Taste (Mac: ⌘) lassen sich mehrere Straftaten zugleich wählen.": "Tip: hold Ctrl (Mac: ⌘) to select several offences at once.", "Mit gedrückter Strg-Taste (Mac: ⌘) lassen sich mehrere Straftaten zugleich wählen.": "Hold Ctrl (Mac: ⌘) to select several offences at once.", "Rechte Gewalt in Deutschland, verfügbarer Zeitraum: 2014 bis Juni 2017, Brandenburg bis 2026. Bereinigter Datenstand 26.11.2026.": "Right-wing violence in Germany, available period: 2014 to June 2017, Brandenburg until 2026. Cleaned data status 26.11.2026.", "Bundestagswahl je Land": "Federal election by state", "Aus": "Off", "Ergebnis": "Result", "Zeitverlauf": "Over time", "Wahljahr": "Election year", "Befunde zur Gesamtauswertung (ungefiltert, Stand 27.11.2026)": "Findings for the overall analysis (unfiltered, without propaganda, as of 27.11.2026)", "2014 bis 2017": "2014 to 2017", "sind die Ausreißer: 351, 1.335, 3.676 und 913 Fälle gegenüber rund 89 pro Jahr im Mittel 2002–2013. Das liegt auch an der Datenlage: Nur für diese Jahre gibt es eine bundesweite Chronik (Mut gegen rechte Gewalt, ARVIG).": "are the outliers: 351, 1,335, 3,676 and 913 cases, compared with about 89 per year on average in 2002–2013. This is partly due to the data: only for these years is there a nationwide chronicle (Mut gegen rechte Gewalt, ARVIG).", "verlaufen stark parallel (r = 0,81).": "run strongly in parallel (r = 0.81).", "korrelieren stark (r = 0,79).": "correlate strongly (r = 0.79).", "hat rund 33 % aller Fälle, weil dort als einzigem Land eine durchgehende Chronik bis 2026 vorliegt.": "has about 33 % of all cases because it is the only state with a continuous chronicle up to 2026.", "Tipp:": "Tip:", "Klicke unter dem Diagramm auf eine Straftat, um nur diese anzuzeigen. Ein erneuter Klick auf dieselbe Straftat oder „Alle“ zeigt wieder alle Straftaten.": "Click a category below the chart to show only that one. Click the same category again or “All” to show all categories again.", "Straftat auswählen": "Select offence", "Chronik rechter Gewalt: Karte und Statistik nach Gemeinden": "Chronicle of Right-Wing Violence: Map and Statistics by Municipality", "Angriffe auf Geflüchtete und Unterkünfte in Deutschland, 2015 bis Februar 2017. Bereinigter Datenstand 26.11.2026.": "Attacks on refugees and accommodation centres in Germany, 2015 to February 2017. Cleaned data status 26.11.2026.", "Karte": "Map", "Auswertung": "Analysis", "Darkmodus": "Dark mode", "Zum Schutz der Unterkünfte:": "To protect accommodation centres:", "Die Karte zeigt nur die Gemeinde, nicht den genauen Ort des Vorfalls. Straßennamen sind aus den Beschreibungen entfernt.": "The map shows only the municipality, not the exact location of an incident. Street names have been removed from the descriptions.", "Suche": "Search", "Jahr": "Year", "Alle": "All", "Gebiet": "Area", "Gesamtdeutschland": "Germany (total)", "Bundesland": "State", "Einfärbung": "Colouring", "Fälle": "Cases", "pro 100.000 EW": "per 100,000 inh.", "Straftat": "Offence", "Fälle (Auswahl)": "Cases (selection)", "Gemeinden betroffen": "Municipalities affected", "Meiste Fälle in einer Gemeinde": "Most cases in one municipality", "Klick auf eine Gemeinde, eine Stadt, eine Einfärbung oder eine Landesgrenze filtert die Ansicht. Erneuter Klick hebt den Filter auf.": "Clicking a municipality, a city, a colour or a state border filters the view. Clicking again removes the filter.", "Gemeinde auswählen": "Select municipality", "Klicke auf eine Gemeinde oder einen Punkt, um Fälle und Statistik zu sehen.": "Click a municipality or a point to see its cases and statistics.", "Gemeinden und Städte im Vergleich": "Municipalities and cities compared", "Gemeinde": "Municipality", "Land": "State", "Einwohner": "Population", "Fälle pro 100.000 EW": "Cases per 100,000 inh.", "Erwerbslose": "Unemployed", "Männer / Frauen (%)": "Men / women (%)", "Straftaten (Abs. / je 100.000)": "Offences (abs. / per 100,000)", "Entwicklung seit 2006": "Development since 2006", "Deutsche": "German nationals", "Ausländer": "Foreign nationals", "Ohne Berufsabschluss": "No vocational qualification", "Alle Zahlenspalten: absolut / Anteil in %. Einwohner, Männer/Frauen: Destatis Gemeindeverzeichnis, 31.12.2025.": "All number columns: absolute / share in %. Population, men/women: Destatis municipal directory, 31 Dec 2025.", "Zensus 2022, Tab. 2000S-1001; Anteil an den Erwerbspersonen; Erwerbslose nach ILO-Definition, nicht die bei der Arbeitsagentur gemeldeten Arbeitslosen.": "Census 2022, table 2000S-1001; share of the economically active; unemployed by ILO definition, not the registered unemployed of the Federal Employment Agency.", "Zensus 2022, Tab. 1000A-1019; Ausländer einschließlich Sonstige.": "Census 2022, table 1000A-1019; foreign nationals including other.", "Zensus 2022, Tab. 2000S-1003; Personen ab 15 Jahren, nur Gemeinden, die der Zensus ausweist, gerundet.": "Census 2022, table 2000S-1003; persons aged 15 and over, only municipalities published by the census, rounded.", "Einzelfälle": "Individual cases", "Datum": "Date", "Kategorie": "Category", "Beschreibung": "Description", "Quelle": "Source", "Todesopfer rechter Gewalt": "Deaths from right-wing violence", "Verzeichnis der Amadeu Antonio Stiftung, Liste „Todesopfer rechter Gewalt“ (nur Faktenangaben: Datum, Ort, Name, Alter, Status, Link zur Einzelseite). Die Angaben zum Status folgen der Stiftung („staatlich anerkannt“: von der Bundesregierung anerkannt; „Verdachtsfall“, „außerhalb der Zählung“: Einordnung der Stiftung). Jede Zeile verlinkt auf die Einzelseite der Stiftung mit Quellen. Die Liste ist unabhängig von den Fällen der Karte und deckt 1990 bis 2026 ab. Die Erfassung kann Lücken enthalten, maßgeblich ist die Stiftung.": "Directory of the Amadeu Antonio Foundation, list 'Deaths from right-wing violence' (facts only: date, place, name, age, status, link to the foundation's page). The status follows the foundation ('officially recognised': recognised by the federal government; 'suspected case', 'outside the count': the foundation's classification). Each row links to the foundation's page with sources. The list is independent of the cases on the map and covers 1990 to 2026. Coverage may have gaps; the foundation is authoritative.", "Status": "Status", "staatlich anerkannt": "officially recognised", "Verdachtsfall": "Suspected case", "außerhalb der Zählung": "outside the count", "Ort": "Place", "Name": "Name", "Alter": "Age", "Filter der Auswertung": "Analysis filters", "Filter von Karte übernehmen": "Apply map filters", "Zurücksetzen": "Reset", "Die Auswertung hat eigene Filter. Mit „Filter von Karte übernehmen“ werden die Einstellungen der Karte kopiert.": "The analysis has its own filters. 'Apply map filters' copies the settings of the map.", "Todesopfer-Fälle": "Deaths", "Fälle je 100.000 EW (Gebiet)": "Cases per 100,000 inh. (area)", "Zeitliche Entwicklung": "Development over time", "Gestapelt": "Stacked", "Linien je Straftat": "Lines per offence", "Gesamt": "Total", "Von Jahr": "From year", "Bis Jahr": "To year", "Gestapelt nach Straftat, für das gewählte Gebiet.": "Stacked by offence, for the selected area.", "Eine Linie je Straftat, für das gewählte Gebiet.": "One line per offence, for the selected area.", "Summe aller Fälle je Jahr, für das gewählte Gebiet.": "Total of all cases per year, for the selected area.", "Gewichtung pro Gemeinde": "Weighting by municipality", "Fälle je 100.000 Einwohner (Einwohnerzahl aus den Gemeindedaten). Rangliste nur für Gemeinden mit mindestens 3 Fällen im gewählten Gebiet. Todesopfer sind in den Fallzahlen enthalten.": "Cases per 100,000 inhabitants (population from the municipal data). Ranking only for municipalities with at least 3 cases in the selected area. Deaths are included in the case numbers.", "Rangliste nach Rate (mind. 3 Fälle)": "Ranking by rate (min. 3 cases)", "Todesopfer": "Deaths", "Meiste Fälle absolut (Top 15)": "Most cases in absolute terms (top 15)", "Wahlergebnisse": "Election results", "Bundestagswahl 2025, Zweitstimmen. Gemeinden gelten für ihren Wahlkreis. Für das Gebiet: Mittel der Wahlkreise, gewichtet nach Wählerinnen und Wählern.": "Federal election 2025, second votes. Municipalities count as part of their constituency. For the area: average of the constituencies, weighted by voters.", "Was man sieht:": "What you see:", "Jeder Balken ist der Stimmenanteil einer Partei im gewählten Gebiet und Wahljahr. Die stärkste Partei steht oben. Rot markiert sind die rechten Parteien: AfD, NPD (Die Heimat), REP, DVU, DRP, DIE RECHTE, Der III. Weg, BÜNDNIS DEUTSCHLAND und WerteUnion. Im Zeitverlauf zeigt jede Linie den Anteil einer Partei über alle Wahljahre; ein Klick auf eine Partei unter dem Diagramm zeigt nur diese Partei oder blendet sie wieder ein.": "Each bar is a party's vote share in the selected area and election year. The strongest party is at the top. Right-wing parties are marked in red: AfD, NPD (Die Heimat), REP, DVU, DRP, DIE RECHTE, Der III. Weg, BÜNDNIS DEUTSCHLAND and WerteUnion. Over time, each line shows a party's share across all election years; click a party below the chart to show only that one or show it again.", "Wozu es dient:": "What it is for:", "Es zeigt das politische Umfeld des Gebiets, damit die Fallzahlen in Relation zu den Wahlergebnissen gelesen werden können. Ein Zusammenhang sagt nichts über Ursachen aus.": "It shows the political context of the area, so that case numbers can be read in relation to the election results. A correlation says nothing about causes.", "Zahlen als Tabelle": "Figures as a table", "Partei": "Party", "Anteil im Gebiet": "Share in area", "Stimmen": "Votes", "Zusammenhänge mit Wahlergebnissen": "Correlations with election results", "Rangkorrelation (Spearman ρ) zwischen Fallrate je 100.000 EW und Stimmenanteil je Partei, auf Gemeindeebene, nur Gemeinden mit mindestens 3 Fällen im Gebiet. Parteien nur ab 100 Gemeinden mit Ergebnis. Stärke: ab 0,5 stark, ab 0,3 mittel, sonst schwach.": "Rank correlation (Spearman ρ) between the case rate per 100,000 inh. and each party's vote share, at municipality level, only municipalities with at least 3 cases in the area. Parties only with results in at least 100 municipalities. Strength: from 0.5 strong, from 0.3 moderate, otherwise weak.", "Stärke": "Strength", "Gemeinden": "Municipalities", "Jeder Punkt ist ein Wahlkreis: AfD-Anteil gegen Fallrate des Wahlkreises (Fälle je 100.000 Einwohner). Zusammenhang ist keine Ursache.": "Each point is a constituency: AfD share against the case rate of the constituency (cases per 100,000 inhabitants). A correlation is not a cause.", "Zusammenhänge": "Correlations", "Rangkorrelation nach Spearman (ρ) über Gemeinden mit mindestens 3 Fällen. Zusammenhänge sind keine Ursachen. Die AfD-Quote gilt für den Wahlkreis (Bundestagswahl 2025, Näherung).": "Spearman rank correlation (ρ) across municipalities with at least 3 cases. Correlations are not causes. The AfD share applies to the constituency (federal election 2025, approximation).", "Befunde zur Gesamtauswertung (ungefiltert, Stand 27.11.2026)": "Findings for the overall analysis (unfiltered, as of 27.11.2026)", "2015 und 2016": "2015 and 2016", "sind die Ausreißer: 1.273 bzw. 1.871 Fälle gegenüber rund 87 pro Jahr im Mittel 2002–2014. Ein Teil davon geht auf die nachträgliche Erfassung der Opferperspektive-Daten für 2015–2017 zurück.": "are the outliers: 1,273 and 1,871 cases respectively, compared with about 87 per year on average in 2002–2014. Part of this is due to the later recording of the Opferperspektive data for 2015–2017.", "Angriffe auf Unterkünfte": "Attacks on accommodation centres", "und": "and", "Angriffe auf Geflüchtete": "Attacks on refugees", "verlaufen praktisch parallel (r = 0,98).": "run almost in parallel (r = 0.98).", "Körperverletzung": "Bodily harm", "Tätlicher Übergriff": "Assault", "korrelieren moderat (r = 0,66).": "correlate moderately (r = 0.66).", "Brandenburg": "Brandenburg", "hat rund 47 % aller Fälle.": "accounts for about 47% of all cases.", "Methodik": "Methodology", "Rangkorrelation nach Spearman (ρ):": "Spearman rank correlation (ρ):", "misst, wie gleichläufig zwei Größen sind, ohne dass die Form der Beziehung festgelegt ist.": "measures how consistently two quantities move together, without assuming the form of the relationship.", "Standardabweichung:": "Standard deviation:", "Streuung um den Mittelwert. Sie dient hier zur Einordnung der Ausreißer in den Jahren.": "spread around the mean. Here it is used to classify the outlier years.", "Fälle je 100.000 Einwohner:": "Cases per 100,000 inhabitants:", "Fallzahl geteilt durch Einwohnerzahl mal 100.000. So werden Gemeinden unterschiedlicher Größe vergleichbar.": "case count divided by population times 100,000, so municipalities of different sizes can be compared.", "Wahlkreis-Zuordnung:": "Constituency assignment:", "Gemeinden gelten für den ganzen Wahlkreis. Wahlergebnisse auf Gemeindeebene sind deshalb eine Näherung.": "municipalities count as part of their whole constituency. Election results at municipality level are therefore an approximation.", "Bundestagswahl 2025:": "Federal election 2025:", "Ergebnisse und Zweitstimme.": "results and second vote.", "Wikipedia (DE)": "Wikipedia (DE)", "Wikipedia (EN)": "Wikipedia (EN)", "Die Links führen zu frei zugänglichen Erklärungen auf Wikipedia.": "The links lead to freely accessible explanations on Wikipedia.", "Quellen": "Sources", "Gemeindegrenzen und Einwohnerzahlen, BKG VG250-EW (dl-de/by-2-0)": "Municipal boundaries and population, BKG VG250-EW (dl-de/by-2-0)", "Destatis, Gemeindeverzeichnis 31.12.2025 (Einwohner, Männer, Frauen)": "Destatis, municipal directory 31 Dec 2025 (population, men, women)", "Bundeswahlleiterin, Bundestagswahl 2025 (Wahlkreise, Zuordnung der Gemeinden)": "Federal Returning Officer, federal election 2025 (constituencies, assignment of municipalities)", "Zensus 2022, Tabellen 1000A-1019 (Staatsangehörigkeit), 2000S-1003 (Beruflicher Abschluss) und 2000S-1001 (Erwerbsstatus), Stand 15.05.2022, Datenlizenz Deutschland, Namensnennung 2.0": "Census 2022, tables 1000A-1019 (nationality), 2000S-1003 (vocational qualification) and 2000S-1001 (employment status), as of 15.05.2022, licence Datenlizenz Deutschland, attribution 2.0", "Amadeu Antonio Stiftung, Todesopfer rechter Gewalt (Liste, Faktenangaben; Rechte an Texten bei der Stiftung)": "Amadeu Antonio Foundation, deaths from right-wing violence (list, facts; rights to texts held by the foundation)", "Destatis, GENESIS-Online (Bevölkerung, Straftaten, Arbeitslosigkeit)": "Destatis, GENESIS-Online (population, offences, unemployment)", "Statistische Ämter des Bundes und der Länder, Regionalstatistik": "Federal and state statistical offices, regional statistics", "Bundeswahlleiterin, Wahlergebnisse": "Federal Returning Officer, election results", "Bundestagsdrucksachen (Chronik-Quellen)": "Bundestag printed papers (chronicle sources)", "Die Chronik-Daten stammen aus Bundestagsdrucksachen, Antworten der Bundesregierung und Landesministerien, Polizeiangaben und Beratungsregistern. Die Gemeindegrenzen dürfen frei genutzt, aber nicht verkauft werden.": "The chronicle data come from Bundestag printed papers, answers from the federal government and state ministries, police information and counselling registers. Municipal boundaries may be used freely but not sold.", "Keine Filter aktiv. Mit „Filter von Karte übernehmen“ werden die Einstellungen der Karte kopiert.": "No filters active. 'Apply map filters' copies the map settings.", "Gemeinde abwählen": "Deselect municipality", "Quelle nicht angegeben": "Source not stated", "Quelle: Amadeu Antonio Stiftung, Todesopfer rechter Gewalt": "Source: Amadeu Antonio Foundation, deaths from right-wing violence", "Amadeu Antonio Stiftung, Todesopfer rechter Gewalt": "Amadeu Antonio Foundation, deaths from right-wing violence", "Amadeu Antonio Stiftung": "Amadeu Antonio Foundation", "Quelle:": "Source:", "Erwerbsstatus (ab 15 Jahren)": "Employment status (aged 15+)", "Zensus 2022, Tab. 2000S-1001, gerundet. Erwerbslose nach ILO (Befragung), nicht gemeldete Arbeitslose.": "Census 2022, table 2000S-1001, rounded. Unemployed by ILO (survey), not registered unemployed.", "Höchster beruflicher Abschluss (ab 15 Jahren)": "Highest vocational qualification (aged 15+)", "Zensus 2022, Tab. 2000S-1003, gerundet.": "Census 2022, table 2000S-1003, rounded.", "Kennzahl": "Indicator", "Absolut": "Absolute", "Letzte Wahlergebnisse": "Latest election results", "Rangliste": "Ranking", "Keine Gemeinde mit mindestens 3 Fällen in der Auswahl.": "No municipality with at least 3 cases in the selection.", "Zu wenige Gemeinden in der Auswahl für Zusammenhänge.": "Too few municipalities in the selection for correlations.", "Zu wenige Gemeinden für Zusammenhänge.": "Too few municipalities for correlations.", "Wahlkreise": "Constituencies", "Anteil im Gebiet (%)": "Share in area (%)", "Methodik und Erläuterungen": "Methodology and notes", "Deutsch": "Deutsch", "English": "English", "Hellmodus": "Light mode"};
+  var LANG = "de";
+  try { LANG = localStorage.getItem("crg-lang") === "en" ? "en" : "de"; } catch (e) {}
+  function translateDom() {
+    if (!document.body) return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode; return p && p.nodeName !== "SCRIPT" && p.nodeName !== "STYLE" ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+    var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      if (n.__de === undefined) n.__de = n.nodeValue;
+      var t = n.__de.trim();
+      var target = (LANG === "en" && EN_TEXT.hasOwnProperty(t)) ? n.__de.replace(t, EN_TEXT[t]) : n.__de;
+      if (n.nodeValue !== target) n.nodeValue = target;
+    });
+    document.querySelectorAll("[placeholder]").forEach(function (e) {
+      if (e.__dePh === undefined) e.__dePh = e.getAttribute("placeholder");
+      var t = e.__dePh, v = (LANG === "en" && EN_TEXT.hasOwnProperty(t)) ? EN_TEXT[t] : t;
+      if (e.getAttribute("placeholder") !== v) e.setAttribute("placeholder", v);
+    });
+    document.documentElement.lang = LANG;
+    var ld = document.getElementById("lang-de"), le = document.getElementById("lang-en");
+    if (ld) ld.setAttribute("aria-pressed", String(LANG === "de"));
+    if (le) le.setAttribute("aria-pressed", String(LANG === "en"));
+  }
+  var trTimer = null;
+  function scheduleTranslate() { clearTimeout(trTimer); trTimer = setTimeout(translateDom, 120); }
+  function isDark() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  var MOON_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var SUN_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>';
+  var META_DE = { t: "Chronik rechter Gewalt: Karte und Statistik nach Gemeinden", d: "Interaktive Karte und Statistik zu rechter Gewalt in Deutschland nach Gemeinden, Städten und Bundesländern: Chroniken der Beratungsstellen in elf Ländern bis 2026, bundesweit 2014 bis Juni 2017." };
+  var META_EN = { t: "Right-wing violence in Germany: map and statistics by municipality", d: "Interactive map and statistics on right-wing violence in Germany by municipality, city and state: counselling-centre chronicles in eleven states until 2026, nationwide 2014 to June 2017." };
+  function setMeta() {
+    var m = LANG === "en" ? META_EN : META_DE;
+    document.title = m.t;
+    var set = function (sel, v) { var e = document.querySelector(sel); if (e) e.setAttribute("content", v); };
+    set('meta[name="description"]', m.d); set('meta[property="og:title"]', m.t); set('meta[property="og:description"]', m.d);
+    set('meta[name="twitter:title"]', m.t); set('meta[name="twitter:description"]', m.d);
+    set('meta[property="og:locale"]', LANG === "en" ? "en_US" : "de_DE");
+  }
+  function applyTheme(mode) {
+    if (mode) document.documentElement.setAttribute("data-theme", mode); else document.documentElement.removeAttribute("data-theme");
+    var bt = document.getElementById("btn-theme");
+    if (bt) {
+      bt.setAttribute("aria-pressed", String(isDark()));
+      bt.innerHTML = isDark() ? SUN_SVG : MOON_SVG;
+      bt.title = LANG === "en" ? (isDark() ? "Light mode" : "Dark mode") : (isDark() ? "Hellmodus" : "Darkmodus");
+      bt.setAttribute("aria-label", bt.title);
+    }
+    if (typeof Chart !== "undefined" && Chart.defaults) Chart.defaults.color = isDark() ? "#d8d4cc" : "#666";
+    if (window.__awChart || window.__awWahl || window.__awScatter) renderAW();
+  }
+  function bindPrefs() {
+    var bt = document.getElementById("btn-theme"), ld = document.getElementById("lang-de"), le = document.getElementById("lang-en");
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem("crg-theme"); } catch (e) {}
+    applyTheme(savedTheme === "dark" || savedTheme === "light" ? savedTheme : null);
+    if (bt) bt.onclick = function () {
+      var m = isDark() ? "light" : "dark";
+      try { localStorage.setItem("crg-theme", m); } catch (e) {}
+      applyTheme(m);
+    };
+    function setLang(l) {
+      LANG = l;
+      try { localStorage.setItem("crg-lang", LANG); } catch (e) {}
+      translateDom();
+      setMeta();
+      applyTheme(document.documentElement.getAttribute("data-theme"));
+      renderAW();
+      if (typeof applyWahlMap === "function") applyWahlMap();
+    }
+    if (ld) ld.onclick = function () { setLang("de"); };
+    if (le) le.onclick = function () { setLang("en"); };
+    window.addEventListener("resize", function () {
+      clearTimeout(window.__crgResize);
+      window.__crgResize = setTimeout(function () {
+        if (typeof map !== "undefined" && map) { map.invalidateSize(); if (!F.land && !hasKeys(F.ags)) zoomToAll(); }
+      }, 250);
+    });
+    translateDom();
+    setMeta();
+    if (window.MutationObserver) new MutationObserver(scheduleTranslate).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  bindPrefs();
+})();
+</script>
+</body>
+</html>
