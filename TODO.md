@@ -15,7 +15,7 @@ Stand / as of: 04.12.2026
 - [ ] Opferberatung Rheinland: nur ein Ausschnitt der Chronik übernommen; Vollständigkeit prüfen.
 - [ ] Mobile Opferberatung: Datum ist das Veröffentlichungsdatum des Beitrags; gegen das Tatdatum prüfen.
 - [ ] Bundestagswahlen 1972 und 1976 je Gemeinde ergänzen (GERDA prüfen).
-- [ ] 19 Fälle ohne Quellen-URL nachrecherchieren. 125 mögliche Dubletten prüfen (`daten/dubletten_pruefliste.csv`).
+- [ ] 19 Fälle ohne Quellen-URL nachrecherchieren. Dublettenprüfung auf dem aktuellen Datenstand neu durchführen (alte Prüfliste vom Stand 2015 bis 2017 gelöscht).
 - [ ] Todesopfer-Liste gegenprüfen (247 Einträge; München 2016 vermutlich unvollständig).
 - [ ] Arbeitslose (Bundesagentur für Arbeit) nur auf Kreisebene frei verfügbar; bis dahin Erwerbslose (Zensus).
 - [ ] Zensus-Gebietsstand 15.05.2022 gegen Gemeindestand 31.12.2025: 37 AGS ohne Zuordnung nachziehen.
@@ -23,7 +23,6 @@ Stand / as of: 04.12.2026
 ### Qualität
 - [ ] Kategorie-Zuordnung nach Stichworten stichprobenartig prüfen.
 - [ ] Straßenmaskierung stichprobenartig prüfen (maskiert teils zu viel, könnte einzelne Adressen übersehen).
-- [ ] Die ursprüngliche CSV im Hauptverzeichnis enthält genaue Koordinaten und Adressen: entfernen oder ersetzen (Schutz der Unterkünfte).
 - [ ] Abdeckungsvergleich 2016 (ca. 101 %) mit einer Primärquelle des BKA belegen; Brandanschläge auf Unterkünfte von anderen Zielen trennen.
 
 ### Seite
@@ -48,7 +47,7 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 - [ ] Opferberatung Rheinland: only part of the chronicle imported; check completeness.
 - [ ] Mobile Opferberatung: date is the publication date of the post; check against the date of the incident.
 - [ ] Add the 1972 and 1976 federal elections per municipality (check GERDA).
-- [ ] Research 19 cases without a source URL. Review 125 possible duplicates (`daten/dubletten_pruefliste.csv`).
+- [ ] Research 19 cases without a source URL. Redo the duplicate check on the current data (old review list from 2015 to 2017 deleted).
 - [ ] Re-check the fatalities list (247 entries; Munich 2016 probably incomplete).
 - [ ] Unemployed persons (Federal Employment Agency) are freely available only at district level; until then persons without employment (census).
 - [ ] Census boundaries 15 May 2022 vs. municipalities 31 Dec 2025: map the 37 unmatched AGS codes.
@@ -56,7 +55,6 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 ### Quality
 - [ ] Spot-check the keyword-based category assignment.
 - [ ] Spot-check street masking (partly over-masks, could miss single addresses).
-- [ ] The original CSV in the root folder contains exact coordinates and addresses: remove or replace (protection of accommodation).
 - [ ] Back the 2016 coverage comparison (approx. 101 %) with a primary BKA source; separate arson on accommodation from other targets.
 
 ### Page
