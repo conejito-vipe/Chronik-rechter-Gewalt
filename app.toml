@@ -1,0 +1,21 @@
+# Beschreibung für das CONEJITO Framework (nur Website: Projektumschalter, Meta-Angaben, robots.txt, sitemap.xml, Inhaltsprüfung)
+name = "Chronik"
+slug = "chronik"
+version = "0.4.0"
+repo = "conejito-vipe/chronik-rechter-gewalt"
+languages = ["de", "en"]
+
+[framework]
+teile = ["core", "website"]
+
+[release]
+workflow = false
+
+[website]
+url = "https://conejito-chronik.pages.dev/"
+projekt = "chronik"
+ohne_logo = true
+css = "inline"
+spiegel = ["tools/index.src.html"]
+# Datenlizenzen der Quellen müssen genannt werden (Namensnennung), sie sind keine Lizenzangaben zum Projekt
+erlaubt = ["(licence )?Datenlizenz Deutschland( –|,) (Namensnennung|attribution) 2\\.0", "Lizenz CC BY 4\\.0"]
