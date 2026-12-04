@@ -15,6 +15,8 @@
 - Auswertung mit Zeitverlauf, Rangliste und Rangkorrelationen.
 - Feste Stufen der Einfärbung mit Filter und Option „Alle“; Scroll-Hinweis für breite Tabellen; Projektwechsler oben.
 - Öffentliche Seite: https://conejito-chronik.pages.dev/
+- `daten/chronik_public.csv` mit allen 31.559 Fällen (Gemeindeebene, ohne Koordinaten), Skript `tools/export_public_csv.py`.
+- Abdeckungsvergleich und Beschreibungstexte auf neuem Datenstand (`doku/`).
 
 **Geändert**
 - Karte ohne Punkte, nur Gemeindeebene.
@@ -53,6 +55,8 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 - Analysis with time series, ranking and rank correlations.
 - Fixed colour classes with filter and "All" option; scroll hint for wide tables; project switcher at the top.
 - Public page: https://conejito-chronik.pages.dev/
+- `daten/chronik_public.csv` with all 31,559 cases (municipality level, no coordinates), script `tools/export_public_csv.py`.
+- Coverage comparison and description texts on the new data state (`doku/`).
 
 **Changed**
 - Map without points, municipality level only.

@@ -23,9 +23,8 @@ Stand / as of: 04.12.2026
 ### Qualität
 - [ ] Kategorie-Zuordnung nach Stichworten stichprobenartig prüfen.
 - [ ] Straßenmaskierung stichprobenartig prüfen (maskiert teils zu viel, könnte einzelne Adressen übersehen).
-- [ ] `daten/chronik_public.csv` stammt aus dem alten Stand (2015 bis 2017): aus `docs/faelle.json` neu erzeugen oder entfernen.
 - [ ] Die ursprüngliche CSV im Hauptverzeichnis enthält genaue Koordinaten und Adressen: entfernen oder ersetzen (Schutz der Unterkünfte).
-- [ ] `doku/VERGLEICH.md` und `doku/BESCHREIBUNGEN.md` auf den neuen Datenstand bringen.
+- [ ] Abdeckungsvergleich 2016 (ca. 101 %) mit einer Primärquelle des BKA belegen; Brandanschläge auf Unterkünfte von anderen Zielen trennen.
 
 ### Seite
 - [ ] Stufen der Einfärbung („2 bis 4“ usw.) in der englischen Ansicht übersetzen.
@@ -57,9 +56,8 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 ### Quality
 - [ ] Spot-check the keyword-based category assignment.
 - [ ] Spot-check street masking (partly over-masks, could miss single addresses).
-- [ ] `daten/chronik_public.csv` is from the old state (2015 to 2017): regenerate from `docs/faelle.json` or remove.
 - [ ] The original CSV in the root folder contains exact coordinates and addresses: remove or replace (protection of accommodation).
-- [ ] Bring `doku/VERGLEICH.md` and `doku/BESCHREIBUNGEN.md` up to the new data state.
+- [ ] Back the 2016 coverage comparison (approx. 101 %) with a primary BKA source; separate arson on accommodation from other targets.
 
 ### Page
 - [ ] Translate the colour classes ("2 bis 4" etc.) in the English view.
