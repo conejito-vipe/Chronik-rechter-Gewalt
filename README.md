@@ -2,36 +2,49 @@
 
 🇺🇸 English · [🇩🇪 Deutsche Fassung (eingeklappt, unten)](#-deutsche-fassung)
 
-Searchable chronicle of attacks on refugees and their accommodation (January 2015 to February 2017) with an interactive map down to municipality level, comparison statistics and a list of fatalities of right-wing violence.
+**Live:** https://conejito-chronik.pages.dev/
+
+Interactive map and statistics on right-wing violence in Germany by municipality: 31,559 documented cases (1990 to November 2026) from the chronicles of victim-support services, nationwide data 2014 to 2017, fatalities of right-wing violence, comparison statistics and federal election results per municipality 1949 to 2025.
 
 ### What is included
-- **Map** (`docs/index.html`): Germany coloured by municipality, by case count or per 100,000 inhabitants. State borders blue, municipality borders thin dashed. Colour classes, municipalities, states and fatality municipalities are clickable and work as filters.
-- **Search and individual cases**: 3,307 cases with date, municipality, category, description and source links (open in a new tab).
-- **Statistics per municipality**, absolute and in percent: population, men and women, Germans and foreigners, employment status, vocational qualification, 2025 federal election. More indicators: see [TODO.md](TODO.md).
-- **Fatalities of right-wing violence** (1990 to 2026): facts from the Amadeu Antonio Stiftung list with a link to the detail page.
-- **Data**: cleaned and protected CSV (`daten/chronik_public.csv`), duplicate logs, scripts (`tools/`).
+- **Map** (`docs/index.html`): Germany coloured by municipality, by case count (fixed classes 1 | 2–4 | 5–19 | 20–99 | 100+) or per 100,000 inhabitants. Colour classes, municipalities, cities and states are clickable and work as filters. No points, municipality level only.
+- **Search and individual cases**: 31,559 cases in 2,714 municipalities and all 16 states, each with date, municipality, category, description and a linked source. The source name is the link.
+- **Election map**: federal election results (second vote) per municipality for 1949–1969, 1980–1987 and 1990–2025.
+- **Statistics per municipality**, absolute and in percent: population, men and women, Germans and foreigners, persons without employment, vocational qualification (census 2022), crime in the district (police crime statistics 2025 and trend since 2014).
+- **Analysis tab**: development over time by category, ranking per 100,000 inhabitants, election results and rank correlations (Spearman).
+- **Fatalities of right-wing violence** (1990 to 2026, 247 entries): facts from the Amadeu Antonio Stiftung list, each linked to the detail page.
+- **Bilingual** German and English.
+
+### Sources of the cases
+| Source | Cases | Period |
+|---|---:|---|
+| Victim-support chronicles (RAA Sachsen, ReachOut, Opferperspektive, Mobile Opferberatung, München-Chronik, Keine Randnotiz, LOBBI, ezra, LEUCHTLINIE, Opferberatung Rheinland, response., Hessenschauthin, m*power) | approx. 25,600 | 2000 to 11/2026 |
+| Mut gegen rechte Gewalt / ARVIG | 2,934 | 2014 to 2017 |
+| Bundestag papers, federal and state governments | approx. 1,700 | 2015 to 02/2017 |
+| Press, police and other sources | approx. 1,050 | 2015 to 2017 |
+| Amadeu Antonio Stiftung, fatalities | 242 | 1990 to 2026 |
+
+Details per source: [doku/DATENQUELLEN.md](doku/DATENQUELLEN.md).
 
 ### Protection of accommodation
-The map shows cases at municipality level only. The point is not at the real location. Street names and similar address details are masked in the descriptions, so accommodation cannot be derived from the map.
+The map shows cases at municipality level only. Street names and similar address details are removed from the descriptions, so accommodation cannot be derived from the map.
 
 ### Layout
-- `docs/` map and its data (municipality boundaries, statistics, elections, fatalities)
-- `daten/` cases (masked), duplicate logs
-- `doku/` comparison with official figures, data sources, description texts
-- `tools/` preparation scripts, census download
+- `docs/` page and its data: `faelle.json` (all cases; split into `faelle-1.json`/`faelle-2.json` for the preview), boundaries, statistics, elections, fatalities
+- `tools/` import and preparation scripts, page source `index.src.html`
+- `daten/` older protected CSV (2015 to 2017), duplicate logs
+- `doku/` data sources, comparison with official figures, description texts
 - `TODO.md` open items · `RELEASE_NOTES.md` changes
 
-### Data sources
-See [doku/DATENQUELLEN.md](doku/DATENQUELLEN.md). Every source is listed with table and date.
-
 ### Licence
-Code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Data is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode). Both licences prohibit commercial use. Third-party sources keep their own terms (see [doku/DATENQUELLEN.md](doku/DATENQUELLEN.md)). Amadeu Antonio Stiftung data is kept as facts with a link. Rights in its texts stay with the foundation.
+Code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Data is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode). Both licences prohibit commercial use. Third-party sources keep their own terms. Rights in the case texts stay with the victim-support services, the Opferperspektive and the Amadeu Antonio Stiftung; every case links to its source.
 
 ### Limits
-- The chronicle does not claim to be complete. 54 % of the cases come from answers of governments and parliaments.
-- Census values refer to 15 May 2022 and are rounded. Vocational qualifications exist for 1,578 municipalities only.
-- The 2025 federal election is approximated via the constituency, not counted per municipality.
-- Persons without employment (census, survey) are not the unemployed registered with the employment agency.
+- The chronicle does not claim to be complete. Coverage depends on the chronicles of each state: Lower Saxony, Schleswig-Holstein, Hamburg and Saarland have no chronicle of their own in the data; Baden-Württemberg and Rhineland-Palatinate have none after April 2021, Bavaria only Munich.
+- 2014 to 2017 has an additional nationwide chronicle (ARVIG), so these years are not directly comparable with others.
+- Categories without a stated offence were assigned by keywords; misassignments are possible.
+- Crime figures are district values (the police crime statistics publish no municipality values).
+- Census values refer to 15 May 2022 and are rounded. Persons without employment (census) are not the unemployed registered with the employment agency.
 
 ### Footer
 vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
@@ -44,36 +57,49 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 
 ## Chronik rechter Gewalt
 
-Durchsuchbare Chronik von Angriffen auf Geflüchtete und ihre Unterkünfte (Januar 2015 bis Februar 2017) mit interaktiver Karte bis auf Gemeindeebene, Vergleichsstatistik und einer Liste der Todesopfer rechter Gewalt.
+**Live:** https://conejito-chronik.pages.dev/
+
+Interaktive Karte und Statistik zu rechter Gewalt in Deutschland nach Gemeinden: 31.559 belegte Fälle (1990 bis November 2026) aus den Chroniken der Beratungsstellen, bundesweite Daten 2014 bis 2017, Todesopfer rechter Gewalt, Vergleichsstatistik und Bundestagswahlen je Gemeinde 1949 bis 2025.
 
 ### Was es gibt
-- **Karte** (`docs/index.html`): Deutschland nach Gemeinden eingefärbt, nach Fallzahl oder pro 100.000 Einwohner. Bundesland-Grenzen blau, Gemeindegrenzen dünn gestrichelt. Einfärbungen, Gemeinden, Länder und Todesopfer-Gemeinden sind anklickbar und wirken als Filter.
-- **Suche und Einzelfälle**: 3.307 Fälle mit Datum, Gemeinde, Kategorie, Beschreibung und Quellenlinks (öffnen im neuen Tab).
-- **Statistik je Gemeinde**, absolut und in Prozent: Einwohner, Männer und Frauen, Deutsche und Ausländer, Erwerbsstatus, beruflicher Abschluss, Bundestagswahl 2025. Weitere Kennzahlen siehe [TODO.md](TODO.md).
-- **Todesopfer rechter Gewalt** (1990 bis 2026): Faktenangaben aus der Liste der Amadeu Antonio Stiftung mit Link zur Einzelseite.
-- **Daten**: bereinigte und geschützte CSV (`daten/chronik_public.csv`), Dublettenprotokolle, Skripte (`tools/`).
+- **Karte** (`docs/index.html`): Deutschland nach Gemeinden eingefärbt, nach Fallzahl (feste Stufen 1 | 2–4 | 5–19 | 20–99 | ab 100) oder pro 100.000 Einwohner. Einfärbungen, Gemeinden, Städte und Länder sind anklickbar und wirken als Filter. Keine Punkte, nur Gemeindeebene.
+- **Suche und Einzelfälle**: 31.559 Fälle in 2.714 Gemeinden und allen 16 Ländern, jeweils mit Datum, Gemeinde, Kategorie, Beschreibung und verlinkter Quelle. Der Quellenname ist der Link.
+- **Wahlkarte**: Bundestagswahlen (Zweitstimmen) je Gemeinde 1949–1969, 1980–1987 und 1990–2025.
+- **Statistik je Gemeinde**, absolut und in Prozent: Einwohner, Männer und Frauen, Deutsche und Ausländer, Erwerbslose, beruflicher Abschluss (Zensus 2022), Straftaten im Kreis (PKS 2025 und Entwicklung seit 2014).
+- **Auswertung**: Zeitverlauf nach Straftat, Rangliste je 100.000 Einwohner, Wahlergebnisse und Rangkorrelationen (Spearman).
+- **Todesopfer rechter Gewalt** (1990 bis 2026, 247 Einträge): Faktenangaben aus der Liste der Amadeu Antonio Stiftung, jeweils mit Link zur Einzelseite.
+- **Zweisprachig** Deutsch und Englisch.
+
+### Quellen der Fälle
+| Quelle | Fälle | Zeitraum |
+|---|---:|---|
+| Chroniken der Beratungsstellen (RAA Sachsen, ReachOut, Opferperspektive, Mobile Opferberatung, München-Chronik, Keine Randnotiz, LOBBI, ezra, LEUCHTLINIE, Opferberatung Rheinland, response., Hessenschauthin, m*power) | ca. 25.600 | 2000 bis 11/2026 |
+| Mut gegen rechte Gewalt / ARVIG | 2.934 | 2014 bis 2017 |
+| Bundestagsdrucksachen, Bundes- und Landesregierungen | ca. 1.700 | 2015 bis 02/2017 |
+| Presse, Polizei und sonstige Quellen | ca. 1.050 | 2015 bis 2017 |
+| Amadeu Antonio Stiftung, Todesopfer | 242 | 1990 bis 2026 |
+
+Einzelheiten je Quelle: [doku/DATENQUELLEN.md](doku/DATENQUELLEN.md).
 
 ### Schutz der Unterkünfte
-Die Karte zeigt Fälle nur auf Gemeindeebene. Der Punkt liegt nicht an der echten Stelle. Straßennamen und ähnliche Adressangaben sind in den Beschreibungen maskiert. So lassen sich Unterkünfte nicht aus der Karte ableiten.
+Die Karte zeigt Fälle nur auf Gemeindeebene. Straßennamen und ähnliche Adressangaben sind aus den Beschreibungen entfernt. So lassen sich Unterkünfte nicht aus der Karte ableiten.
 
 ### Verzeichnis
-- `docs/` Karte und Daten der Karte (Gemeindegrenzen, Statistik, Wahl, Todesopfer)
-- `daten/` Fälle (maskiert), Dublettenprotokolle
-- `doku/` Vergleich mit amtlichen Zahlen, Datenquellen, Beschreibungstexte
-- `tools/` Aufbereitungsskripte, Zensus-Download
+- `docs/` Seite und Daten: `faelle.json` (alle Fälle; für die Vorschau geteilt in `faelle-1.json`/`faelle-2.json`), Grenzen, Statistik, Wahlen, Todesopfer
+- `tools/` Import- und Aufbereitungsskripte, Seitenquelle `index.src.html`
+- `daten/` ältere geschützte CSV (2015 bis 2017), Dublettenprotokolle
+- `doku/` Datenquellen, Vergleich mit amtlichen Zahlen, Beschreibungstexte
 - `TODO.md` offene Punkte · `RELEASE_NOTES.md` Änderungen
 
-### Datenquellen
-Siehe [doku/DATENQUELLEN.md](doku/DATENQUELLEN.md). Alle Quellen sind mit Tabelle und Stand angegeben.
-
 ### Lizenz
-Der Code steht unter der [PolyForm Noncommercial License 1.0.0](LICENSE), die Daten unter [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode). Beide Lizenzen verbieten die kommerzielle Nutzung. Drittquellen behalten ihre eigenen Bedingungen (siehe [doku/DATENQUELLEN.md](doku/DATENQUELLEN.md)). Die Daten der Amadeu Antonio Stiftung liegen nur als Faktenangaben mit Link vor. Rechte an deren Texten bleiben bei der Stiftung.
+Der Code steht unter der [PolyForm Noncommercial License 1.0.0](LICENSE), die Daten unter [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode). Beide Lizenzen verbieten die kommerzielle Nutzung. Drittquellen behalten ihre eigenen Bedingungen. Rechte an den Falltexten bleiben bei den Beratungsstellen, der Opferperspektive und der Amadeu Antonio Stiftung; jeder Fall verlinkt auf seine Quelle.
 
 ### Grenzen
-- Die Chronik erhebt keinen Anspruch auf Vollständigkeit. 54 % der Fälle stammen aus Antworten von Regierungen und Parlamenten.
-- Zensus-Werte beziehen sich auf den 15.05.2022 und sind gerundet. Berufsabschlüsse gibt es nur für 1.578 Gemeinden.
-- Die Bundestagswahl 2025 ist über den Wahlkreis genähert, nicht je Gemeinde ausgezählt.
-- Erwerbslose (Zensus, Befragung) sind nicht die bei der Arbeitsagentur gemeldeten Arbeitslosen.
+- Die Chronik erhebt keinen Anspruch auf Vollständigkeit. Die Abdeckung hängt von den Chroniken der Länder ab: Für Niedersachsen, Schleswig-Holstein, Hamburg und das Saarland gibt es keine eigene Chronik in den Daten, für Baden-Württemberg und Rheinland-Pfalz keine nach April 2021, für Bayern nur München.
+- Für 2014 bis 2017 gibt es zusätzlich eine bundesweite Chronik (ARVIG). Diese Jahre sind deshalb nicht direkt mit anderen vergleichbar.
+- Kategorien ohne Tatangabe wurden nach Stichworten zugeordnet; Fehlzuordnungen sind möglich.
+- Straftaten sind Kreiswerte (die PKS veröffentlicht keine Gemeindewerte).
+- Zensus-Werte beziehen sich auf den 15.05.2022 und sind gerundet. Erwerbslose (Zensus) sind nicht die bei der Arbeitsagentur gemeldeten Arbeitslosen.
 
 ### Footer
 vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️

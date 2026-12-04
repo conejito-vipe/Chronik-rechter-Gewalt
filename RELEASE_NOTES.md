@@ -6,6 +6,23 @@
 
 ## 🇩🇪 Deutsch
 
+### v0.4.0 (04.12.2026)
+**Neu**
+- 31.559 Fälle (1990 bis November 2026) in 2.714 Gemeinden und allen 16 Ländern: Chroniken der Beratungsstellen (Opferperspektive, Tatort Rechts bis April 2021, Chroniken ab Mai 2021), ARVIG/Mut gegen rechte Gewalt (2014 bis 2017), Todesopfer der Amadeu Antonio Stiftung.
+- Quelle je Fall verlinkt; der Quellenname ist der Link.
+- Wahlkarte je Gemeinde 1949–1969, 1980–1987, 1990–2025 (GERDA).
+- Straftaten im Kreis (PKS 2025, Entwicklung seit 2014).
+- Auswertung mit Zeitverlauf, Rangliste und Rangkorrelationen.
+- Feste Stufen der Einfärbung mit Filter und Option „Alle“; Scroll-Hinweis für breite Tabellen; Projektwechsler oben.
+- Öffentliche Seite: https://conejito-chronik.pages.dev/
+
+**Geändert**
+- Karte ohne Punkte, nur Gemeindeebene.
+- Todesopfer-Texte ohne Namen gekürzt.
+
+**Bekannt**
+- Keine Chronik für Niedersachsen, Schleswig-Holstein, Hamburg und das Saarland. Siehe `TODO.md`.
+
 ### v0.3.0 (26.11.2026)
 **Neu**
 - Interaktive Karte `docs/index.html` mit Gemeinde-Einfärbung, Länder- und Gemeindegrenzen, Filtern, Vergleichstabelle und Einzelfällen.
@@ -26,6 +43,23 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 ---
 
 ## 🇺🇸 English
+
+### v0.4.0 (4 Dec 2026)
+**New**
+- 31,559 cases (1990 to November 2026) in 2,714 municipalities and all 16 states: victim-support chronicles (Opferperspektive, Tatort Rechts until April 2021, chronicles from May 2021), ARVIG/Mut gegen rechte Gewalt (2014 to 2017), fatalities from the Amadeu Antonio Stiftung.
+- Source linked per case; the source name is the link.
+- Election map per municipality 1949–1969, 1980–1987, 1990–2025 (GERDA).
+- Crime in the district (police crime statistics 2025, trend since 2014).
+- Analysis with time series, ranking and rank correlations.
+- Fixed colour classes with filter and "All" option; scroll hint for wide tables; project switcher at the top.
+- Public page: https://conejito-chronik.pages.dev/
+
+**Changed**
+- Map without points, municipality level only.
+- Fatality texts shortened, without names.
+
+**Known**
+- No chronicle for Lower Saxony, Schleswig-Holstein, Hamburg and Saarland. See `TODO.md`.
 
 ### v0.3.0 (26 Nov 2026)
 **New**

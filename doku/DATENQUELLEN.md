@@ -14,7 +14,13 @@
 | Beruflicher Abschluss (ab 15 Jahren) | Zensus 2022, Tabelle 2000S-1003 | 15.05.2022 | dl-de/by-2-0 |
 | Erwerbsstatus (ab 15 Jahren) | Zensus 2022, Tabelle 2000S-1001 | 15.05.2022 | dl-de/by-2-0 |
 | Bundestagswahl 2025 | Bundeswahlleiterin, Wahlkreisergebnisse und Zuordnung der Gemeinden zu Wahlkreisen (Näherung) | 2025 | Namensnennung |
-| Fälle | Bundestagsdrucksachen, Antworten von Regierungen und Landesministerien, Polizeiangaben, Beratungsstellen. Quelle und Link je Fall | 2015 bis 02/2017 | offen |
+| Fälle: Chroniken der Beratungsstellen ab Mai 2021 | RAA Sachsen, ReachOut (Berlin), LOBBI (MV), ezra (Thüringen), Mobile Opferberatung (Sachsen-Anhalt), München-Chronik, Keine Randnotiz (Bremen), Hessenschauthin (Hessen), Opferberatung Rheinland (NRW). Link je Fall | Abruf 27.11.2026 | Rechte an Texten bei den Beratungsstellen |
+| Fälle: Tatort Rechts | https://tatortrechts.de/ (11 Chroniken der Beratungsstellen, u. a. LEUCHTLINIE, response., m*power). Link je Fall | 2001 bis 04/2021 | Rechte an Texten bei den Beratungsstellen |
+| Fälle: Opferperspektive (Brandenburg) | https://www.opferperspektive.de/category/chronologie-rechter-angriffe, Link zur Einzelseite je Fall | 2000 bis 2026, Abruf 27.11.2026 | Rechte an Texten bei der Opferperspektive |
+| Fälle: ARVIG / Mut gegen rechte Gewalt | https://github.com/davben/arvig (Benček/Strasheim) | 2014 bis 2017 | CC0 |
+| Fälle: amtliche Quellen und Presse | Bundestagsdrucksachen, Antworten von Regierungen und Landesministerien, Polizeiangaben, Presse. Quelle und Link je Fall | 2015 bis 02/2017 | offen |
+| Straftaten (Kreis) | BKA, Polizeiliche Kriminalstatistik, Straftaten insgesamt 2025 (Tabelle 01) und 2014 (Grundtabelle Kreise) | 2025, 2014 | dl-de/by-2-0 |
+| Bundestagswahlen je Gemeinde | GERDA – German Election Database (Heddesheimer, Hilbig, Sichart & Wiedemann, Scientific Data 2025), Zweitstimmen 1949–1969, 1980–1987, 1990–2025 | 1949 bis 2025 | CC BY 4.0 |
 | Todesopfer rechter Gewalt | Amadeu Antonio Stiftung, https://www.amadeu-antonio-stiftung.de/todesopfer-rechter-gewalt/ (nur Faktenangaben, Link je Eintrag) | 26.11.2026 | Rechte bei der Stiftung |
 
 Zensus-Tabellen: https://ergebnisse.zensus2022.de/datenbank/online/
@@ -34,7 +40,13 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 | Vocational qualification (age 15+) | Census 2022, table 2000S-1003 | 15 May 2022 | dl-de/by-2-0 |
 | Employment status (age 15+) | Census 2022, table 2000S-1001 | 15 May 2022 | dl-de/by-2-0 |
 | 2025 federal election | Federal Returning Officer, constituency results and municipality-to-constituency mapping (approximation) | 2025 | attribution |
-| Cases | Bundestag papers, answers of governments and state ministries, police reports, counselling services. Source and link per case | 2015 to 02/2017 | open |
+| Cases: victim-support chronicles from May 2021 | RAA Sachsen, ReachOut (Berlin), LOBBI (MV), ezra (Thuringia), Mobile Opferberatung (Saxony-Anhalt), München-Chronik, Keine Randnotiz (Bremen), Hessenschauthin (Hesse), Opferberatung Rheinland (NRW). Link per case | retrieved 27 Nov 2026 | rights to texts with the services |
+| Cases: Tatort Rechts | https://tatortrechts.de/ (11 victim-support chronicles, incl. LEUCHTLINIE, response., m*power). Link per case | 2001 to 04/2021 | rights to texts with the services |
+| Cases: Opferperspektive (Brandenburg) | https://www.opferperspektive.de/category/chronologie-rechter-angriffe, link to the detail page per case | 2000 to 2026, retrieved 27 Nov 2026 | rights to texts with the Opferperspektive |
+| Cases: ARVIG / Mut gegen rechte Gewalt | https://github.com/davben/arvig (Benček/Strasheim) | 2014 to 2017 | CC0 |
+| Cases: official sources and press | Bundestag papers, answers of governments and state ministries, police reports, press. Source and link per case | 2015 to 02/2017 | open |
+| Crime (district) | Federal Criminal Police Office, police crime statistics, all offences 2025 (table 01) and 2014 (district table) | 2025, 2014 | dl-de/by-2-0 |
+| Federal elections per municipality | GERDA – German Election Database (Heddesheimer, Hilbig, Sichart & Wiedemann, Scientific Data 2025), second votes 1949–1969, 1980–1987, 1990–2025 | 1949 to 2025 | CC BY 4.0 |
 | Fatalities of right-wing violence | Amadeu Antonio Stiftung, https://www.amadeu-antonio-stiftung.de/todesopfer-rechter-gewalt/ (facts only, link per entry) | 26 Nov 2026 | rights with the foundation |
 
 Census tables: https://ergebnisse.zensus2022.de/datenbank/online/
