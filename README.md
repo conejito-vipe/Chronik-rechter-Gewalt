@@ -32,7 +32,7 @@ The map shows cases at municipality level only. Street names and similar address
 ### Layout
 - `docs/` page and its data: `faelle.json` (all cases; split into `faelle-1.json`/`faelle-2.json` for the preview), boundaries, statistics, elections, fatalities
 - `tools/` import and preparation scripts, page source `index.src.html`
-- `daten/` older protected CSV (2015 to 2017), duplicate logs
+- `daten/` all cases as CSV (`chronik_public.csv`, municipality level, no coordinates; created with `tools/export_public_csv.py`), duplicate logs
 - `doku/` data sources, comparison with official figures, description texts
 - `TODO.md` open items · `RELEASE_NOTES.md` changes
 
@@ -87,7 +87,7 @@ Die Karte zeigt Fälle nur auf Gemeindeebene. Straßennamen und ähnliche Adress
 ### Verzeichnis
 - `docs/` Seite und Daten: `faelle.json` (alle Fälle; für die Vorschau geteilt in `faelle-1.json`/`faelle-2.json`), Grenzen, Statistik, Wahlen, Todesopfer
 - `tools/` Import- und Aufbereitungsskripte, Seitenquelle `index.src.html`
-- `daten/` ältere geschützte CSV (2015 bis 2017), Dublettenprotokolle
+- `daten/` alle Fälle als CSV (`chronik_public.csv`, Gemeindeebene, ohne Koordinaten; erzeugt mit `tools/export_public_csv.py`), Dublettenprotokolle
 - `doku/` Datenquellen, Vergleich mit amtlichen Zahlen, Beschreibungstexte
 - `TODO.md` offene Punkte · `RELEASE_NOTES.md` Änderungen
 

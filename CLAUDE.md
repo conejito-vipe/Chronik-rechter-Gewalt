@@ -1,11 +1,15 @@
 # Arbeitsregeln für dieses Repository
 
-## Nach jeder Änderung mitprüfen (Pflicht)
-Bei jeder inhaltlichen Änderung an Seite oder Daten prüfen und bei Bedarf im selben Commit aktualisieren:
+## Nach jeder Änderung alles mitprüfen (Pflicht)
+Immer **alles** aktualisieren, nicht nur Teile. Bei jeder Änderung an Seite oder Daten alle folgenden Stellen prüfen und im selben Commit auf denselben Stand bringen; Fallzahlen, Zeiträume und Quellen müssen überall übereinstimmen:
 - `README.md` (Fallzahl, Zeiträume, Quellen, Funktionen; DE und EN)
 - `TODO.md` (Erledigtes entfernen, Neues ergänzen, Datum „Stand“)
 - `RELEASE_NOTES.md` (Änderungen in die aktuelle Version)
 - `doku/DATENQUELLEN.md` (neue oder geänderte Quellen)
+- `doku/VERGLEICH.md` (Abdeckungsvergleich neu berechnen)
+- `doku/BESCHREIBUNGEN.md` (Kurz-, Lang-, SEO- und Social-Media-Texte)
+- `daten/chronik_public.csv` neu erzeugen: `python3 tools/export_public_csv.py`
+- Texte auf der Seite selbst (Meta-Description, Kopfzeile, noscript, Befunde, Quellen im Footer, `EN_TEXT`)
 - GitHub-Beschreibung, Homepage und Topics: Schreibzugriff über den Proxy gesperrt. Abweichungen dem Nutzer melden und den neuen Text zum Eintragen liefern.
 - Artifact (Vorschau) mit `docs/index.html` neu veröffentlichen.
 
