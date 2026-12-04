@@ -21,6 +21,10 @@
 **Geändert**
 - Karte ohne Punkte, nur Gemeindeebene.
 - Todesopfer-Texte ohne Namen gekürzt.
+
+**Entfernt**
+- Ursprüngliche Rohdatei mit genauen Koordinaten und Adressen (Schutz der Unterkünfte).
+- Alte Dublettenprotokolle und Skripte des Stands 2015 bis 2017 (`public_prep.py`, `final_dedup.py`, `classify_dups.py`).
 - Projektwechsler oben vereinheitlicht (gleiche Darstellung auf allen Projektseiten, eigenes Projekt nicht mehr in der Liste).
 
 **Bekannt**
@@ -62,6 +66,10 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 **Changed**
 - Map without points, municipality level only.
 - Fatality texts shortened, without names.
+
+**Removed**
+- Original raw file with exact coordinates and addresses (protection of accommodation).
+- Old duplicate logs and scripts from the 2015 to 2017 state (`public_prep.py`, `final_dedup.py`, `classify_dups.py`).
 - Project switcher at the top unified (same look on all project pages, own project no longer listed).
 
 **Known**
