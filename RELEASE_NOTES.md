@@ -21,7 +21,7 @@
 **Geändert**
 - Karte ohne Punkte, nur Gemeindeebene.
 - Todesopfer-Texte ohne Namen gekürzt.
-- Projektwechsler oben vereinheitlicht (gleiche Darstellung auf allen Projektseiten, eigenes Projekt nicht mehr in der Liste); dazu canonical/og:url, `robots.txt` und `sitemap.xml`.
+- Projektwechsler oben vereinheitlicht (gleiche Darstellung auf allen Projektseiten, eigenes Projekt nicht mehr in der Liste).
 
 **Bekannt**
 - Keine Chronik für Niedersachsen, Schleswig-Holstein, Hamburg und das Saarland. Siehe `TODO.md`.
@@ -62,7 +62,7 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 **Changed**
 - Map without points, municipality level only.
 - Fatality texts shortened, without names.
-- Project switcher at the top unified (same look on all project pages, own project no longer listed); plus canonical/og:url, `robots.txt` and `sitemap.xml`.
+- Project switcher at the top unified (same look on all project pages, own project no longer listed).
 
 **Known**
 - No chronicle for Lower Saxony, Schleswig-Holstein, Hamburg and Saarland. See `TODO.md`.
