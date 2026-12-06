@@ -257,7 +257,7 @@
     });
   }
 
-  // Öffentliche Schnittstelle für afd.js
+  // Öffentliche Schnittstelle für die Auswertungs-Ansichten
   window.CRG = window.CRG || {};
   window.CRG.exportBar = function (container, name, getData, title) {
     if (!container) return;
