@@ -114,7 +114,8 @@
   }
 
   function exportPDF(name, data, chart, title) {
-    return Promise.all([loadScript(LIBS.jspdf), loadScript(LIBS.autotable)]).then(function () {
+    // Reihenfolge wichtig: das autoTable-Plugin hängt sich nur an jsPDF, wenn jsPDF schon geladen ist.
+    return loadScript(LIBS.jspdf).then(function () { return loadScript(LIBS.autotable); }).then(function () {
       var jsPDF = window.jspdf.jsPDF;
       var doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
       var y = 12;
@@ -135,11 +136,14 @@
             "PDF limited to the first " + PDF_ROW_LIMIT + " of " + data.rows.length + " rows. Complete data as CSV or XLSX.")
         : "";
       if (data.headers.length) {
-        window.jspdf.jsPDF && doc.autoTable({
+        var tOpts = {
           head: [data.headers], body: body, startY: y, margin: { left: 10, right: 10 },
           styles: { fontSize: 7, cellPadding: 1.5, overflow: "linebreak" },
           headStyles: { fillColor: [138, 28, 28] }, alternateRowStyles: { fillColor: [246, 244, 240] }
-        });
+        };
+        if (typeof doc.autoTable === "function") doc.autoTable(tOpts);
+        else if (typeof window.autoTable === "function") window.autoTable(doc, tOpts);
+        else throw new Error(t("PDF-Tabellenmodul nicht geladen. Bitte Seite neu laden.", "PDF table module not loaded. Please reload the page."));
       }
       if (note) {
         var yy = (doc.lastAutoTable && doc.lastAutoTable.finalY || y) + 6;
