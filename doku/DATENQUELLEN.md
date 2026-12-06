@@ -17,6 +17,7 @@
 | Fälle: Chroniken der Beratungsstellen ab Mai 2021 | RAA Sachsen, ReachOut (Berlin), LOBBI (MV), ezra (Thüringen), Mobile Opferberatung (Sachsen-Anhalt), München-Chronik, Keine Randnotiz (Bremen), Hessenschauthin (Hessen), Opferberatung Rheinland (NRW). Link je Fall | Abruf 27.11.2026 | Rechte an Texten bei den Beratungsstellen |
 | Fälle: Tatort Rechts | https://tatortrechts.de/ (11 Chroniken der Beratungsstellen, u. a. LEUCHTLINIE, response., m*power). Link je Fall | 2001 bis 04/2021 | Rechte an Texten bei den Beratungsstellen |
 | Fälle: Opferperspektive (Brandenburg) | https://www.opferperspektive.de/category/chronologie-rechter-angriffe, Link zur Einzelseite je Fall | 2000 bis 2026, Abruf 27.11.2026 | Rechte an Texten bei der Opferperspektive |
+| Fälle: Recherche vom 06.12.2026 (verifizierte Ereignisse und Zusatzquellen) | Quellenlinks je Fall, Zusatzquellen je Fall als eigene Einträge in der Fallliste | Abruf 06.12.2026 | Rechte an Texten wie Quelle; nur verifizierte Ereignisse übernommen, Todesopfer ohne Namen |
 | Fälle: ARVIG / Mut gegen rechte Gewalt | https://github.com/davben/arvig (Benček/Strasheim) | 2014 bis 2017 | CC0 |
 | Fälle: amtliche Quellen und Presse | Bundestagsdrucksachen, Antworten von Regierungen und Landesministerien, Polizeiangaben, Presse. Quelle und Link je Fall | 2015 bis 02/2017 | offen |
 | Straftaten (Kreis) | BKA, Polizeiliche Kriminalstatistik, Straftaten insgesamt 2025 (Tabelle 01) und 2014 (Grundtabelle Kreise) | 2025, 2014 | dl-de/by-2-0 |
@@ -43,6 +44,7 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 | Cases: victim-support chronicles from May 2021 | RAA Sachsen, ReachOut (Berlin), LOBBI (MV), ezra (Thuringia), Mobile Opferberatung (Saxony-Anhalt), München-Chronik, Keine Randnotiz (Bremen), Hessenschauthin (Hesse), Opferberatung Rheinland (NRW). Link per case | retrieved 27 Nov 2026 | rights to texts with the services |
 | Cases: Tatort Rechts | https://tatortrechts.de/ (11 victim-support chronicles, incl. LEUCHTLINIE, response., m*power). Link per case | 2001 to 04/2021 | rights to texts with the services |
 | Cases: Opferperspektive (Brandenburg) | https://www.opferperspektive.de/category/chronologie-rechter-angriffe, link to the detail page per case | 2000 to 2026, retrieved 27 Nov 2026 | rights to texts with the Opferperspektive |
+| Cases: research of 6 Dec 2026 (verified events and additional sources) | source links per case; additional sources as separate entries in the case list | retrieved 6 Dec 2026 | rights in texts as for the source; only verified events taken, fatalities without names |
 | Cases: ARVIG / Mut gegen rechte Gewalt | https://github.com/davben/arvig (Benček/Strasheim) | 2014 to 2017 | CC0 |
 | Cases: official sources and press | Bundestag papers, answers of governments and state ministries, police reports, press. Source and link per case | 2015 to 02/2017 | open |
 | Crime (district) | Federal Criminal Police Office, police crime statistics, all offences 2025 (table 01) and 2014 (district table) | 2025, 2014 | dl-de/by-2-0 |

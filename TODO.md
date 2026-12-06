@@ -2,7 +2,7 @@
 
 🇩🇪 [Deutsch](#-deutsch) · 🇺🇸 [English](#-english)
 
-Stand / as of: 04.12.2026
+Stand / as of: 06.12.2026
 
 ---
 
@@ -16,6 +16,9 @@ Stand / as of: 04.12.2026
 - [ ] Mobile Opferberatung: Datum ist das Veröffentlichungsdatum des Beitrags; gegen das Tatdatum prüfen.
 - [ ] Bundestagswahlen 1972 und 1976 je Gemeinde ergänzen (GERDA prüfen).
 - [ ] 19 Fälle ohne Quellen-URL nachrecherchieren. Dublettenprüfung auf dem aktuellen Datenstand neu durchführen (alte Prüfliste vom Stand 2015 bis 2017 gelöscht).
+- [ ] Stichprobe der 10 neuen Fälle und der 29 Treffer aus der Recherche vom 06.12.2026 (Ort, Datum, Quelle).
+- [ ] Zusatzquellen (38 an Treffern, 11 Zeilen ohne Ereignis ignoriert) am Quellenlink prüfen; die 11 Zeilen nachordnen oder verwerfen.
+- [ ] NS-Zeit (vor 1990): keine verifizierten, datierten Einzelfälle in der Recherche; Prüfung offen.
 - [ ] Todesopfer-Liste gegenprüfen (247 Einträge; München 2016 vermutlich unvollständig).
 - [ ] Arbeitslose (Bundesagentur für Arbeit) nur auf Kreisebene frei verfügbar; bis dahin Erwerbslose (Zensus).
 - [ ] Zensus-Gebietsstand 15.05.2022 gegen Gemeindestand 31.12.2025: 37 AGS ohne Zuordnung nachziehen.
@@ -27,6 +30,7 @@ Stand / as of: 04.12.2026
 
 ### Seite
 - [ ] Stufen der Einfärbung („2 bis 4“ usw.) in der englischen Ansicht übersetzen.
+- [ ] GitHub-Beschreibung, Homepage und Topics manuell eintragen (Texte in doku/BESCHREIBUNGEN.md); der Proxy kann sie nicht schreiben.
 - [ ] Namenszeile bei Todesopfern im Gemeinde-Panel prüfen (Regel: keine Namen im Falltext).
 - [ ] SEO der öffentlichen Seite: Sitemap, Open-Graph-Bild.
 
@@ -48,6 +52,9 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 - [ ] Mobile Opferberatung: date is the publication date of the post; check against the date of the incident.
 - [ ] Add the 1972 and 1976 federal elections per municipality (check GERDA).
 - [ ] Research 19 cases without a source URL. Redo the duplicate check on the current data (old review list from 2015 to 2017 deleted).
+- [ ] Spot-check the 10 new cases and the 29 matches from the research of 6 Dec 2026 (place, date, source).
+- [ ] Check the additional sources (38 on matches; 11 rows without an event ignored) at their links; place or drop the 11 rows.
+- [ ] NS period (before 1990): no verified, dated single cases in the research; check still open.
 - [ ] Re-check the fatalities list (247 entries; Munich 2016 probably incomplete).
 - [ ] Unemployed persons (Federal Employment Agency) are freely available only at district level; until then persons without employment (census).
 - [ ] Census boundaries 15 May 2022 vs. municipalities 31 Dec 2025: map the 37 unmatched AGS codes.
@@ -59,6 +66,7 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 
 ### Page
 - [ ] Translate the colour classes ("2 bis 4" etc.) in the English view.
+- [ ] Enter the GitHub description, homepage and topics by hand (texts in doku/BESCHREIBUNGEN.md); the proxy cannot write them.
 - [ ] Check the name line for fatalities in the municipality panel (rule: no names in case texts).
 - [ ] SEO of the public page: sitemap, Open Graph image.
 

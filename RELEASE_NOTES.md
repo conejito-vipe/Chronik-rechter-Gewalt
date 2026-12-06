@@ -6,16 +6,26 @@
 
 ## 🇩🇪 Deutsch
 
+### v0.5.0 (06.12.2026)
+**Neu**
+- Export (CSV, XLSX, PDF) an allen Diagrammen und Tabellen; exportiert wird der gerade sichtbare Teil.
+- Zusatzquellen je Fall: im Fall höchstens drei, im Export alle.
+- Recherche vom 06.12.2026: 10 neue verifizierte Ereignisse, 29 Fälle mit zusätzlichen Quellen (38 Zusatzquellen).
+
+**Geändert**
+- 31.569 Fälle (vorher 31.559); Datenstand 06.12.2026.
+- `daten/chronik_public.csv` mit 31.569 Fällen neu erzeugt.
+
 ### v0.4.0 (04.12.2026)
 **Neu**
-- 31.559 Fälle (1990 bis November 2026) in 2.714 Gemeinden und allen 16 Ländern: Chroniken der Beratungsstellen (Opferperspektive, Tatort Rechts bis April 2021, Chroniken ab Mai 2021), ARVIG/Mut gegen rechte Gewalt (2014 bis 2017), Todesopfer der Amadeu Antonio Stiftung.
+- 31.569 Fälle (1990 bis November 2026) in 2.714 Gemeinden und allen 16 Ländern: Chroniken der Beratungsstellen (Opferperspektive, Tatort Rechts bis April 2021, Chroniken ab Mai 2021), ARVIG/Mut gegen rechte Gewalt (2014 bis 2017), Todesopfer der Amadeu Antonio Stiftung.
 - Quelle je Fall verlinkt; der Quellenname ist der Link.
 - Wahlkarte je Gemeinde 1949–1969, 1980–1987, 1990–2025 (GERDA).
 - Straftaten im Kreis (PKS 2025, Entwicklung seit 2014).
 - Auswertung mit Zeitverlauf, Rangliste und Rangkorrelationen.
 - Feste Stufen der Einfärbung mit Filter und Option „Alle“; Scroll-Hinweis für breite Tabellen; Projektwechsler oben.
 - Öffentliche Seite: https://conejito-chronik.pages.dev/
-- `daten/chronik_public.csv` mit allen 31.559 Fällen (Gemeindeebene, ohne Koordinaten), Skript `tools/export_public_csv.py`.
+- `daten/chronik_public.csv` mit allen 31.569 Fällen (Gemeindeebene, ohne Koordinaten), Skript `tools/export_public_csv.py`.
 - Abdeckungsvergleich und Beschreibungstexte auf neuem Datenstand (`doku/`).
 
 **Geändert**
@@ -50,6 +60,16 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 ---
 
 ## 🇺🇸 English
+
+### v0.5.0 (6 Dec 2026)
+**New**
+- Export (CSV, XLSX, PDF) on all charts and tables; the currently visible part is exported.
+- Additional sources per case: up to three shown, all in the export.
+- Research of 6 Dec 2026: 10 new verified events, 29 cases with additional sources (38 additional sources).
+
+**Changed**
+- 31,569 cases (previously 31,559); data as of 6 Dec 2026.
+- `daten/chronik_public.csv` regenerated with 31,569 cases.
 
 ### v0.4.0 (4 Dec 2026)
 **New**

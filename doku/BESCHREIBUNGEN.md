@@ -18,10 +18,10 @@ https://conejito-chronik.pages.dev/
 `bundestagswahl` `chronik` `civic-tech` `data-visualization` `data-visualization-dashboard` `deutschland` `elections-germany` `gemeinden` `germany` `interactive-map` `opendata` `rechte-gewalt` `rechtsextremismus` `right-wing-violence`
 
 **Kurztext (Website, 2 bis 3 Sätze)**
-Die Chronik dokumentiert 31.559 Fälle rechter Gewalt in Deutschland von 1990 bis 2026, vor allem aus den Chroniken der Beratungsstellen. Die Karte zeigt die Fälle nach Gemeinden, mit Vergleichsdaten der Statistischen Ämter und Bundestagswahlen. Jeder Fall verlinkt auf seine Quelle.
+Die Chronik dokumentiert 31.569 Fälle rechter Gewalt in Deutschland von 1990 bis 2026, vor allem aus den Chroniken der Beratungsstellen. Die Karte zeigt die Fälle nach Gemeinden, mit Vergleichsdaten der Statistischen Ämter und Bundestagswahlen. Jeder Fall verlinkt auf seine Quelle.
 
 **Langtext (Website „Über das Projekt“)**
-Rechte Gewalt in Deutschland, Gemeinde für Gemeinde: Diese Chronik führt 31.559 belegte Fälle zusammen. Die meisten stammen aus den Chroniken der Opferberatungsstellen in elf Ländern, darunter RAA Sachsen, ReachOut, Opferperspektive, Mobile Opferberatung, ezra und LOBBI. Für 2014 bis 2017 kommen bundesweite Daten von Mut gegen rechte Gewalt (ARVIG) sowie Bundestagsdrucksachen und Regierungsantworten hinzu. Dubletten wurden entfernt.
+Rechte Gewalt in Deutschland, Gemeinde für Gemeinde: Diese Chronik führt 31.569 belegte Fälle zusammen. Die meisten stammen aus den Chroniken der Opferberatungsstellen in elf Ländern, darunter RAA Sachsen, ReachOut, Opferperspektive, Mobile Opferberatung, ezra und LOBBI. Für 2014 bis 2017 kommen bundesweite Daten von Mut gegen rechte Gewalt (ARVIG) sowie Bundestagsdrucksachen und Regierungsantworten hinzu. Dubletten wurden entfernt.
 
 Die interaktive Karte färbt Deutschland nach Gemeinden ein, nach Fallzahl oder pro 100.000 Einwohner. Wer auf eine Einfärbung, eine Gemeinde, ein Bundesland oder eine Stadt klickt, filtert damit die Fälle. Zu jeder Gemeinde gibt es Vergleichsdaten: Einwohner, Männer und Frauen, Deutsche und Ausländer, Erwerbslose, beruflicher Abschluss, Straftaten im Kreis und Bundestagswahlen von 1949 bis 2025. Die Auswertung zeigt Zeitverlauf, Ranglisten und Zusammenhänge mit Wahlergebnissen.
 
@@ -30,13 +30,13 @@ Zusätzlich enthält die Seite die Liste der Todesopfer rechter Gewalt seit 1990
 Zum Schutz der Unterkünfte zeigt die Karte Fälle nur auf Gemeindeebene, Straßennamen sind entfernt.
 
 **Meta-Description (SEO, unter 160 Zeichen)**
-Chronik rechter Gewalt: 31.559 Fälle 1990–2026 auf einer Karte nach Gemeinden, mit Statistik, Wahlergebnissen, Todesopfern und Quellenlinks.
+Chronik rechter Gewalt: 31.569 Fälle 1990–2026 auf einer Karte nach Gemeinden, mit Statistik, Wahlergebnissen, Todesopfern und Quellenlinks.
 
 **Titel (SEO)**
 Chronik rechter Gewalt: Karte und Statistik nach Gemeinden
 
 **Social-Media-Text**
-Rechte Gewalt in Deutschland, Gemeinde für Gemeinde: interaktive Karte mit 31.559 belegten Fällen aus den Chroniken der Beratungsstellen, Statistik, Wahlen und Quellenlinks. https://conejito-chronik.pages.dev/
+Rechte Gewalt in Deutschland, Gemeinde für Gemeinde: interaktive Karte mit 31.569 belegten Fällen aus den Chroniken der Beratungsstellen, Statistik, Wahlen und Quellenlinks. https://conejito-chronik.pages.dev/
 
 ### Footer
 vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
