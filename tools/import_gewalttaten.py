@@ -4,7 +4,7 @@ Aufruf (Rohdateien liegen außerhalb des Repos, werden nicht committet):
     python3 tools/import_gewalttaten.py HAUPT.csv QUELLEN.csv [--write]
 
 Ohne --write nur Probelauf (Zahlen und Stichprobe). Mit --write:
-    docs/faelle.json wird aktualisiert, docs/statistik_pmk.json wird geschrieben.
+    docs/faelle.json wird aktualisiert.
 
 Regeln:
 - Nur Zeilen mit datensatz_typ "Ereignis", vollem Datum (JJJJ-MM-TT), Bundesland und
@@ -22,8 +22,6 @@ import csv, json, os, re, sys, collections, difflib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FAELLE = os.path.join(ROOT, "docs", "faelle.json")
-PMK_OUT = os.path.join(ROOT, "docs", "statistik_pmk.json")
-VOR90_OUT = os.path.join(ROOT, "docs", "vor1990.json")
 
 EXCL_STATUS = re.compile(r"KANDIDAT|NICHT VERIFIZIERT|PRÜFFALL|offen|VERDACHT|TEILWEISE|MOTIV STRITTIG|NICHT FESTGESTELLT|DUPLIKAT|^BESTAND|Ereigniskandidat|Prüf", re.I)
 EXCL_ATTR = re.compile(r"Prüffall|NICHT VERIFIZIERT|offen|nicht bestätigt|nicht festgestellt", re.I)
@@ -189,13 +187,6 @@ def main():
         ex = new_cases[0]
         print("Stichprobe:", ex["date"], ex["state"], ex["kategorie"], ex["beschreibung"][:160])
 
-    # PMK-Jahreszahlen (Statistik, keine Fälle)
-    pmk = []
-    for r in A:
-        if r.get("datensatz_typ") == "Jahresstatistik" and r.get("jahr"):
-            pmk.append({"jahr": r["jahr"], "indikator": r.get("indikator") or "", "wert": r.get("wert") or "",
-                        "quelle": r.get("quelle_1") or "", "status": r.get("statistik_status") or ""})
-    print("Jahreszahlen (Statistik):", len(pmk))
 
     if write:
         merged = faelle + new_cases
@@ -205,12 +196,7 @@ def main():
         merged.sort(key=lambda x: (x["date"], x["id"]))
         with open(FAELLE, "w", encoding="utf-8") as f:
             json.dump(merged, f, ensure_ascii=False, separators=(",", ":"))
-        with open(PMK_OUT, "w", encoding="utf-8") as f:
-            json.dump(pmk, f, ensure_ascii=False, indent=1)
-        with open(VOR90_OUT, "w", encoding="utf-8") as f:
-            json.dump(sorted(pre90, key=lambda x: x["date"]), f, ensure_ascii=False, indent=1)
-        print("vor 1990 verifiziert:", len(pre90))
-        print("geschrieben:", len(merged), "Fälle;", len(pmk), "Statistikwerte")
+        print("geschrieben:", len(merged), "Fälle")
 
 if __name__ == "__main__":
     main()
