@@ -80,7 +80,7 @@ def main():
         by_key[(c["date"], c["state"])].append(c)
 
     stats = collections.Counter()
-    new_cases, matched, pre90 = [], [], []
+    new_cases, matched = [], []
     ev_target = {}  # EV-ID -> ("match", case) | ("new", case)
 
     for r in A:
@@ -103,14 +103,6 @@ def main():
         if not src:
             stats["ausgeschlossen_ohne_quelle"] += 1; continue
         if d < "1990-01-01":
-            vdesc = mask(r.get("kurzbeschreibung"))
-            if category(r) == "Todesopfer":
-                vdesc = f"{r.get('tattyp') or 'Tötungsdelikt'}. Details in den verlinkten Quellen."
-            pre90.append({"id": r["id"], "date": d, "state": state, "ort": r.get("tatort") or "",
-                          "kategorie": category(r), "beschreibung": vdesc,
-                          "quellen": [s_["url"] for s_ in src],
-                          "status": status.split(" – ")[0].strip()})
-            stats["vor1990_verifiziert"] += 1
             continue
         desc = mask(r.get("kurzbeschreibung"))
         if category(r) == "Todesopfer":
