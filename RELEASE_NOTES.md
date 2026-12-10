@@ -6,6 +6,22 @@
 
 ## 🇩🇪 Deutsch
 
+### v0.6.0 (10.12.2026)
+**Neu**
+- Nachrecherche 1945–2026: 488 neue belegte Fälle, davon 56 vor 1990 (DDR und alte Bundesrepublik, ab 1960) und 432 aus den 1990er Jahren.
+  - Kleine Anfrage 12/2086 (PDS/Linke Liste, Fallliste August 1991 bis Januar 1992, Presseauswertung der Fragesteller): 342 Fälle, Quellentyp „Kleine Anfrage (Presseauswertung)“.
+  - Antworten der Bundesregierung (Drucksachen 9/1538, 12/4442, 12/5679, 12/8572, 12/8586, 13/3767, 13/6941, 13/6942, 13/9989, 13/9993, 19/22142): 79 Fälle.
+  - Studien und Archivauswertungen (Harry Waibel nach MfS-Akten, IDZ Jena „Vor dem NSU“, Amadeu Antonio Stiftung „Antisemitismus in der DDR“, bpb) sowie Presse und Nachschlagewerke: 67 Fälle.
+  - Kategorien der neuen Fälle: Brandanschlag 175, Angriffe auf Unterkünfte 111, Körperverletzung 78, Tätlicher Übergriff 41, Angriffe auf Geflüchtete 22, Propaganda 21, Todesopfer 12, Sachbeschädigung 9, Bedrohung 7, Sonstige 7, Verdachtsfall 5.
+- Fälle vor 1990 sind der heutigen Gemeinde zugeordnet; Jahresfilter und Auswertung reichen damit ab 1960.
+- Skripte `tools/nachrecherche_import.py` und `tools/bereinigung_2026_12.py`, kuratierte Quelldatei `daten/nachrecherche_1945_2026.csv`.
+
+**Geändert**
+- 30 Einträge der Nachrecherche waren schon im Bestand und sind ausgelassen.
+- Bereinigung: 10 Einträge aus der Recherche vom 06.12.2026 ohne Gemeindeschlüssel (Straßennamen im Ort, Beschreibung im Feld Quelle). 8 waren Dubletten von Todesopfern der Amadeu Antonio Stiftung und sind zusammengeführt, 2 korrigiert (Erfurt 20.04.2000, Köln 19.01.2001). Doppelte Zusatzquellen zusammengefasst. Ein Fall in Schwarzenberg war der Gemeinde Elstra zugeordnet; korrigiert.
+- 32.049 Fälle in 2.768 Gemeinden (vorher 31.569); Datenstand 10.12.2026. `daten/chronik_public.csv` neu erzeugt.
+- Befunde: Korrelation Körperverletzung und Tätlicher Übergriff jetzt r = 0,92; veraltete englische Befund-Texte entfernt.
+
 ### v0.5.0 (06.12.2026)
 **Neu**
 - Export (CSV, XLSX, PDF) an allen Diagrammen und Tabellen; exportiert wird der gerade sichtbare Teil.
@@ -60,6 +76,22 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 ---
 
 ## 🇺🇸 English
+
+### v0.6.0 (10 Dec 2026)
+**New**
+- Follow-up research 1945–2026: 488 new documented cases, 56 of them before 1990 (GDR and West Germany, from 1960) and 432 from the 1990s.
+  - Minor interpellation 12/2086 (PDS/Linke Liste, case list August 1991 to January 1992, press review by the questioners): 342 cases, source type "Kleine Anfrage (Presseauswertung)".
+  - Federal government answers (Bundestag papers 9/1538, 12/4442, 12/5679, 12/8572, 12/8586, 13/3767, 13/6941, 13/6942, 13/9989, 13/9993, 19/22142): 79 cases.
+  - Studies and archive research (Harry Waibel from Stasi files, IDZ Jena "Vor dem NSU", Amadeu Antonio Stiftung "Antisemitismus in der DDR", bpb) plus press and reference works: 67 cases.
+  - Categories of the new cases: arson 175, attacks on accommodation 111, bodily harm 78, physical assault 41, attacks on refugees 22, propaganda 21, fatalities 12, property damage 9, threats 7, other 7, suspected cases 5.
+- Cases before 1990 are assigned to today's municipality; year filter and analysis now start in 1960.
+- Scripts `tools/nachrecherche_import.py` and `tools/bereinigung_2026_12.py`, curated source file `daten/nachrecherche_1945_2026.csv`.
+
+**Changed**
+- 30 entries of the follow-up research were already in the data and are left out.
+- Clean-up: 10 entries from the research of 6 Dec 2026 had no municipality key (street names in the place field, description in the source field). 8 were duplicates of Amadeu Antonio Stiftung fatalities and were merged, 2 corrected (Erfurt 20 Apr 2000, Cologne 19 Jan 2001). Duplicate additional sources merged. A case in Schwarzenberg was assigned to Elstra; corrected.
+- 32,049 cases in 2,768 municipalities (previously 31,569); data as of 10 Dec 2026. `daten/chronik_public.csv` regenerated.
+- Findings: correlation of bodily harm and physical assault now r = 0.92; outdated English finding texts removed.
 
 ### v0.5.0 (6 Dec 2026)
 **New**

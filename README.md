@@ -4,11 +4,11 @@
 
 **Live:** https://conejito-chronik.pages.dev/
 
-Interactive map and statistics on right-wing violence in Germany by municipality: 31,559 documented cases (1990 to November 2026) from the chronicles of victim-support services, nationwide data 2014 to 2017, fatalities of right-wing violence, comparison statistics and federal election results per municipality 1949 to 2025.
+Interactive map and statistics on right-wing violence in Germany by municipality: 32,049 documented cases (1960 to November 2026) from the chronicles of victim-support services, nationwide data 2014 to 2017, fatalities of right-wing violence, comparison statistics and federal election results per municipality 1949 to 2025.
 
 ### What is included
 - **Map** (`docs/index.html`): Germany coloured by municipality, by case count (fixed classes 1 | 2–4 | 5–19 | 20–99 | 100+) or per 100,000 inhabitants. Colour classes, municipalities, cities and states are clickable and work as filters. No points, municipality level only.
-- **Search and individual cases**: 31,559 cases in 2,714 municipalities and all 16 states, each with date, municipality, category, description and a linked source. The source name is the link.
+- **Search and individual cases**: 32,049 cases in 2,768 municipalities and all 16 states, each with date, municipality, category, description and a linked source. The source name is the link.
 - **Election map**: federal election results (second vote) per municipality for 1949–1969, 1980–1987 and 1990–2025.
 - **Statistics per municipality**, absolute and in percent: population, men and women, Germans and foreigners, persons without employment, vocational qualification (census 2022), crime in the district (police crime statistics 2025 and trend since 2014).
 - **Analysis tab**: development over time by category, ranking per 100,000 inhabitants, election results and rank correlations (Spearman).
@@ -24,6 +24,9 @@ Interactive map and statistics on right-wing violence in Germany by municipality
 | Bundestag papers, federal and state governments | approx. 1,700 | 2015 to 02/2017 |
 | Press, police and other sources | approx. 1,050 | 2015 to 2017 |
 | Amadeu Antonio Stiftung, fatalities | 242 | 1990 to 2026 |
+| Follow-up research 1945–2026: Bundestag minor interpellation 12/2086 (press review by the questioners) | 342 | 08/1991 to 01/1992 |
+| Follow-up research: federal government answers (Bundestag papers 9/1538 to 19/22142) | 79 | 1980 to 1997 |
+| Follow-up research: studies and archives on the GDR and West Germany (Waibel, IDZ Jena, Amadeu Antonio Stiftung, bpb) and press | 67 | 1960 to 1998 |
 
 Details per source: [doku/DATENQUELLEN.md](doku/DATENQUELLEN.md).
 
@@ -60,11 +63,11 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 
 **Live:** https://conejito-chronik.pages.dev/
 
-Interaktive Karte und Statistik zu rechter Gewalt in Deutschland nach Gemeinden: 31.569 belegte Fälle (1990 bis November 2026) aus den Chroniken der Beratungsstellen, bundesweite Daten 2014 bis 2017, Todesopfer rechter Gewalt, Vergleichsstatistik und Bundestagswahlen je Gemeinde 1949 bis 2025.
+Interaktive Karte und Statistik zu rechter Gewalt in Deutschland nach Gemeinden: 32.049 belegte Fälle (1960 bis November 2026) aus den Chroniken der Beratungsstellen, bundesweite Daten 2014 bis 2017, Todesopfer rechter Gewalt, Vergleichsstatistik und Bundestagswahlen je Gemeinde 1949 bis 2025.
 
 ### Was es gibt
 - **Karte** (`docs/index.html`): Deutschland nach Gemeinden eingefärbt, nach Fallzahl (feste Stufen 1 | 2–4 | 5–19 | 20–99 | ab 100) oder pro 100.000 Einwohner. Einfärbungen, Gemeinden, Städte und Länder sind anklickbar und wirken als Filter. Keine Punkte, nur Gemeindeebene.
-- **Suche und Einzelfälle**: 31.569 Fälle in 2.714 Gemeinden und allen 16 Ländern, jeweils mit Datum, Gemeinde, Kategorie, Beschreibung und verlinkter Quelle. Der Quellenname ist der Link.
+- **Suche und Einzelfälle**: 32.049 Fälle in 2.768 Gemeinden und allen 16 Ländern, jeweils mit Datum, Gemeinde, Kategorie, Beschreibung und verlinkter Quelle. Der Quellenname ist der Link.
 - **Wahlkarte**: Bundestagswahlen (Zweitstimmen) je Gemeinde 1949–1969, 1980–1987 und 1990–2025.
 - **Statistik je Gemeinde**, absolut und in Prozent: Einwohner, Männer und Frauen, Deutsche und Ausländer, Erwerbslose, beruflicher Abschluss (Zensus 2022), Straftaten im Kreis (PKS 2025 und Entwicklung seit 2014).
 - **Auswertung**: Zeitverlauf nach Straftat, Rangliste je 100.000 Einwohner, Wahlergebnisse und Rangkorrelationen (Spearman).
@@ -80,6 +83,9 @@ Interaktive Karte und Statistik zu rechter Gewalt in Deutschland nach Gemeinden:
 | Bundestagsdrucksachen, Bundes- und Landesregierungen | ca. 1.700 | 2015 bis 02/2017 |
 | Presse, Polizei und sonstige Quellen | ca. 1.050 | 2015 bis 2017 |
 | Amadeu Antonio Stiftung, Todesopfer | 242 | 1990 bis 2026 |
+| Nachrecherche 1945–2026: Kleine Anfrage 12/2086 im Bundestag (Presseauswertung der Fragesteller) | 342 | 08/1991 bis 01/1992 |
+| Nachrecherche: Antworten der Bundesregierung (Drucksachen 9/1538 bis 19/22142) | 79 | 1980 bis 1997 |
+| Nachrecherche: Studien und Archive zu DDR und alter Bundesrepublik (Waibel, IDZ Jena, Amadeu Antonio Stiftung, bpb) und Presse | 67 | 1960 bis 1998 |
 
 Einzelheiten je Quelle: [doku/DATENQUELLEN.md](doku/DATENQUELLEN.md).
 
