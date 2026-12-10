@@ -2,7 +2,7 @@
 
 🇩🇪 [Deutsch](#-deutsch) · 🇺🇸 [English](#-english)
 
-Stand / as of: 10.12.2026 (32.031 Fälle / cases)
+Stand / as of: 10.12.2026 (32.048 Fälle / cases)
 
 ---
 

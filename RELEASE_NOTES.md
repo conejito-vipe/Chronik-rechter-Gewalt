@@ -6,6 +6,11 @@
 
 ## 🇩🇪 Deutsch
 
+### v0.6.3 (10.12.2026)
+**Neu**
+- 17 Fälle aus der Chronik von Harry Waibel zu Hoyerswerda und Umgebung 1960 bis 2013 (gekürzte Fassung, nach MfS-Akten), 1976 bis 1993: Propaganda 5, Tätlicher Übergriff 4, Körperverletzung 3, Angriffe auf Unterkünfte 3, Bedrohung 2. Einträge ohne Tagesdatum oder ohne erkennbares rechtes Motiv sind nicht übernommen.
+- 32.048 Fälle in 2.772 Gemeinden, davon 86 vor 1990.
+
 ### v0.6.2 (10.12.2026)
 **Neu**
 - Gemeldete Arbeitslose der Bundesagentur für Arbeit je Kreis (Jahresdurchschnitt 2025, Quote) im Gemeinde-Panel und in der Vergleichstabelle; Quelle Regionalstatistik 13211-02-05-4. Skript `tools/arbeitslose_import.py`.
@@ -94,6 +99,11 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 ---
 
 ## 🇺🇸 English
+
+### v0.6.3 (10 Dec 2026)
+**New**
+- 17 cases from Harry Waibel's chronicle of Hoyerswerda and surroundings 1960 to 2013 (shortened version, from Stasi files), 1976 to 1993: propaganda 5, physical assault 4, bodily harm 3, attacks on accommodation 3, threats 2. Entries without an exact day or without a recognisable right-wing motive are not included.
+- 32,048 cases in 2,772 municipalities, 86 of them before 1990.
 
 ### v0.6.2 (10 Dec 2026)
 **New**
