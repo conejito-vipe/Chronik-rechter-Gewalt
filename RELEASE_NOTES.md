@@ -6,6 +6,20 @@
 
 ## 🇩🇪 Deutsch
 
+### v0.6.1 (10.12.2026)
+**Neu**
+- 45 weitere belegte Fälle: 33 aus dem Themenportal Rechte Gewalt des Bundesarchivs (ab 1946, darunter Pogrom von Rostock-Lichtenhagen 1992 und Tötungen 1970 bis 2021), 11 aus der Chronik der Opferberatung Rheinland (fehlende Einträge 2014 bis 2020), 1 Fall von 1959 (Kölner Synagoge). Kategorien: Todesopfer 28, Körperverletzung 3, Sachbeschädigung 3, Sonstige 3, Angriffe auf Unterkünfte 2, Brandanschlag 2, Propaganda 2, Bedrohung 1, Verdachtsfall 1.
+- `daten/ohne_beleg.csv`: 15 Fälle ohne öffentlich auffindbaren Beleg (LKA-Liste Thüringen 2016 u. a.), nicht mehr auf der Karte.
+- `tools/dubletten_2026_12.py`, `tools/zensus_fusionen.py`.
+
+**Geändert**
+- Dublettenprüfung: 48 Einträge mit gleichem Datum, gleicher Gemeinde und gleichem Text entfernt (vor allem Opferperspektive), Links als Zusatzquelle erhalten.
+- 4 Fälle ohne Link mit Bundestagsdrucksachen belegt (18/5686, 18/7465).
+- Zensus 2022: Werte von 24 bis 2025 aufgelösten Gemeinden der aufnehmenden Gemeinde zugeordnet; 4 aufgeteilte Gemeinden bleiben ohne Zuordnung.
+- Orte korrigiert: Buchholz in der Nordheide (vorher Buchholz/Aller), Heringsdorf (vorher Ahlbeck bei Ueckermünde); 3 Daten der Mobilen Opferberatung auf das Tatdatum gesetzt; Waldbröl 2016 und Dortmund 2020 als Todesopfer eingeordnet.
+- Todesopfer-Liste gegen die Stiftung geprüft: 223 Todesopfer und 21 Verdachtsfälle stimmen überein; München 2016 mit 9 Opfern ist vollständig.
+- 32.031 Fälle in 2.771 Gemeinden, Zeitraum 1946 bis 2026.
+
 ### v0.6.0 (10.12.2026)
 **Neu**
 - Nachrecherche 1945–2026: 488 neue belegte Fälle, davon 56 vor 1990 (DDR und alte Bundesrepublik, ab 1960) und 432 aus den 1990er Jahren.
@@ -76,6 +90,20 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 ---
 
 ## 🇺🇸 English
+
+### v0.6.1 (10 Dec 2026)
+**New**
+- 45 further documented cases: 33 from the Federal Archives' Themenportal Rechte Gewalt (from 1946, including the 1992 Rostock-Lichtenhagen pogrom and killings 1970 to 2021), 11 from the Opferberatung Rheinland chronicle (missing entries 2014 to 2020), 1 case from 1959 (Cologne synagogue). Categories: fatalities 28, bodily harm 3, property damage 3, other 3, attacks on accommodation 2, arson 2, propaganda 2, threats 1, suspected case 1.
+- `daten/ohne_beleg.csv`: 15 cases without a publicly findable source (Thuringia police list 2016 and others), no longer on the map.
+- `tools/dubletten_2026_12.py`, `tools/zensus_fusionen.py`.
+
+**Changed**
+- Duplicate check: 48 entries with the same date, municipality and text removed (mainly Opferperspektive); links kept as additional sources.
+- 4 cases without a link now backed by Bundestag papers (18/5686, 18/7465).
+- Census 2022: values of 24 municipalities dissolved by 2025 assigned to the absorbing municipality; 4 split municipalities remain unassigned.
+- Places corrected: Buchholz in der Nordheide (previously Buchholz/Aller), Heringsdorf (previously Ahlbeck near Ueckermünde); 3 Mobile Opferberatung dates set to the incident date; Waldbröl 2016 and Dortmund 2020 classified as fatalities.
+- Fatalities list checked against the foundation: 223 fatalities and 21 suspected cases match; Munich 2016 with 9 victims is complete.
+- 32,031 cases in 2,771 municipalities, period 1946 to 2026.
 
 ### v0.6.0 (10 Dec 2026)
 **New**

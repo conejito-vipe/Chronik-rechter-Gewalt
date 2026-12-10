@@ -23,12 +23,17 @@
 | Fälle: Nachrecherche, Antworten der Bundesregierung | Drucksachen 9/1538, 12/4442, 12/5679, 12/8572, 12/8586, 13/3767, 13/6941, 13/6942, 13/9989, 13/9993, 19/22142 (https://dserver.bundestag.de/) | 1980 bis 1997, Abruf 10.12.2026 | amtliches Werk |
 | Fälle: Nachrecherche, Studien und Archive | Harry Waibel, Rassismus in der DDR (Zeitschrift des Forschungsverbundes SED-Staat, nach MfS-Akten); IDZ Jena, Vor dem NSU (Thüringen, Chronik und Archivakten); Amadeu Antonio Stiftung, Antisemitismus in der DDR (2022); bpb, APuZ 49–50/2022 und Hintergrund aktuell; Quellentyp „Studie/Archiv“ | 1960 bis 1998, Abruf 10.12.2026 | Rechte bei den Herausgebern; nur Faktenangaben, eigene Kurzbeschreibung |
 | Fälle: Nachrecherche, Presse und Nachschlagewerke | der Freitag (Chronik des rechten Terrors), Wikipedia (Deutsche Aktionsgruppen), taz, Stadt Schwandorf | 1970 bis 1998, Abruf 10.12.2026 | Rechte bei den Herausgebern; eigene Kurzbeschreibung |
+| Fälle: Themenportal Rechte Gewalt | Bundesarchiv / Deutsche Digitale Bibliothek, https://www.archivportal-d.de/themenportale/rechte-gewalt (Dossier je Fall verlinkt) | 1946 bis 2023, Abruf 10.12.2026 | Rechte beim Bundesarchiv; eigene Kurzbeschreibung ohne Namen |
+| Fälle ohne Beleg | `daten/ohne_beleg.csv`: 15 Fälle ohne öffentlich auffindbaren Beleg, nicht auf der Karte | Stand 10.12.2026 | – |
+| Hinweis: Niedersachsen, Schleswig-Holstein, Hamburg, Saarland, Baden-Württemberg (LEUCHTLINIE) und Rheinland-Pfalz (m*power) | keine fallgenaue Online-Chronik, nur Jahresberichte (geprüft 10.12.2026) | – | – |
 | Fälle: amtliche Quellen und Presse | Bundestagsdrucksachen, Antworten von Regierungen und Landesministerien, Polizeiangaben, Presse. Quelle und Link je Fall | 2015 bis 02/2017 | offen |
 | Straftaten (Kreis) | BKA, Polizeiliche Kriminalstatistik, Straftaten insgesamt 2025 (Tabelle 01) und 2014 (Grundtabelle Kreise) | 2025, 2014 | dl-de/by-2-0 |
 | Bundestagswahlen je Gemeinde | GERDA – German Election Database (Heddesheimer, Hilbig, Sichart & Wiedemann, Scientific Data 2025), Zweitstimmen 1949–1969, 1980–1987, 1990–2025 | 1949 bis 2025 | CC BY 4.0 |
 | Todesopfer rechter Gewalt | Amadeu Antonio Stiftung, https://www.amadeu-antonio-stiftung.de/todesopfer-rechter-gewalt/ (nur Faktenangaben, Link je Eintrag) | 26.11.2026 | Rechte bei der Stiftung |
 
 Zensus-Tabellen: https://ergebnisse.zensus2022.de/datenbank/online/
+
+Bis 2025 aufgelöste Gemeinden: Zensuswerte von 24 Gemeinden sind der aufnehmenden Gemeinde zugeordnet (`tools/zensus_fusionen.py`; Grundlage: Destatis, Gebietsänderungen 2023 bis 02/2025, und BBSR-Umsteigeschlüssel 2022/2023).
 
 ### Footer
 vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
@@ -54,12 +59,17 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 | Cases: follow-up research, federal government answers | Bundestag papers 9/1538, 12/4442, 12/5679, 12/8572, 12/8586, 13/3767, 13/6941, 13/6942, 13/9989, 13/9993, 19/22142 (https://dserver.bundestag.de/) | 1980 to 1997, retrieved 10 Dec 2026 | official work |
 | Cases: follow-up research, studies and archives | Harry Waibel, racism in the GDR (journal of the Forschungsverbund SED-Staat, from Stasi files); IDZ Jena, Vor dem NSU (Thuringia, chronicle and archive files); Amadeu Antonio Stiftung, antisemitism in the GDR (2022); bpb, APuZ 49–50/2022 and Hintergrund aktuell; source type "Studie/Archiv" | 1960 to 1998, retrieved 10 Dec 2026 | rights with the publishers; facts only, own short description |
 | Cases: follow-up research, press and reference works | der Freitag (chronicle of right-wing terror), Wikipedia (Deutsche Aktionsgruppen), taz, City of Schwandorf | 1970 to 1998, retrieved 10 Dec 2026 | rights with the publishers; own short description |
+| Cases: Themenportal Rechte Gewalt | Federal Archives / German Digital Library, https://www.archivportal-d.de/themenportale/rechte-gewalt (dossier linked per case) | 1946 to 2023, retrieved 10 Dec 2026 | rights with the Federal Archives; own short description without names |
+| Cases without a source | `daten/ohne_beleg.csv`: 15 cases without a publicly findable source, not on the map | as of 10 Dec 2026 | – |
+| Note: Lower Saxony, Schleswig-Holstein, Hamburg, Saarland, Baden-Württemberg (LEUCHTLINIE) and Rhineland-Palatinate (m*power) | no case-level online chronicle, annual reports only (checked 10 Dec 2026) | – | – |
 | Cases: official sources and press | Bundestag papers, answers of governments and state ministries, police reports, press. Source and link per case | 2015 to 02/2017 | open |
 | Crime (district) | Federal Criminal Police Office, police crime statistics, all offences 2025 (table 01) and 2014 (district table) | 2025, 2014 | dl-de/by-2-0 |
 | Federal elections per municipality | GERDA – German Election Database (Heddesheimer, Hilbig, Sichart & Wiedemann, Scientific Data 2025), second votes 1949–1969, 1980–1987, 1990–2025 | 1949 to 2025 | CC BY 4.0 |
 | Fatalities of right-wing violence | Amadeu Antonio Stiftung, https://www.amadeu-antonio-stiftung.de/todesopfer-rechter-gewalt/ (facts only, link per entry) | 26 Nov 2026 | rights with the foundation |
 
 Census tables: https://ergebnisse.zensus2022.de/datenbank/online/
+
+Municipalities dissolved by 2025: census values of 24 municipalities are assigned to the absorbing municipality (`tools/zensus_fusionen.py`; basis: Destatis boundary changes 2023 to 02/2025 and BBSR conversion keys 2022/2023).
 
 ### Footer
 vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
