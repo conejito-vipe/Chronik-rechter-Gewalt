@@ -6,6 +6,10 @@
 
 ## 🇩🇪 Deutsch
 
+### v0.6.2 (10.12.2026)
+**Neu**
+- Gemeldete Arbeitslose der Bundesagentur für Arbeit je Kreis (Jahresdurchschnitt 2025, Quote) im Gemeinde-Panel und in der Vergleichstabelle; Quelle Regionalstatistik 13211-02-05-4. Skript `tools/arbeitslose_import.py`.
+
 ### v0.6.1 (10.12.2026)
 **Neu**
 - 45 weitere belegte Fälle: 33 aus dem Themenportal Rechte Gewalt des Bundesarchivs (ab 1946, darunter Pogrom von Rostock-Lichtenhagen 1992 und Tötungen 1970 bis 2021), 11 aus der Chronik der Opferberatung Rheinland (fehlende Einträge 2014 bis 2020), 1 Fall von 1959 (Kölner Synagoge). Kategorien: Todesopfer 28, Körperverletzung 3, Sachbeschädigung 3, Sonstige 3, Angriffe auf Unterkünfte 2, Brandanschlag 2, Propaganda 2, Bedrohung 1, Verdachtsfall 1.
@@ -90,6 +94,10 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 ---
 
 ## 🇺🇸 English
+
+### v0.6.2 (10 Dec 2026)
+**New**
+- Registered unemployed of the Federal Employment Agency per district (annual average 2025, rate) in the municipality panel and the comparison table; source Regionalstatistik 13211-02-05-4. Script `tools/arbeitslose_import.py`.
 
 ### v0.6.1 (10 Dec 2026)
 **New**

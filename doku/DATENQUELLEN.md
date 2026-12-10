@@ -27,6 +27,7 @@
 | Fälle ohne Beleg | `daten/ohne_beleg.csv`: 15 Fälle ohne öffentlich auffindbaren Beleg, nicht auf der Karte | Stand 10.12.2026 | – |
 | Hinweis: Niedersachsen, Schleswig-Holstein, Hamburg, Saarland, Baden-Württemberg (LEUCHTLINIE) und Rheinland-Pfalz (m*power) | keine fallgenaue Online-Chronik, nur Jahresberichte (geprüft 10.12.2026) | – | – |
 | Fälle: amtliche Quellen und Presse | Bundestagsdrucksachen, Antworten von Regierungen und Landesministerien, Polizeiangaben, Presse. Quelle und Link je Fall | 2015 bis 02/2017 | offen |
+| Arbeitslose (Kreis) | Bundesagentur für Arbeit über Regionalstatistik, Tabelle 13211-02-05-4 (Jahresdurchschnitt, Quote bezogen auf alle zivilen Erwerbspersonen); Datei `daten/quellen/13211-02-05-4_2025.csv`, Skript `tools/arbeitslose_import.py` | 2025, Abruf 10.12.2026 | dl-de/by-2-0 |
 | Straftaten (Kreis) | BKA, Polizeiliche Kriminalstatistik, Straftaten insgesamt 2025 (Tabelle 01) und 2014 (Grundtabelle Kreise) | 2025, 2014 | dl-de/by-2-0 |
 | Bundestagswahlen je Gemeinde | GERDA – German Election Database (Heddesheimer, Hilbig, Sichart & Wiedemann, Scientific Data 2025), Zweitstimmen 1949–1969, 1980–1987, 1990–2025 | 1949 bis 2025 | CC BY 4.0 |
 | Todesopfer rechter Gewalt | Amadeu Antonio Stiftung, https://www.amadeu-antonio-stiftung.de/todesopfer-rechter-gewalt/ (nur Faktenangaben, Link je Eintrag) | 26.11.2026 | Rechte bei der Stiftung |
@@ -63,6 +64,7 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 | Cases without a source | `daten/ohne_beleg.csv`: 15 cases without a publicly findable source, not on the map | as of 10 Dec 2026 | – |
 | Note: Lower Saxony, Schleswig-Holstein, Hamburg, Saarland, Baden-Württemberg (LEUCHTLINIE) and Rhineland-Palatinate (m*power) | no case-level online chronicle, annual reports only (checked 10 Dec 2026) | – | – |
 | Cases: official sources and press | Bundestag papers, answers of governments and state ministries, police reports, press. Source and link per case | 2015 to 02/2017 | open |
+| Registered unemployed (district) | Federal Employment Agency via Regionalstatistik, table 13211-02-05-4 (annual average, rate relative to all civilian labour force); file `daten/quellen/13211-02-05-4_2025.csv`, script `tools/arbeitslose_import.py` | 2025, retrieved 10 Dec 2026 | dl-de/by-2-0 |
 | Crime (district) | Federal Criminal Police Office, police crime statistics, all offences 2025 (table 01) and 2014 (district table) | 2025, 2014 | dl-de/by-2-0 |
 | Federal elections per municipality | GERDA – German Election Database (Heddesheimer, Hilbig, Sichart & Wiedemann, Scientific Data 2025), second votes 1949–1969, 1980–1987, 1990–2025 | 1949 to 2025 | CC BY 4.0 |
 | Fatalities of right-wing violence | Amadeu Antonio Stiftung, https://www.amadeu-antonio-stiftung.de/todesopfer-rechter-gewalt/ (facts only, link per entry) | 26 Nov 2026 | rights with the foundation |

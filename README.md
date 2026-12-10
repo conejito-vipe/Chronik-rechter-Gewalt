@@ -10,7 +10,7 @@ Interactive map and statistics on right-wing violence in Germany by municipality
 - **Map** (`docs/index.html`): Germany coloured by municipality, by case count (fixed classes 1 | 2–4 | 5–19 | 20–99 | 100+) or per 100,000 inhabitants. Colour classes, municipalities, cities and states are clickable and work as filters. No points, municipality level only.
 - **Search and individual cases**: 32,031 cases in 2,771 municipalities and all 16 states, each with date, municipality, category, description and a linked source. The source name is the link.
 - **Election map**: federal election results (second vote) per municipality for 1949–1969, 1980–1987 and 1990–2025.
-- **Statistics per municipality**, absolute and in percent: population, men and women, Germans and foreigners, persons without employment, vocational qualification (census 2022), crime in the district (police crime statistics 2025 and trend since 2014).
+- **Statistics per municipality**, absolute and in percent: population, men and women, Germans and foreigners, persons without employment, vocational qualification (census 2022), registered unemployed in the district (Federal Employment Agency, 2025), crime in the district (police crime statistics 2025 and trend since 2014).
 - **Analysis tab**: development over time by category, ranking per 100,000 inhabitants, election results and rank correlations (Spearman).
 - **Export**: CSV, XLSX and PDF on every chart and table; the currently visible part is exported.
 - **Fatalities of right-wing violence** (1990 to 2026, 247 entries): facts from the Amadeu Antonio Stiftung list, each linked to the detail page.
@@ -48,7 +48,7 @@ Code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Data
 - 2014 to 2017 has an additional nationwide chronicle (ARVIG), so these years are not directly comparable with others.
 - Categories without a stated offence were assigned by keywords; misassignments are possible.
 - Crime figures are district values (the police crime statistics publish no municipality values).
-- Census values refer to 15 May 2022 and are rounded. Persons without employment (census) are not the unemployed registered with the employment agency.
+- Census values refer to 15 May 2022 and are rounded. Persons without employment (census) are not the unemployed registered with the employment agency; registered unemployed are shown at district level (2025).
 
 ### Footer
 vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
@@ -69,7 +69,7 @@ Interaktive Karte und Statistik zu rechter Gewalt in Deutschland nach Gemeinden:
 - **Karte** (`docs/index.html`): Deutschland nach Gemeinden eingefärbt, nach Fallzahl (feste Stufen 1 | 2–4 | 5–19 | 20–99 | ab 100) oder pro 100.000 Einwohner. Einfärbungen, Gemeinden, Städte und Länder sind anklickbar und wirken als Filter. Keine Punkte, nur Gemeindeebene.
 - **Suche und Einzelfälle**: 32.031 Fälle in 2.771 Gemeinden und allen 16 Ländern, jeweils mit Datum, Gemeinde, Kategorie, Beschreibung und verlinkter Quelle. Der Quellenname ist der Link.
 - **Wahlkarte**: Bundestagswahlen (Zweitstimmen) je Gemeinde 1949–1969, 1980–1987 und 1990–2025.
-- **Statistik je Gemeinde**, absolut und in Prozent: Einwohner, Männer und Frauen, Deutsche und Ausländer, Erwerbslose, beruflicher Abschluss (Zensus 2022), Straftaten im Kreis (PKS 2025 und Entwicklung seit 2014).
+- **Statistik je Gemeinde**, absolut und in Prozent: Einwohner, Männer und Frauen, Deutsche und Ausländer, Erwerbslose, beruflicher Abschluss (Zensus 2022), gemeldete Arbeitslose im Kreis (Bundesagentur, 2025), Straftaten im Kreis (PKS 2025 und Entwicklung seit 2014).
 - **Auswertung**: Zeitverlauf nach Straftat, Rangliste je 100.000 Einwohner, Wahlergebnisse und Rangkorrelationen (Spearman).
 - **Exportieren**: CSV, XLSX und PDF an jedem Diagramm und jeder Tabelle; exportiert wird der gerade sichtbare Teil.
 - **Todesopfer rechter Gewalt** (1990 bis 2026, 247 Einträge): Faktenangaben aus der Liste der Amadeu Antonio Stiftung, jeweils mit Link zur Einzelseite.
@@ -107,7 +107,7 @@ Der Code steht unter der [PolyForm Noncommercial License 1.0.0](LICENSE), die Da
 - Für 2014 bis 2017 gibt es zusätzlich eine bundesweite Chronik (ARVIG). Diese Jahre sind deshalb nicht direkt mit anderen vergleichbar.
 - Kategorien ohne Tatangabe wurden nach Stichworten zugeordnet; Fehlzuordnungen sind möglich.
 - Straftaten sind Kreiswerte (die PKS veröffentlicht keine Gemeindewerte).
-- Zensus-Werte beziehen sich auf den 15.05.2022 und sind gerundet. Erwerbslose (Zensus) sind nicht die bei der Arbeitsagentur gemeldeten Arbeitslosen.
+- Zensus-Werte beziehen sich auf den 15.05.2022 und sind gerundet. Erwerbslose (Zensus) sind nicht die bei der Arbeitsagentur gemeldeten Arbeitslosen; diese stehen als Kreiswert (2025) daneben.
 
 ### Footer
 vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
