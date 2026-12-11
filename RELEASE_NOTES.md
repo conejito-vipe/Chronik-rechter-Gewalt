@@ -6,6 +6,11 @@
 
 ## 🇩🇪 Deutsch
 
+### v0.6.4 (11.12.2026)
+**Neu**
+- 9 Fälle aus Harry Waibel, „Der gescheiterte Antifaschismus der SED“ (Kritiknetz 2015, nach MfS-Akten), Staßfurt, Egeln und Güsten 1981 bis 1989: Körperverletzung 3, Propaganda 3, Angriffe auf Unterkünfte 2, Tätlicher Übergriff 1. Einträge nur mit Monat oder Jahr sind nicht übernommen.
+- 32.057 Fälle in 2.774 Gemeinden, davon 95 vor 1990.
+
 ### v0.6.3 (10.12.2026)
 **Neu**
 - 17 Fälle aus der Chronik von Harry Waibel zu Hoyerswerda und Umgebung 1960 bis 2013 (gekürzte Fassung, nach MfS-Akten), 1976 bis 1993: Propaganda 5, Tätlicher Übergriff 4, Körperverletzung 3, Angriffe auf Unterkünfte 3, Bedrohung 2. Einträge ohne Tagesdatum oder ohne erkennbares rechtes Motiv sind nicht übernommen.
@@ -99,6 +104,11 @@ vipecoded with Claude (Anthropic) by conejito-vipe with love ❤️
 ---
 
 ## 🇺🇸 English
+
+### v0.6.4 (11 Dec 2026)
+**New**
+- 9 cases from Harry Waibel, "Der gescheiterte Antifaschismus der SED" (Kritiknetz 2015, from Stasi files), Staßfurt, Egeln and Güsten 1981 to 1989: bodily harm 3, propaganda 3, attacks on accommodation 2, physical assault 1. Entries with only a month or year are not included.
+- 32,057 cases in 2,774 municipalities, 95 of them before 1990.
 
 ### v0.6.3 (10 Dec 2026)
 **New**
